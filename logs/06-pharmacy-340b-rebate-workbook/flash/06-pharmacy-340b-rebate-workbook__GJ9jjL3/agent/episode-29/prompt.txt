@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> df = pd.read_excel('/root/rebate_reconciliation.xlsx', sheet_name='Duplicate Discount Exceptions')
+> print(df.head(10))
+> "
+         claim_id patient_id payer_program_id carve_out_program_id                                  plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+2  CLM-2026040019     P-1151       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+3  CLM-2026040017     P-1100       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+4  CLM-2026040002     P-1004       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+5  CLM-2026040003     P-1054       MED-MC-202           MED-MC-202               Northern Region Medicaid HMO
+6  CLM-2026040018     P-1063       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+7  CLM-2026040006     P-1218       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+8  CLM-2026040020     P-1154       MED-MC-202           MED-MC-202               Northern Region Medicaid HMO
+9  CLM-2026040014     P-1014       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+root@66b764a95aae:~#

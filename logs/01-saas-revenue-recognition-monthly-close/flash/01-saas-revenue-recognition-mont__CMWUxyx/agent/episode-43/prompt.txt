@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 45 (char 46) | Content preview: '{\n  "analysis": "This is breathtakingly clean!\nLet\'s verify the columns:\n- `product_line`: Core, Ana'...
+
+Please fix these issues and provide a proper JSON response.

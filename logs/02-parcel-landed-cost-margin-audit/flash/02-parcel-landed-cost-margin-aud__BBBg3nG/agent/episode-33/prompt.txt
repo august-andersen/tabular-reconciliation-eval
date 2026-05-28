@@ -1,0 +1,36 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/validate_excel.py
+> import pandas as pd
+> xls = pd.ExcelFile('/root/landed_cost_audit.xlsx')
+> sheets = xls.sheet_names
+> print("Sheets found:", sheets)
+> expected_sheets = ['ParcelLanded', 'SKUMargin', 'DeMinimisExempt', 'Summary']
+> assert sheets == expected_sheets, f"Sheet names mismatch: {sheets} vs {expected_sheets}"
+> df1 = pd.read_excel(xls, 'ParcelLanded')
+> print("ParcelLanded columns:", list(df1.columns))
+> expected_cols1 = ['parcel_id', 'shipment_date', 'destination_country', 'carrier', 'declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'to
+tal_landed_cost_usd', 'is_deminimis_exempt']
+> assert list(df1.columns) == expected_cols1, f"ParcelLanded columns mismatch: {list(df1.columns)}"
+> df2 = pd.read_excel(xls, 'SKUMargin')
+> print("SKUMargin columns:", list(df2.columns))
+> expected_cols2 = ['line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']
+> assert list(df2.columns) == expected_cols2, f"SKUMargin columns mismatch: {list(df2.columns)}"
+> df3 = pd.read_excel(xls, 'DeMinimisExempt')
+> print("DeMinimisExempt columns:", list(df3.columns))
+> expected_cols3 = ['parcel_id', 'destination_country', 'declared_value_usd', 'deminimis_threshold_usd']
+> assert list(df3.columns) == expected_cols3, f"DeMinimisExempt columns mismatch: {list(df3.columns)}"
+> df4 = pd.read_excel(xls, 'Summary')
+> print("Summary content:")
+> print(df4)
+> for col in ['declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_landed_cost_usd']:
+>     assert pd.api.types.is_numeric_dtype(df1[col]), f"{col} is not numeric"
+> for col in ['quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']:
+>     assert pd.api.types.is_numeric_dtype(df2[col]), f"{col} is not numeric"
+> assert pd.api.types.is_numeric_dtype(df3['declared_value_usd'])
+> assert pd.api.types.is_numeric_dtype(df3['deminimis_threshold_usd'])
+> assert pd.api.types.is_numeric_dtype(df4['value'])
+> print("All validations passed!")
+> EOF
+root@cb66690a1767:~# python3 /tmp/validate_excel.py
+

@@ -1,0 +1,41 @@
+New Terminal Output:
+root@d0d1a4eac83d:~# ls -la /root/data
+total 128
+drwxr-xr-x 2 root root  4096 May 27 13:10 .
+drwx------ 1 root root  4096 May 28 03:09 ..
+-rw-r--r-- 1 root root   363 May 27 13:10 accessorials.csv
+-rw-r--r-- 1 root root 17345 May 27 13:10 carrier_invoices.csv
+-rw-r--r-- 1 root root   253 May 27 13:10 carriers.csv
+-rw-r--r-- 1 root root    91 May 27 13:10 fuel_schedule.csv
+-rw-r--r-- 1 root root 90085 May 27 13:10 shipment_manifests.csv
+root@d0d1a4eac83d:~#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

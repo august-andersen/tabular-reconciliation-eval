@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 111 (char 112) | Content preview: '{\n  "analysis": "Let\'s review the output. Wait, are there any other subscription events in `billing_'...
+
+Please fix these issues and provide a proper JSON response.

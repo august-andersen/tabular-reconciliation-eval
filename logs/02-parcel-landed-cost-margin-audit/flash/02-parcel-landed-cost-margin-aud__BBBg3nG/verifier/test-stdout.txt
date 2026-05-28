@@ -1,0 +1,501 @@
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 8.8 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 14.5 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 36.0 MB/s eta 0:00:00
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 28 items
+
+../tests/test_outputs.py::TestWorkbookStructure::test_workbook_exists PASSED [  3%]
+../tests/test_outputs.py::TestWorkbookStructure::test_sheet_names_ordered PASSED [  7%]
+../tests/test_outputs.py::TestParcelLanded::test_required_columns PASSED [ 10%]
+../tests/test_outputs.py::TestParcelLanded::test_row_count PASSED        [ 14%]
+../tests/test_outputs.py::TestParcelLanded::test_total_landed_cost_per_parcel FAILED [ 17%]
+../tests/test_outputs.py::TestParcelLanded::test_sum_total_landed_cost FAILED [ 21%]
+../tests/test_outputs.py::TestParcelLanded::test_sum_duty_usd FAILED     [ 25%]
+../tests/test_outputs.py::TestParcelLanded::test_sum_surcharge_usd PASSED [ 28%]
+../tests/test_outputs.py::TestParcelLanded::test_per_row_billable_weight PASSED [ 32%]
+../tests/test_outputs.py::TestParcelLanded::test_per_row_is_deminimis_exempt FAILED [ 35%]
+../tests/test_outputs.py::TestParcelLanded::test_per_row_duty_usd FAILED [ 39%]
+../tests/test_outputs.py::TestSKUMargin::test_required_columns PASSED    [ 42%]
+../tests/test_outputs.py::TestSKUMargin::test_row_count PASSED           [ 46%]
+../tests/test_outputs.py::TestSKUMargin::test_total_net_margin FAILED    [ 50%]
+../tests/test_outputs.py::TestSKUMargin::test_per_line_net_margin FAILED [ 53%]
+../tests/test_outputs.py::TestSKUMargin::test_per_line_allocated_landed_cost FAILED [ 57%]
+../tests/test_outputs.py::TestSKUMargin::test_per_line_margin_pct FAILED [ 60%]
+../tests/test_outputs.py::TestDeMinimisExempt::test_required_columns PASSED [ 64%]
+../tests/test_outputs.py::TestDeMinimisExempt::test_exempt_parcel_set FAILED [ 67%]
+../tests/test_outputs.py::TestDeMinimisExempt::test_deminimis_threshold_value FAILED [ 71%]
+../tests/test_outputs.py::TestSummary::test_required_columns PASSED      [ 75%]
+../tests/test_outputs.py::TestSummary::test_required_metrics_present PASSED [ 78%]
+../tests/test_outputs.py::TestSummary::test_total_parcels PASSED         [ 82%]
+../tests/test_outputs.py::TestSummary::test_exempt_parcel_count FAILED   [ 85%]
+../tests/test_outputs.py::TestSummary::test_total_landed_cost_usd FAILED [ 89%]
+../tests/test_outputs.py::TestSummary::test_total_net_margin_usd FAILED  [ 92%]
+../tests/test_outputs.py::TestSummary::test_overall_margin_pct PASSED    [ 96%]
+../tests/test_outputs.py::TestSummary::test_metric_row_order PASSED      [100%]
+
+=================================== FAILURES ===================================
+______________ TestParcelLanded.test_total_landed_cost_per_parcel ______________
+
+self = <test_outputs.TestParcelLanded object at 0xffff973c1670>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_total_landed_cost_per_parcel(self, workbook_sheets, truth):
+        """Per-parcel total_landed_cost_usd must match oracle to within ±0.01."""
+        df = workbook_sheets["ParcelLanded"].copy()
+        expected_df = truth["parcel_landed_df"]
+        merged = df[["parcel_id", "total_landed_cost_usd"]].merge(
+            expected_df.rename(columns={"total_landed_cost_usd": "expected"}),
+            on="parcel_id",
+        )
+        assert len(merged) == truth["total_parcels"], (
+            "parcel_id set mismatch between agent output and oracle"
+        )
+        diff = (merged["total_landed_cost_usd"] - merged["expected"]).abs()
+        worst = diff.max()
+>       assert worst <= FLOAT_TOL, (
+            f"ParcelLanded total_landed_cost_usd max deviation {worst:.6f} > {FLOAT_TOL}"
+        )
+E       AssertionError: ParcelLanded total_landed_cost_usd max deviation 13.068000 > 0.01
+E       assert np.float64(13.068000000000012) <= 0.01
+
+/tests/test_outputs.py:161: AssertionError
+_________________ TestParcelLanded.test_sum_total_landed_cost __________________
+
+self = <test_outputs.TestParcelLanded object at 0xffff973c1850>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_sum_total_landed_cost(self, workbook_sheets, truth):
+        """Sum of all parcel total_landed_cost_usd must match oracle to within ±0.01."""
+        df = workbook_sheets["ParcelLanded"]
+        got = float(df["total_landed_cost_usd"].sum())
+>       assert abs(got - truth["total_landed_cost_usd"]) <= FLOAT_TOL, (
+            f"Sum total_landed_cost_usd: expected {truth['total_landed_cost_usd']}, got {got}"
+        )
+E       AssertionError: Sum total_landed_cost_usd: expected 453871.484, got 453823.42319999996
+E       assert 48.06080000003567 <= 0.01
+E        +  where 48.06080000003567 = abs((453823.42319999996 - 453871.484))
+
+/tests/test_outputs.py:169: AssertionError
+______________________ TestParcelLanded.test_sum_duty_usd ______________________
+
+self = <test_outputs.TestParcelLanded object at 0xffff973c19d0>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_sum_duty_usd(self, workbook_sheets, truth):
+        df = workbook_sheets["ParcelLanded"]
+        got = float(df["duty_usd"].sum())
+>       assert abs(got - truth["total_duty_usd"]) <= FLOAT_TOL, (
+            f"Sum duty_usd: expected {truth['total_duty_usd']}, got {got}"
+        )
+E       AssertionError: Sum duty_usd: expected 21373.584, got 21325.5232
+E       assert 48.06079999999929 <= 0.01
+E        +  where 48.06079999999929 = abs((21325.5232 - 21373.584))
+
+/tests/test_outputs.py:176: AssertionError
+______________ TestParcelLanded.test_per_row_is_deminimis_exempt _______________
+
+self = <test_outputs.TestParcelLanded object at 0xffff973c1e50>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_per_row_is_deminimis_exempt(self, workbook_sheets, truth):
+        """Per-parcel is_deminimis_exempt boolean must match oracle exactly."""
+        df = workbook_sheets["ParcelLanded"][["parcel_id", "is_deminimis_exempt"]].copy()
+        expected = truth["parcel_landed_df"][["parcel_id", "is_deminimis_exempt"]].rename(
+            columns={"is_deminimis_exempt": "expected_exempt"}
+        )
+        merged = df.merge(expected, on="parcel_id")
+        assert len(merged) == truth["total_parcels"], (
+            "parcel_id set mismatch on is_deminimis_exempt check"
+        )
+        # coerce truthy values (True/False/'TRUE'/'FALSE'/1/0) to bool
+        def _as_bool(v):
+            if isinstance(v, bool):
+                return v
+            if isinstance(v, (int, float)):
+                return bool(v)
+            return str(v).strip().lower() in ("true", "1", "yes", "t")
+        got_bool = merged["is_deminimis_exempt"].apply(_as_bool)
+        exp_bool = merged["expected_exempt"].apply(_as_bool)
+        mismatches = int((got_bool != exp_bool).sum())
+>       assert mismatches == 0, (
+            f"ParcelLanded is_deminimis_exempt: {mismatches} row(s) disagree with oracle"
+        )
+E       AssertionError: ParcelLanded is_deminimis_exempt: 5 row(s) disagree with oracle
+E       assert 5 == 0
+
+/tests/test_outputs.py:223: AssertionError
+____________________ TestParcelLanded.test_per_row_duty_usd ____________________
+
+self = <test_outputs.TestParcelLanded object at 0xffff973c1ee0>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_per_row_duty_usd(self, workbook_sheets, truth):
+        """Per-parcel duty_usd must match oracle to within ±0.01."""
+        df = workbook_sheets["ParcelLanded"][["parcel_id", "duty_usd"]].copy()
+        expected = truth["parcel_landed_df"][["parcel_id", "duty_usd"]].rename(
+            columns={"duty_usd": "expected_duty"}
+        )
+        merged = df.merge(expected, on="parcel_id")
+        assert len(merged) == truth["total_parcels"], (
+            "parcel_id set mismatch on duty_usd check"
+        )
+        diff = (merged["duty_usd"].astype(float) - merged["expected_duty"]).abs()
+        worst = diff.max()
+>       assert worst <= FLOAT_TOL, (
+            f"ParcelLanded per-row duty_usd max deviation {worst:.6f} > {FLOAT_TOL}"
+        )
+E       AssertionError: ParcelLanded per-row duty_usd max deviation 13.068000 > 0.01
+E       assert np.float64(13.068) <= 0.01
+
+/tests/test_outputs.py:239: AssertionError
+_____________________ TestSKUMargin.test_total_net_margin ______________________
+
+self = <test_outputs.TestSKUMargin object at 0xffff973c20f0>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_total_net_margin(self, workbook_sheets, truth):
+        """Sum of net_margin_usd across all SKU lines must match oracle to within ±0.01."""
+        df = workbook_sheets["SKUMargin"]
+        got = float(df["net_margin_usd"].sum())
+>       assert abs(got - truth["total_net_margin_usd"]) <= FLOAT_TOL, (
+            f"Total net_margin_usd: expected {truth['total_net_margin_usd']}, got {got}"
+        )
+E       AssertionError: Total net_margin_usd: expected 556733.236, got 556781.2968
+E       assert 48.06079999997746 <= 0.01
+E        +  where 48.06079999997746 = abs((556781.2968 - 556733.236))
+
+/tests/test_outputs.py:265: AssertionError
+____________________ TestSKUMargin.test_per_line_net_margin ____________________
+
+self = <test_outputs.TestSKUMargin object at 0xffff973c22d0>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_per_line_net_margin(self, workbook_sheets, truth):
+        """Per-line net_margin_usd must match oracle to within ±0.01."""
+        df = workbook_sheets["SKUMargin"][["line_id", "net_margin_usd"]].copy()
+        expected = truth["sku_margin_df"][["line_id", "net_margin_usd"]].rename(
+            columns={"net_margin_usd": "expected_margin"}
+        )
+        merged = df.merge(expected, on="line_id")
+        assert len(merged) == truth["total_sku_lines"], (
+            "line_id set mismatch between agent output and oracle"
+        )
+        diff = (merged["net_margin_usd"] - merged["expected_margin"]).abs()
+        worst = diff.max()
+>       assert worst <= FLOAT_TOL, (
+            f"SKUMargin per-line net_margin_usd max deviation {worst:.6f} > {FLOAT_TOL}"
+        )
+E       AssertionError: SKUMargin per-line net_margin_usd max deviation 7.673130 > 0.01
+E       assert np.float64(7.673130126226283) <= 0.01
+
+/tests/test_outputs.py:281: AssertionError
+______________ TestSKUMargin.test_per_line_allocated_landed_cost _______________
+
+self = <test_outputs.TestSKUMargin object at 0xffff973c24b0>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_per_line_allocated_landed_cost(self, workbook_sheets, truth):
+        """Per-line allocated_landed_cost_usd must match oracle to within ±0.01."""
+        df = workbook_sheets["SKUMargin"][["line_id", "allocated_landed_cost_usd"]].copy()
+        expected = truth["sku_margin_df"][["line_id", "allocated_landed_cost_usd"]].rename(
+            columns={"allocated_landed_cost_usd": "expected_alloc"}
+        )
+        merged = df.merge(expected, on="line_id")
+        assert len(merged) == truth["total_sku_lines"], (
+            "line_id set mismatch on allocated_landed_cost_usd check"
+        )
+        diff = (merged["allocated_landed_cost_usd"].astype(float) - merged["expected_alloc"]).abs()
+        worst = diff.max()
+>       assert worst <= FLOAT_TOL, (
+            f"SKUMargin per-line allocated_landed_cost_usd max deviation {worst:.6f} > {FLOAT_TOL}"
+        )
+E       AssertionError: SKUMargin per-line allocated_landed_cost_usd max deviation 7.673130 > 0.01
+E       assert np.float64(7.673130126226283) <= 0.01
+
+/tests/test_outputs.py:297: AssertionError
+____________________ TestSKUMargin.test_per_line_margin_pct ____________________
+
+self = <test_outputs.TestSKUMargin object at 0xffff973c2690>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_per_line_margin_pct(self, workbook_sheets, truth):
+        """Per-line margin_pct must match oracle to within ±1e-4."""
+        df = workbook_sheets["SKUMargin"][["line_id", "margin_pct"]].copy()
+        expected = truth["sku_margin_df"][["line_id", "margin_pct"]].rename(
+            columns={"margin_pct": "expected_pct"}
+        )
+        merged = df.merge(expected, on="line_id")
+        assert len(merged) == truth["total_sku_lines"], (
+            "line_id set mismatch on margin_pct check"
+        )
+        diff = (merged["margin_pct"].astype(float) - merged["expected_pct"]).abs()
+        worst = diff.max()
+>       assert worst <= PCT_TOL, (
+            f"SKUMargin per-line margin_pct max deviation {worst:.6f} > {PCT_TOL}"
+        )
+E       AssertionError: SKUMargin per-line margin_pct max deviation 0.014789 > 0.0001
+E       assert np.float64(0.01478943394370183) <= 0.0001
+
+/tests/test_outputs.py:313: AssertionError
+__________________ TestDeMinimisExempt.test_exempt_parcel_set __________________
+
+self = <test_outputs.TestDeMinimisExempt object at 0xffff973c2a50>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_exempt_parcel_set(self, workbook_sheets, truth):
+        """Set of exempt parcel_ids must match oracle exactly."""
+        df = workbook_sheets["DeMinimisExempt"]
+        got_ids = set(df["parcel_id"].astype(str).tolist())
+        expected_ids = {str(x) for x in truth["exempt_parcel_ids"]}
+>       assert got_ids == expected_ids, (
+            f"DeMinimisExempt parcel_id set mismatch.\n"
+            f"  Missing: {expected_ids - got_ids}\n"
+            f"  Extra:   {got_ids - expected_ids}"
+        )
+E       AssertionError: DeMinimisExempt parcel_id set mismatch.
+E           Missing: {'PCL-0693'}
+E           Extra:   {'PCL-0157', 'PCL-0546', 'PCL-0030', 'PCL-0243'}
+E       assert {'PCL-0003', ...CL-0011', ...} == {'PCL-0003', ...CL-0011', ...}
+E         
+E         Extra items in the left set:
+E         'PCL-0157'
+E         'PCL-0546'
+E         'PCL-0030'
+E         'PCL-0243'
+E         Extra items in the right set:...
+E         
+E         ...Full output truncated (336 lines hidden), use '-vv' to show
+
+/tests/test_outputs.py:331: AssertionError
+______________ TestDeMinimisExempt.test_deminimis_threshold_value ______________
+
+self = <test_outputs.TestDeMinimisExempt object at 0xffff973c2c30>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_deminimis_threshold_value(self, workbook_sheets, truth):
+        """Per-row deminimis_threshold_usd must match the config threshold for the destination country."""
+        df = workbook_sheets["DeMinimisExempt"][["parcel_id", "deminimis_threshold_usd"]].copy()
+        expected = truth["exempt_df"].rename(
+            columns={"deminimis_threshold_usd": "expected_threshold"}
+        )
+        merged = df.merge(expected, on="parcel_id")
+>       assert len(merged) == len(truth["exempt_parcel_ids"]), (
+            "parcel_id set mismatch on deminimis_threshold_usd check"
+        )
+E       AssertionError: parcel_id set mismatch on deminimis_threshold_usd check
+E       assert 326 == 327
+E        +  where 326 = len(    parcel_id  deminimis_threshold_usd  expected_threshold\n0    PCL-0003               1000.00000              1000.0\n1    PCL-0004              10000.00000             10000.0\n2    PCL-0006                800.00000               800.0\n3    PCL-0007                166.60905               150.0\n4    PCL-0008                800.00000               800.0\n..        ...                      ...                 ...\n321  PCL-0696               1000.00000              1000.0\n322  PCL-0697                800.00000               800.0\n323  PCL-0698               1000.00000              1000.0\n324  PCL-0699                800.00000               800.0\n325  PCL-0700                800.00000               800.0\n\n[326 rows x 3 columns])
+E        +  and   327 = len({'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...})
+
+/tests/test_outputs.py:344: AssertionError
+_____________________ TestSummary.test_exempt_parcel_count _____________________
+
+self = <test_outputs.TestSummary object at 0xffff973c33b0>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_exempt_parcel_count(self, workbook_sheets, truth):
+        df = workbook_sheets["Summary"]
+        got = int(self._get_summary_value(df, "exempt_parcel_count"))
+>       assert got == truth["exempt_parcel_count"], (
+            f"Summary exempt_parcel_count: expected {truth['exempt_parcel_count']}, got {got}"
+        )
+E       AssertionError: Summary exempt_parcel_count: expected 327, got 330
+E       assert 330 == 327
+
+/tests/test_outputs.py:387: AssertionError
+____________________ TestSummary.test_total_landed_cost_usd ____________________
+
+self = <test_outputs.TestSummary object at 0xffff973c3590>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_total_landed_cost_usd(self, workbook_sheets, truth):
+        df = workbook_sheets["Summary"]
+        got = self._get_summary_value(df, "total_landed_cost_usd")
+>       assert abs(got - truth["total_landed_cost_usd"]) <= FLOAT_TOL, (
+            f"Summary total_landed_cost_usd: expected {truth['total_landed_cost_usd']}, got {got}"
+        )
+E       AssertionError: Summary total_landed_cost_usd: expected 453871.484, got 453823.4232
+E       assert 48.06079999997746 <= 0.01
+E        +  where 48.06079999997746 = abs((453823.4232 - 453871.484))
+
+/tests/test_outputs.py:394: AssertionError
+____________________ TestSummary.test_total_net_margin_usd _____________________
+
+self = <test_outputs.TestSummary object at 0xffff973c3770>
+workbook_sheets = {'DeMinimisExempt':     parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0    PCL-0003      ...4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190}
+truth = {'exempt_df':     parcel_id  deminimis_threshold_usd
+2    PCL-0003                   1000.0
+3    PCL-0004             ...: {'PCL-0003', 'PCL-0004', 'PCL-0006', 'PCL-0007', 'PCL-0008', 'PCL-0011', ...}, 'overall_margin_pct': 0.31897219, ...}
+
+    def test_total_net_margin_usd(self, workbook_sheets, truth):
+        df = workbook_sheets["Summary"]
+        got = self._get_summary_value(df, "total_net_margin_usd")
+>       assert abs(got - truth["total_net_margin_usd"]) <= FLOAT_TOL, (
+            f"Summary total_net_margin_usd: expected {truth['total_net_margin_usd']}, got {got}"
+        )
+E       AssertionError: Summary total_net_margin_usd: expected 556733.236, got 556781.2968
+E       assert 48.06079999997746 <= 0.01
+E        +  where 48.06079999997746 = abs((556781.2968 - 556733.236))
+
+/tests/test_outputs.py:401: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestWorkbookStructure::test_workbook_exists
+PASSED ../tests/test_outputs.py::TestWorkbookStructure::test_sheet_names_ordered
+PASSED ../tests/test_outputs.py::TestParcelLanded::test_required_columns
+PASSED ../tests/test_outputs.py::TestParcelLanded::test_row_count
+PASSED ../tests/test_outputs.py::TestParcelLanded::test_sum_surcharge_usd
+PASSED ../tests/test_outputs.py::TestParcelLanded::test_per_row_billable_weight
+PASSED ../tests/test_outputs.py::TestSKUMargin::test_required_columns
+PASSED ../tests/test_outputs.py::TestSKUMargin::test_row_count
+PASSED ../tests/test_outputs.py::TestDeMinimisExempt::test_required_columns
+PASSED ../tests/test_outputs.py::TestSummary::test_required_columns
+PASSED ../tests/test_outputs.py::TestSummary::test_required_metrics_present
+PASSED ../tests/test_outputs.py::TestSummary::test_total_parcels
+PASSED ../tests/test_outputs.py::TestSummary::test_overall_margin_pct
+PASSED ../tests/test_outputs.py::TestSummary::test_metric_row_order
+FAILED ../tests/test_outputs.py::TestParcelLanded::test_total_landed_cost_per_parcel
+FAILED ../tests/test_outputs.py::TestParcelLanded::test_sum_total_landed_cost
+FAILED ../tests/test_outputs.py::TestParcelLanded::test_sum_duty_usd - Assert...
+FAILED ../tests/test_outputs.py::TestParcelLanded::test_per_row_is_deminimis_exempt
+FAILED ../tests/test_outputs.py::TestParcelLanded::test_per_row_duty_usd - As...
+FAILED ../tests/test_outputs.py::TestSKUMargin::test_total_net_margin - Asser...
+FAILED ../tests/test_outputs.py::TestSKUMargin::test_per_line_net_margin - As...
+FAILED ../tests/test_outputs.py::TestSKUMargin::test_per_line_allocated_landed_cost
+FAILED ../tests/test_outputs.py::TestSKUMargin::test_per_line_margin_pct - As...
+FAILED ../tests/test_outputs.py::TestDeMinimisExempt::test_exempt_parcel_set
+FAILED ../tests/test_outputs.py::TestDeMinimisExempt::test_deminimis_threshold_value
+FAILED ../tests/test_outputs.py::TestSummary::test_exempt_parcel_count - Asse...
+FAILED ../tests/test_outputs.py::TestSummary::test_total_landed_cost_usd - As...
+FAILED ../tests/test_outputs.py::TestSummary::test_total_net_margin_usd - Ass...
+======================== 14 failed, 14 passed in 1.39s =========================

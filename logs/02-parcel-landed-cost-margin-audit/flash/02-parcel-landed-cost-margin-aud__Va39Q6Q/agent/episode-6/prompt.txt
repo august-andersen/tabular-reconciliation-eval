@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 -c "import pandas as pd; df = pd.read_csv('/root/data/fx_rates.csv'); print(df['currency_code'].unique()); print(df.head(20))"
+

@@ -1,0 +1,35 @@
+New Terminal Output:
+
+57       SUB-00347     AMD-0058        upgrade     2024-11-16  2024-11-16  2024-11-19
+root@f575f3076f3e:~# cat << 'EOF' > inspect_overlap.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> merged = amend.merge(sub, on='subscription_id', suffixes=('_amend', '_sub'))
+> paused_amends = merged[merged['pause_date'].notna()]
+>
+> # Let's see if there is any amendment for a paused subscription where amendment_date is outside [pause_date, resume_date]
+> # Let's print amendment_date, pause_date, resume_date for all of them to check inclusive/exclusive boundaries
+> for idx, row in paused_amends.iterrows():
+>     amend_dt = pd.to_datetime(row['amendment_date'])
+>     pause_dt = pd.to_datetime(row['pause_date'])
+>     resume_dt = pd.to_datetime(row['resume_date'])
+>     is_inside_inclusive = pause_dt <= amend_dt <= resume_dt
+>     is_inside_exclusive = pause_dt <= amend_dt < resume_dt
+>     print(f"{row['subscription_id']} | Amend: {row['amendment_date']} | Pause: {row['pause_date']} to {row['resume_date']} | Inc: {is_inside_inclusive} | Exc:
+ {is_inside_exclusive}")
+> EOF
+root@f575f3076f3e:~# python3 inspect_overlap.py
+SUB-00347 | Amend: 2024-11-16 | Pause: 2024-11-16 to 2024-11-19 | Inc: True | Exc: True
+SUB-00380 | Amend: 2024-11-21 | Pause: 2024-11-18 to 2024-11-23 | Inc: True | Exc: True
+SUB-00303 | Amend: 2024-11-17 | Pause: 2024-11-15 to 2024-11-22 | Inc: True | Exc: True
+SUB-00017 | Amend: 2024-11-19 | Pause: 2024-11-16 to 2024-11-22 | Inc: True | Exc: True
+SUB-00303 | Amend: 2024-11-17 | Pause: 2024-11-15 to 2024-11-22 | Inc: True | Exc: True
+SUB-00058 | Amend: 2024-11-07 | Pause: 2024-11-06 to 2024-11-08 | Inc: True | Exc: True
+SUB-00045 | Amend: 2024-11-06 | Pause: 2024-11-06 to 2024-11-08 | Inc: True | Exc: True
+SUB-00380 | Amend: 2024-11-20 | Pause: 2024-11-18 to 2024-11-23 | Inc: True | Exc: True
+SUB-00141 | Amend: 2024-11-15 | Pause: 2024-11-13 to 2024-11-17 | Inc: True | Exc: True
+SUB-00378 | Amend: 2024-11-13 | Pause: 2024-11-12 to 2024-11-19 | Inc: True | Exc: True
+SUB-00303 | Amend: 2024-11-16 | Pause: 2024-11-15 to 2024-11-22 | Inc: True | Exc: True
+SUB-00347 | Amend: 2024-11-16 | Pause: 2024-11-16 to 2024-11-19 | Inc: True | Exc: True
+root@f575f3076f3e:~#

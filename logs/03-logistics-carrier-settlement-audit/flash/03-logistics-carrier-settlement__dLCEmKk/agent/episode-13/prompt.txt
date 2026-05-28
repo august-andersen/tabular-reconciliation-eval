@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "
+> import pandas as pd
+> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+> cars = pd.read_csv('/root/data/carriers.csv')
+> print('Invoices unique carriers:', sorted(inv['carrier_id'].unique()))
+> print('Carriers master:', dict(zip(cars['carrier_id'], cars['carrier_name'])))
+> "
+Invoices unique carriers: ['C001', 'C002', 'C003', 'C004', 'C005', 'C006', 'C007', 'C008', 'C009', 'C010']
+Carriers master: {'C001': 'Apex Freight', 'C002': 'BlueLine Logistics', 'C003': 'Cascade Carriers', 'C004': 'Delta Transport', 'C005': 'Eagle Express', 'C006':
+'FastLane Shipping', 'C007': 'Global Moves', 'C008': 'Harbor Freight Lines', 'C009': 'Interstate Cargo', 'C010': 'Jetway Distribution'}
+root@ff997fef558b:~#

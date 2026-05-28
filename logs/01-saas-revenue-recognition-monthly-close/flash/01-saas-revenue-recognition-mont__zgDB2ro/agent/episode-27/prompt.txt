@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "
+> import pandas as pd
+> import numpy as np
+>
+> subs = pd.read_csv('/root/data/subscriptions.csv')
+> amends = pd.read_csv('/root/data/amendments.csv')
+> events = pd.read_csv('/root/data/billing_events.csv')
+> open_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+>
+> # Calculate net billed in period per subscription
+> billed = events.groupby('subscription_id')['amount'].sum().reset_index()
+> billed.columns = ['subscription_id', 'billed_in_period']
+>
+> print(billed.head())
+> print('Min billed:', billed.billed_in_period.min(), 'Max billed:', billed.billed_in_period.max())
+> "
+

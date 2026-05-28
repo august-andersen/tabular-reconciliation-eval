@@ -1,0 +1,43 @@
+{
+    "id": "31fb67ab-96f6-4097-9758-bc97d3f3e6b1",
+    "started_at": "2026-05-27T23:04:11.473556",
+    "updated_at": "2026-05-27T23:07:09.285093",
+    "finished_at": "2026-05-27T23:07:09.285093",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__gemini-3.5-flash__adhoc": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "06-pharmacy-340b-rebate-workbook__GJ9jjL3",
+                            "06-pharmacy-340b-rebate-workbook__yfxzJua",
+                            "06-pharmacy-340b-rebate-workbook__KZgcD8q"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1451314,
+        "n_cache_tokens": 926848,
+        "n_output_tokens": 52379,
+        "cost_usd": 1.3971372
+    }
+}

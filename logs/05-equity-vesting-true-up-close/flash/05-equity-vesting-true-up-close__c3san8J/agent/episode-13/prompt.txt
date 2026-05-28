@@ -1,0 +1,17 @@
+New Terminal Output:
+
+239   G-1239    2024-06-01            12        2500.0  annual_pct_bps
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs[vs['rate_basis'] == 'shares_per_period'].he
+ad(10))"
+    grant_id vesting_start  cliff_months  vesting_rate         rate_basis
+344   G-1344    2022-07-01            12          75.0  shares_per_period
+345   G-1345    2022-03-01            12         100.0  shares_per_period
+346   G-1346    2025-09-01            12          50.0  shares_per_period
+347   G-1347    2023-03-01             0          75.0  shares_per_period
+348   G-1348    2022-10-01            12         125.0  shares_per_period
+349   G-1349    2024-02-01            12         125.0  shares_per_period
+350   G-1350    2023-03-01            12          75.0  shares_per_period
+351   G-1351    2025-07-01            12          75.0  shares_per_period
+352   G-1352    2022-08-01            12          75.0  shares_per_period
+353   G-1353    2023-09-01            12         100.0  shares_per_period
+root@9f4ff8d4b796:~#

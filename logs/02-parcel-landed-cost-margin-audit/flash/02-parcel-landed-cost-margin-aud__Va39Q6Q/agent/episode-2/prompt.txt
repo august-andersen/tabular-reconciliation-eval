@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 --version
+Python 3.12.3
+root@1aa3286d6b36:~# python3 -c "import pandas; import openpyxl; print('Pandas and Openpyxl are installed')"
+

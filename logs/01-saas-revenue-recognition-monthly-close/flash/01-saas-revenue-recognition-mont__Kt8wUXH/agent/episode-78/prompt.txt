@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting value: line 5 column 20 (char 292) | Content preview: '{\n  "analysis": "The temporary scripts are removed and the generated spreadsheet at `/root/revrec_cl'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -V
+Python 3.12.3
+root@9f4ff8d4b796:~# python3 -c "import pandas, openpyxl; print('Pandas and Openpyxl are available')"
+Pandas and Openpyxl are available
+root@9f4ff8d4b796:~#

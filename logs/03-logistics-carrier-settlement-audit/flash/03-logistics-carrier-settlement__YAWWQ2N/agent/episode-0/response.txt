@@ -1,0 +1,10 @@
+{
+  "analysis": "I am starting the task by exploring the contents of `/root/data` and checking the files.",
+  "plan": "I will run `ls -la /root/data` to see the exact filenames and their sizes, and then look at the first few lines of each file.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /root/data\n",
+      "duration": 0.5
+    }
+  ]
+}

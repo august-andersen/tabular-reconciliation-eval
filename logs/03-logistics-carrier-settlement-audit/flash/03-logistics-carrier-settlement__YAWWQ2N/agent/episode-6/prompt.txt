@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# python3 -c "from decimal import Decimal, ROUND_HALF_EVEN; val = Decimal('4.255').quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN); print
+(val)"
+4.26
+root@d0d1a4eac83d:~#

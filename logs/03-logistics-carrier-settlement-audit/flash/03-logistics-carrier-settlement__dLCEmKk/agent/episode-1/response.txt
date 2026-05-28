@@ -1,0 +1,10 @@
+{
+  "analysis": "I need to see the header and first few lines of each file under `/root/data`.",
+  "plan": "I will execute `head` on all the files in `/root/data` to understand the columns, delimiters, and rounding methods (e.g. for accessorials).",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 /root/data/*.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

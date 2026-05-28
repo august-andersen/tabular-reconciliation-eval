@@ -1,0 +1,40 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > check_summary.py
+> import pandas as pd
+> from check_details import res_df, rsu_sheet
+> fv = pd.read_csv('data/grant_date_fair_value.csv')
+> merged = pd.merge(res_df, fv, on='grant_id')
+> merged['accrual'] = merged['shares_vested_this_quarter'] * merged['fv_per_share']
+> asc718_accrual_usd = merged['accrual'].sum()
+> total_shares_vested = int(round(res_df['shares_vested_this_quarter'].sum()))
+> withholding_total_usd = rsu_sheet['tax_due'].sum()
+> status_token = 'HIGH' if asc718_accrual_usd >= 250000.0 else 'NORMAL'
+> print('overall_status:', status_token)
+> print('total_shares_vested:', total_shares_vested)
+> print('asc718_accrual_usd:', asc718_accrual_usd)
+> print('withholding_total_usd:', withholding_total_usd)
+> EOF
+root@71679224fdc5:~# python3 check_summary.py
+Total rows: 380
+Vested this quarter (sum): 210187.23066666664
+Cumulative vested (sum): 2017611.9253333332
+Forfeited (sum): 22220.346000000005
+Vesting Detail rows: 380
+Forfeiture Roster rows: 6
+  grant_id employee_id   event_type  event_date  shares_forfeited
+0   G-1048      E-0849  termination  2026-01-19          1208.346
+1   G-1126      E-0707  termination  2026-01-22         11250.140
+2   G-1208      E-0462  termination  2026-03-16          1166.660
+3   G-1236      E-1153  termination  2026-02-23          3400.000
+4   G-1296      E-0408  termination  2026-01-19          4750.000
+5   G-1300      E-0906  termination  2026-03-23           445.200
+Cap Table Delta rows: 277
+409A Event Register rows: 14
+RSU Withholding rows: 140
+RSU Withholding tax sum: 147943.8870232987
+overall_status: HIGH
+total_shares_vested: 210187
+asc718_accrual_usd: 2757907.7338333335
+withholding_total_usd: 147943.8870232987
+root@71679224fdc5:~#

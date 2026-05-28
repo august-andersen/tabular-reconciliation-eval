@@ -1,0 +1,38 @@
+New Terminal Output:
+
+root@cb66690a1767:~# head -n 5 /root/data/*.csv
+==> /root/data/carrier_surcharges.csv <==
+parcel_id,charge_type,amount_usd
+PCL-0002,signature_required,21.9
+PCL-0002,fuel_surcharge,4.57
+PCL-0004,fuel_surcharge,19.99
+PCL-0005,fuel_surcharge,9.29
+
+==> /root/data/fx_rates.csv <==
+rate_date,currency_code,usd_per_unit
+2025-04-01,GBP,1.276971
+2025-04-01,EUR,1.066251
+2025-04-01,CAD,0.728751
+2025-04-02,GBP,1.256161
+
+==> /root/data/landed_cost_config.csv <==
+config_key,config_value
+deminimis_US,800.0
+deminimis_GB,135.0
+deminimis_DE,150.0
+deminimis_CA,20.0
+
+==> /root/data/parcel_lines.csv <==
+line_id,parcel_id,sku,quantity,unit_cost_usd,sale_price_usd
+LN-00001,PCL-0001,SKU-0119,1,50.88,159.77
+LN-00002,PCL-0001,SKU-0038,1,41.44,87.13
+LN-00003,PCL-0001,SKU-0140,8,28.88,94.15
+LN-00004,PCL-0002,SKU-0098,1,20.05,59.48
+
+==> /root/data/parcels.csv <==
+parcel_id,shipment_date,destination_country,carrier,declared_value_usd,actual_weight_kg,dim_weight_kg
+PCL-0001,2025-04-04,GB,FedEx,951.53,12.78,26.553
+PCL-0002,2025-04-15,AU,UPS,1165.44,25.851,73.873
+PCL-0003,2025-04-22,AU,UPS,923.48,10.337,16.165
+PCL-0004,2025-04-01,JP,UPS,1166.41,22.906,10.576
+root@cb66690a1767:~#

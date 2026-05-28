@@ -1,0 +1,6 @@
+New Terminal Output:
+
+Found 8 exception subscriptions
+Saved revrec_close_november.xlsx successfully!
+root@38116bf68749:~#
+root@38116bf68749:~#

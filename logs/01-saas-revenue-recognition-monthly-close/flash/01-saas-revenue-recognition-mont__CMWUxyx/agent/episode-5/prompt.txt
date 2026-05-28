@@ -1,0 +1,34 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > inspect_data.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> def_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+>
+> print("Subscription status values:", sub['status'].unique())
+> print("Active subscriptions with pause details:")
+> print(sub[sub['pause_date'].notna() | sub['resume_date'].notna()][['subscription_id', 'status', 'pause_date', 'resume_date']].head(10))
+> print("Number of subscriptions:", len(sub))
+> print("Number of amendments:", len(amend))
+> print("Number of billing events:", len(bill))
+> EOF
+root@f575f3076f3e:~# python3 inspect_data.py
+Subscription status values: ['active' 'paused']
+Active subscriptions with pause details:
+    subscription_id  status  pause_date resume_date
+12        SUB-00013  paused  2024-11-04  2024-11-07
+15        SUB-00016  paused  2024-11-07  2024-11-10
+16        SUB-00017  paused  2024-11-16  2024-11-22
+44        SUB-00045  paused  2024-11-06  2024-11-08
+47        SUB-00048  paused  2024-11-17  2024-11-21
+52        SUB-00053  paused  2024-11-10  2024-11-15
+57        SUB-00058  paused  2024-11-06  2024-11-08
+71        SUB-00072  paused  2024-11-16  2024-11-22
+114       SUB-00115  paused  2024-11-07  2024-11-15
+125       SUB-00126  paused  2024-11-06  2024-11-14
+Number of subscriptions: 400
+Number of amendments: 60
+Number of billing events: 1200
+root@f575f3076f3e:~#

@@ -1,0 +1,173 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 17,
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779937546.0222924,
+            "stop": 1779937547.4012544
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists",
+                "status": "passed",
+                "duration": 0.0010530830000092806,
+                "start": 1779937546.7623043,
+                "stop": 1779937546.76392,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_sheet_order",
+                "status": "passed",
+                "duration": 0.11141058400000503,
+                "start": 1779937546.7648258,
+                "stop": 1779937546.8767066,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns",
+                "status": "passed",
+                "duration": 0.01080766699999458,
+                "start": 1779937546.8776767,
+                "stop": 1779937546.8888233,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns",
+                "status": "passed",
+                "duration": 0.032987748999993016,
+                "start": 1779937546.8890321,
+                "stop": 1779937546.9224179,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_columns",
+                "status": "passed",
+                "duration": 0.006865666999999576,
+                "start": 1779937546.9226828,
+                "stop": 1779937546.9299822,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns",
+                "status": "passed",
+                "duration": 0.006540792000002682,
+                "start": 1779937546.9309814,
+                "stop": 1779937546.9378543,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set",
+                "status": "passed",
+                "duration": 0.007379417000002775,
+                "start": 1779937546.9395812,
+                "stop": 1779937546.947598,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count",
+                "status": "passed",
+                "duration": 0.009631415999997728,
+                "start": 1779937546.947822,
+                "stop": 1779937546.9578633,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier",
+                "status": "passed",
+                "duration": 0.006817374999997128,
+                "start": 1779937546.9606416,
+                "stop": 1779937546.9678476,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals",
+                "status": "passed",
+                "duration": 0.007639291000010928,
+                "start": 1779937546.9682086,
+                "stop": 1779937546.9763346,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values",
+                "status": "passed",
+                "duration": 0.07026116599999455,
+                "start": 1779937546.9767773,
+                "stop": 1779937547.0480125,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id",
+                "status": "passed",
+                "duration": 0.06465170799999242,
+                "start": 1779937547.0491543,
+                "stop": 1779937547.1221492,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id",
+                "status": "passed",
+                "duration": 0.0531602500000119,
+                "start": 1779937547.1234608,
+                "stop": 1779937547.1831667,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id",
+                "status": "passed",
+                "duration": 0.04224345800000151,
+                "start": 1779937547.1847413,
+                "stop": 1779937547.2329648,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code",
+                "status": "passed",
+                "duration": 0.02099220799999557,
+                "start": 1779937547.234715,
+                "stop": 1779937547.2568505,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary",
+                "status": "passed",
+                "duration": 0.024230832000000646,
+                "start": 1779937547.2585337,
+                "stop": 1779937547.2860534,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric",
+                "status": "passed",
+                "duration": 0.11361895800000354,
+                "start": 1779937547.2869153,
+                "stop": 1779937547.401149,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

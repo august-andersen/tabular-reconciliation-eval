@@ -1,0 +1,11 @@
+New Terminal Output:
+
+erged = bill.merge(subs, on='subscription_id', how='inner'); print(merged.groupby('product_line')['amount'].sum())"
+product_line
+Analytics      880980.01
+Core          1196267.17
+Enterprise    1110846.09
+Support        891421.75
+Name: amount, dtype: float64
+root@38116bf68749:~#
+root@38116bf68749:~#

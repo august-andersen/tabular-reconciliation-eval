@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > test.py
+> import pandas as pd
+> print("Loading files...")
+> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+> events = pd.read_csv('data/event_log.csv')
+> fv = pd.read_csv('data/grant_date_fair_value.csv')
+> withholding = pd.read_csv('data/withholding_assumptions.csv')
+> basis = pd.read_csv('data/reference/vesting_basis_codes.csv')
+>
+> print("Grants:", len(grants))
+> print("Schedules:", len(schedules))
+> print("Events:", len(events))
+> print("FV:", len(fv))
+> print("Withholding:", len(withholding))
+> print("Basis:", len(basis))
+> EOF
+root@71679224fdc5:~# python3 test.py
+Loading files...
+Grants: 380
+Schedules: 380
+Events: 14
+FV: 380
+Withholding: 5
+Basis: 3
+root@71679224fdc5:~#

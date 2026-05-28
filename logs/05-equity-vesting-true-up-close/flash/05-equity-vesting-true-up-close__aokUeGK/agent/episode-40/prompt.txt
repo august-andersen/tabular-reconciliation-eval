@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 132 (char 133) | Content preview: '{\n  "analysis": "This is extremely useful. Let\'s think carefully about how to calculate cumulative v'...
+
+Please fix these issues and provide a proper JSON response.

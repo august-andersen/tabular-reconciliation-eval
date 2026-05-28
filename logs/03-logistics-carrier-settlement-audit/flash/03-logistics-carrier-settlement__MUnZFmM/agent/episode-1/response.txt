@@ -1,0 +1,10 @@
+{
+  "analysis": "Let's inspect the files in `data/` to see their structure and columns. I'll read a few lines of each.",
+  "plan": "Run head on each file in /root/data to see the exact columns and some examples of the data.",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 data/*.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 98 (char 99) | Content preview: '{\n  "analysis": "Wow, the total recognized is 2003165.593369863, and exceptions count is exactly 8.\n'...
+
+Please fix these issues and provide a proper JSON response.

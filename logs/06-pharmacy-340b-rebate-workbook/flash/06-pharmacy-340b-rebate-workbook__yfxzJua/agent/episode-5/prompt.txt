@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 6 column 35 (char 512) | Content preview: '{\n  "analysis": "Let\'s write a python script to load and analyze all these files and perform the rec'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779941010.9445133,
+            "stop": 1779941011.359168
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist",
+                "status": "passed",
+                "duration": 0.04572579199999893,
+                "start": 1779941011.175668,
+                "stop": 1779941011.2220006,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts",
+                "status": "passed",
+                "duration": 0.03369862600000317,
+                "start": 1779941011.22276,
+                "stop": 1779941011.2570643,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_summary_totals",
+                "status": "passed",
+                "duration": 0.02374770800000192,
+                "start": 1779941011.25729,
+                "stop": 1779941011.2813706,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values",
+                "status": "passed",
+                "duration": 0.02390133299999775,
+                "start": 1779941011.2815952,
+                "stop": 1779941011.3060043,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total",
+                "status": "passed",
+                "duration": 0.026215501000010022,
+                "start": 1779941011.3062935,
+                "stop": 1779941011.3328092,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_withholding_total",
+                "status": "passed",
+                "duration": 0.023693998999988253,
+                "start": 1779941011.3330128,
+                "stop": 1779941011.3590796,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

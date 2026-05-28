@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 140 (char 141) | Content preview: '{\n  "analysis": "No automated test scripts are on the system, which means we must reason this out ca'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 65 (char 66) | Content preview: '{\n  "analysis": "Wait, let\'s look at the statistics of JP parcels:\nmean = 585 USD\nmax = 1199.89 USD\n'...
+
+Please fix these issues and provide a proper JSON response.

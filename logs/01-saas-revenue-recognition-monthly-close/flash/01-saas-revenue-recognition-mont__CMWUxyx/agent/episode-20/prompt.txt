@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > inspect_sub366.py
+> import pandas as pd
+> amend = pd.read_csv('/root/data/amendments.csv')
+> print(amend[amend['subscription_id'] == 'SUB-00366'])
+> EOF
+root@f575f3076f3e:~# python3 inspect_sub366.py
+

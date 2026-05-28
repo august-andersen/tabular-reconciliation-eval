@@ -1,0 +1,7 @@
+New Terminal Output:
+
+t())) for x in inv['accessorial_codes'].dropna()))"
+False
+root@ff997fef558b:~# echo 'ok'
+ok
+root@ff997fef558b:~#

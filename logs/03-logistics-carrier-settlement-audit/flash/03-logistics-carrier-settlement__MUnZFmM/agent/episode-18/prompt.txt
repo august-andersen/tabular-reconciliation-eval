@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@619b2352883f:~# python3 -c "with open('process.py') as f: lines = f.readlines(); [print(f'{i+1}: {repr(line)}') for i, line in enumerate(lines) if 'ws_deta
+il.append' in line or 'ws_detail.append' in lines[max(0, i-1)]]"
+204: "ws_detail.append(['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', '
+variance', 'status'])\n"
+205: 'for row in invoice_details:\n'
+206: "    ws_detail.append([row['invoice_id'], row['carrier_id'], row['service_code'], row['claimed_amount'], row['computed_base'], row['fuel_surcharge'], row['
+accessorial_total'], row['total_payable'], row['variance'], row['status']])\n"
+207: '\n'
+root@619b2352883f:~#

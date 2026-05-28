@@ -1,0 +1,42 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> for fn in ['dispensing_claims.csv', 'eligible_patient_register.csv', 'medicaid_carve_out_list.csv', 'wholesaler_invoices.csv']:
+>     df = pd.read_csv('/root/data/' + fn)
+>     print(fn)
+>     print(df.isnull().sum())
+>     print('---')
+> "
+dispensing_claims.csv
+claim_id                  0
+dispense_date             0
+ndc                       0
+patient_id                0
+prescriber_id             0
+payer_program_id          0
+contract_pharmacy_flag    0
+dispensed_qty             0
+ingredient_cost_usd       0
+dtype: int64
+---
+eligible_patient_register.csv
+patient_id                0
+eligibility_start_date    0
+eligibility_end_date      0
+dtype: int64
+---
+medicaid_carve_out_list.csv
+carve_out_program_id    0
+plan_name               0
+applies_when            0
+dtype: int64
+---
+wholesaler_invoices.csv
+ndc                  0
+ceiling_price_usd    0
+wac_price_usd        0
+invoice_id           0
+dtype: int64
+---
+root@66b764a95aae:~#

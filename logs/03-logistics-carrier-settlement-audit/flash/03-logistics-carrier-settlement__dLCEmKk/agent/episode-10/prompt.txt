@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "
+> import pandas as pd
+> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+> man = pd.read_csv('/root/data/shipment_manifests.csv')
+> missing = set(inv['invoice_id']) - set(man['invoice_id'])
+> print('Invoices missing in manifest:', missing)
+> "
+Invoices missing in manifest: set()
+root@ff997fef558b:~#

@@ -1,0 +1,409 @@
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 4.6 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 6.6 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 23.7 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 28 items
+
+../tests/test_outputs.py::TestWorkbookStructure::test_workbook_exists FAILED [  3%]
+../tests/test_outputs.py::TestWorkbookStructure::test_sheet_names_ordered ERROR [  7%]
+../tests/test_outputs.py::TestParcelLanded::test_required_columns ERROR  [ 10%]
+../tests/test_outputs.py::TestParcelLanded::test_row_count ERROR         [ 14%]
+../tests/test_outputs.py::TestParcelLanded::test_total_landed_cost_per_parcel ERROR [ 17%]
+../tests/test_outputs.py::TestParcelLanded::test_sum_total_landed_cost ERROR [ 21%]
+../tests/test_outputs.py::TestParcelLanded::test_sum_duty_usd ERROR      [ 25%]
+../tests/test_outputs.py::TestParcelLanded::test_sum_surcharge_usd ERROR [ 28%]
+../tests/test_outputs.py::TestParcelLanded::test_per_row_billable_weight ERROR [ 32%]
+../tests/test_outputs.py::TestParcelLanded::test_per_row_is_deminimis_exempt ERROR [ 35%]
+../tests/test_outputs.py::TestParcelLanded::test_per_row_duty_usd ERROR  [ 39%]
+../tests/test_outputs.py::TestSKUMargin::test_required_columns ERROR     [ 42%]
+../tests/test_outputs.py::TestSKUMargin::test_row_count ERROR            [ 46%]
+../tests/test_outputs.py::TestSKUMargin::test_total_net_margin ERROR     [ 50%]
+../tests/test_outputs.py::TestSKUMargin::test_per_line_net_margin ERROR  [ 53%]
+../tests/test_outputs.py::TestSKUMargin::test_per_line_allocated_landed_cost ERROR [ 57%]
+../tests/test_outputs.py::TestSKUMargin::test_per_line_margin_pct ERROR  [ 60%]
+../tests/test_outputs.py::TestDeMinimisExempt::test_required_columns ERROR [ 64%]
+../tests/test_outputs.py::TestDeMinimisExempt::test_exempt_parcel_set ERROR [ 67%]
+../tests/test_outputs.py::TestDeMinimisExempt::test_deminimis_threshold_value ERROR [ 71%]
+../tests/test_outputs.py::TestSummary::test_required_columns ERROR       [ 75%]
+../tests/test_outputs.py::TestSummary::test_required_metrics_present ERROR [ 78%]
+../tests/test_outputs.py::TestSummary::test_total_parcels ERROR          [ 82%]
+../tests/test_outputs.py::TestSummary::test_exempt_parcel_count ERROR    [ 85%]
+../tests/test_outputs.py::TestSummary::test_total_landed_cost_usd ERROR  [ 89%]
+../tests/test_outputs.py::TestSummary::test_total_net_margin_usd ERROR   [ 92%]
+../tests/test_outputs.py::TestSummary::test_overall_margin_pct ERROR     [ 96%]
+../tests/test_outputs.py::TestSummary::test_metric_row_order ERROR       [100%]
+
+==================================== ERRORS ====================================
+_______ ERROR at setup of TestWorkbookStructure.test_sheet_names_ordered _______
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+___________ ERROR at setup of TestParcelLanded.test_required_columns ___________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+______________ ERROR at setup of TestParcelLanded.test_row_count _______________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____ ERROR at setup of TestParcelLanded.test_total_landed_cost_per_parcel _____
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+________ ERROR at setup of TestParcelLanded.test_sum_total_landed_cost _________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____________ ERROR at setup of TestParcelLanded.test_sum_duty_usd _____________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+__________ ERROR at setup of TestParcelLanded.test_sum_surcharge_usd ___________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_______ ERROR at setup of TestParcelLanded.test_per_row_billable_weight ________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____ ERROR at setup of TestParcelLanded.test_per_row_is_deminimis_exempt ______
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+___________ ERROR at setup of TestParcelLanded.test_per_row_duty_usd ___________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+____________ ERROR at setup of TestSKUMargin.test_required_columns _____________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+________________ ERROR at setup of TestSKUMargin.test_row_count ________________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+____________ ERROR at setup of TestSKUMargin.test_total_net_margin _____________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+___________ ERROR at setup of TestSKUMargin.test_per_line_net_margin ___________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____ ERROR at setup of TestSKUMargin.test_per_line_allocated_landed_cost ______
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+___________ ERROR at setup of TestSKUMargin.test_per_line_margin_pct ___________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_________ ERROR at setup of TestDeMinimisExempt.test_required_columns __________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_________ ERROR at setup of TestDeMinimisExempt.test_exempt_parcel_set _________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____ ERROR at setup of TestDeMinimisExempt.test_deminimis_threshold_value _____
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____________ ERROR at setup of TestSummary.test_required_columns ______________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_________ ERROR at setup of TestSummary.test_required_metrics_present __________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_______________ ERROR at setup of TestSummary.test_total_parcels _______________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+____________ ERROR at setup of TestSummary.test_exempt_parcel_count ____________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+___________ ERROR at setup of TestSummary.test_total_landed_cost_usd ___________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+___________ ERROR at setup of TestSummary.test_total_net_margin_usd ____________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+____________ ERROR at setup of TestSummary.test_overall_margin_pct _____________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+_____________ ERROR at setup of TestSummary.test_metric_row_order ______________
+
+    @pytest.fixture(scope="module")
+    def workbook_sheets():
+>       assert WORKBOOK.exists(), f"Missing output workbook: {WORKBOOK}"
+E       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:107: AssertionError
+=================================== FAILURES ===================================
+__________________ TestWorkbookStructure.test_workbook_exists __________________
+
+self = <test_outputs.TestWorkbookStructure object at 0xffff80eb7e60>
+
+    def test_workbook_exists(self):
+>       assert WORKBOOK.exists(), f"Output file not found: {WORKBOOK}"
+E       AssertionError: Output file not found: /root/landed_cost_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists
+
+/tests/test_outputs.py:120: AssertionError
+=========================== short test summary info ============================
+ERROR ../tests/test_outputs.py::TestWorkbookStructure::test_sheet_names_ordered
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_required_columns - Ass...
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_row_count - AssertionE...
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_total_landed_cost_per_parcel
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_sum_total_landed_cost
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_sum_duty_usd - Asserti...
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_sum_surcharge_usd - As...
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_per_row_billable_weight
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_per_row_is_deminimis_exempt
+ERROR ../tests/test_outputs.py::TestParcelLanded::test_per_row_duty_usd - Ass...
+ERROR ../tests/test_outputs.py::TestSKUMargin::test_required_columns - Assert...
+ERROR ../tests/test_outputs.py::TestSKUMargin::test_row_count - AssertionErro...
+ERROR ../tests/test_outputs.py::TestSKUMargin::test_total_net_margin - Assert...
+ERROR ../tests/test_outputs.py::TestSKUMargin::test_per_line_net_margin - Ass...
+ERROR ../tests/test_outputs.py::TestSKUMargin::test_per_line_allocated_landed_cost
+ERROR ../tests/test_outputs.py::TestSKUMargin::test_per_line_margin_pct - Ass...
+ERROR ../tests/test_outputs.py::TestDeMinimisExempt::test_required_columns - ...
+ERROR ../tests/test_outputs.py::TestDeMinimisExempt::test_exempt_parcel_set
+ERROR ../tests/test_outputs.py::TestDeMinimisExempt::test_deminimis_threshold_value
+ERROR ../tests/test_outputs.py::TestSummary::test_required_columns - Assertio...
+ERROR ../tests/test_outputs.py::TestSummary::test_required_metrics_present - ...
+ERROR ../tests/test_outputs.py::TestSummary::test_total_parcels - AssertionEr...
+ERROR ../tests/test_outputs.py::TestSummary::test_exempt_parcel_count - Asser...
+ERROR ../tests/test_outputs.py::TestSummary::test_total_landed_cost_usd - Ass...
+ERROR ../tests/test_outputs.py::TestSummary::test_total_net_margin_usd - Asse...
+ERROR ../tests/test_outputs.py::TestSummary::test_overall_margin_pct - Assert...
+ERROR ../tests/test_outputs.py::TestSummary::test_metric_row_order - Assertio...
+FAILED ../tests/test_outputs.py::TestWorkbookStructure::test_workbook_exists
+========================= 1 failed, 27 errors in 0.96s =========================

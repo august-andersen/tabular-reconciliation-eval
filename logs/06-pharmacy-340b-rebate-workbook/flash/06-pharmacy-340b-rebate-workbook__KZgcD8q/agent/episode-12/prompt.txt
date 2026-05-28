@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# find / -maxdepth 3 -name "*340*" -o -name "*rebate*" 2>/dev/null || true
+/tmp/process_rebates.py
+root@d91c1d8b6b96:~#

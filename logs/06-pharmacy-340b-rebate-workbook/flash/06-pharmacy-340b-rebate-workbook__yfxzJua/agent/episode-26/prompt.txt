@@ -1,0 +1,68 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/verify_reconciliation.py
+> import openpyxl
+> import pandas as pd
+>
+> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+> print("Sheets found:", wb.sheetnames)
+>
+> # Expected structure from output_layout_hint.csv
+> expected_sheets = [
+>     ('Claim Eligibility', ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']),
+>     ('NDC Rebate Detail', ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']),
+>     ('Duplicate Discount Exceptions', ['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']),
+>     ('Wholesaler Reconciliation', ['metric', 'value'])
+> ]
+>
+> for i, (sheet_name, expected_headers) in enumerate(expected_sheets):
+>     if sheet_name not in wb.sheetnames:
+>         print(f"ERROR: Sheet {sheet_name} not found!")
+>         continue
+>
+>     # check sheet index/order
+>     actual_index = wb.sheetnames.index(sheet_name)
+>     if actual_index != i:
+>         print(f"ERROR: Sheet {sheet_name} is at index {actual_index} but expected at {i}!")
+>
+>     ws = wb[sheet_name]
+>
+>     # read headers
+>     headers = [cell.value for cell in ws[1]]
+>     print(f"Sheet '{sheet_name}' actual headers: {headers}")
+>     if headers != expected_headers:
+>         print(f"  ERROR: Headers mismatch! Expected: {expected_headers}, Got: {headers}")
+>
+>     # Print first few rows of data
+>     rows = list(ws.iter_rows(values_only=True))
+>     print(f"  First 3 data rows:", rows[1:4])
+>
+>     # Check data types of specific columns to ensure they are saved as numbers and not strings
+>     if sheet_name == 'NDC Rebate Detail':
+>         for row_idx, r in enumerate(rows[1:], start=2):
+>             # eligible_claim_count, total_dispensed_qty, total_rebate_usd
+>             ndc, ecc, tdq, tru = r
+>             if not isinstance(ecc, (int, float)) or not isinstance(tdq, (int, float)) or not isinstance(tru, (int, float)):
+>                 print(f"  ERROR in row {row_idx}: expected numbers but got ecc={type(ecc)}, tdq={type(tdq)}, tru={type(tru)}")
+>                 break
+>     elif sheet_name == 'Wholesaler Reconciliation':
+>         for row_idx, r in enumerate(rows[1:], start=2):
+>             metric, val = r
+>             if not isinstance(val, (int, float)):
+>                 print(f"  ERROR in row {row_idx}: expected number but got val={type(val)} for metric='{metric}'")
+>                 break
+>
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/verify_reconciliation.py
+Sheets found: ['Claim Eligibility', 'NDC Rebate Detail', 'Duplicate Discount Exceptions', 'Wholesaler Reconciliation']
+Sheet 'Claim Eligibility' actual headers: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+  First 3 data rows: [('CLM-2026040426', '2026-04-21', 'NDC-10005', 'P-1163', 'MED-FFS-501', 'ineligible_patient'), ('CLM-2026041090', '2026-04-01', 'NDC-10001'
+, 'P-1231', 'MED-FFS-501', 'eligible'), ('CLM-2026040175', '2026-04-23', 'NDC-10015', 'P-1146', 'MED-FFS-500', 'eligible')]
+Sheet 'NDC Rebate Detail' actual headers: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+  First 3 data rows: [('NDC-10000', 45, 4246, 42927.06), ('NDC-10001', 43, 4191, 437330.85), ('NDC-10002', 48, 4783, 692626.23)]
+Sheet 'Duplicate Discount Exceptions' actual headers: ['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']
+  First 3 data rows: [('CLM-2026040016', 'P-1097', 'MED-MC-203', 'MED-MC-203', 'Eastern Region Medicaid HMO'), ('CLM-2026040001', 'P-1035', 'MED-MC-201', 'MED-M
+C-201', 'Statewide Medicaid Managed Care - Inland'), ('CLM-2026040019', 'P-1151', 'MED-MC-203', 'MED-MC-203', 'Eastern Region Medicaid HMO')]
+Sheet 'Wholesaler Reconciliation' actual headers: ['metric', 'value']
+  First 3 data rows: [('total claims processed', 1100), ('eligible claim count', 819), ('count of duplicate-discount exceptions', 20)]
+root@96bb2ef8b6cf:~#

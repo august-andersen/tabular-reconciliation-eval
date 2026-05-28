@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 294 (char 295) | Content preview: '{\n  "analysis": "This is very clean! There are exactly 12 amendment events (rows in `amendments.csv`'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 268 (char 269) | Content preview: '{\n  "analysis": "Ah! In openpyxl, a `Decimal` cell retains its type `<class \'decimal.Decimal\'>` or i'...
+
+Please fix these issues and provide a proper JSON response.

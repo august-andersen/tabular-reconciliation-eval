@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@cb66690a1767:~# python3 /tmp/inspect_values.py
+AU parcels:
+count     119.000000
+mean      627.972941
+std       360.940370
+min         5.820000
+25%       315.450000
+50%       631.110000
+75%       945.270000
+max      1197.760000
+Name: declared_value_usd, dtype: float64
+JP parcels:
+count     127.000000
+mean      585.090079
+std       349.062485
+min        11.190000
+25%       263.905000
+50%       571.420000
+75%       880.780000
+max      1199.890000
+Name: declared_value_usd, dtype: float64
+root@cb66690a1767:~#
+root@cb66690a1767:~#

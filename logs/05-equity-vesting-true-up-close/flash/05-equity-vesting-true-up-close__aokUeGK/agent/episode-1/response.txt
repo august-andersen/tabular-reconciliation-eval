@@ -1,0 +1,18 @@
+{
+  "analysis": "Let's inspect the files `equity_close_template.csv`, `vesting_basis_codes.csv`, `withholding_assumptions.csv` to understand the sheets, columns, vesting codes, and tax rates. I'll read them using `cat` or python.",
+  "plan": "I will display the contents of the reference files.",
+  "commands": [
+    {
+      "keystrokes": "cat /root/data/reference/equity_close_template.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /root/data/reference/vesting_basis_codes.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /root/data/withholding_assumptions.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+New Terminal Output:
+
+ment_date']))"
+   amendment_id subscription_id amendment_type   old_arr    new_arr amendment_date
+9      AMD-0010       SUB-00017        upgrade  69995.97   78675.19     2024-11-19
+46     AMD-0047       SUB-00045      downgrade  58739.60   47451.74     2024-11-06
+43     AMD-0044       SUB-00058        upgrade  42044.20   46606.95     2024-11-07
+49     AMD-0050       SUB-00141      downgrade  59951.70   52843.03     2024-11-15
+56     AMD-0057       SUB-00303      downgrade  73834.70   53733.60     2024-11-16
+7      AMD-0008       SUB-00303      downgrade  73834.70   66145.96     2024-11-17
+37     AMD-0038       SUB-00303      downgrade  73834.70   58623.05     2024-11-17
+3      AMD-0004       SUB-00347        upgrade  81344.79   93952.51     2024-11-16
+57     AMD-0058       SUB-00347        upgrade  81344.79  104820.85     2024-11-16
+52     AMD-0053       SUB-00378        upgrade  71223.64   86725.71     2024-11-13
+47     AMD-0048       SUB-00380      downgrade  84501.95   53864.95     2024-11-20
+4      AMD-0005       SUB-00380        upgrade  84501.95   91492.39     2024-11-21
+root@38116bf68749:~#
+root@38116bf68749:~#

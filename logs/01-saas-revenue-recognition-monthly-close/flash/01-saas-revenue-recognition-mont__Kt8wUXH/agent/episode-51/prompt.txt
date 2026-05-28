@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 112 (char 113) | Content preview: '{\n  "analysis": "This is very interesting! There are only 4 non-exception subscriptions with multipl'...
+
+Please fix these issues and provide a proper JSON response.

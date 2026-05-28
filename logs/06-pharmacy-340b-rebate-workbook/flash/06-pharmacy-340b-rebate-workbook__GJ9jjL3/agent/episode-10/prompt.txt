@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@66b764a95aae:~# find /root -maxdepth 3 -name ".*"
+/root/.profile
+/root/.bashrc
+/root/.config
+/root/.gemini
+/root/.gemini/skills/.gitkeep
+/root/.github
+/root/.github/skills/.gitkeep
+/root/.agents
+/root/.agents/skills/.gitkeep
+/root/.factory
+/root/.factory/skills/.gitkeep
+/root/.goose
+/root/.goose/skills/.gitkeep
+/root/.opencode
+/root/.opencode/skill/.gitkeep
+/root/.codex
+/root/.codex/skills/.gitkeep
+/root/.claude
+/root/.claude/skills/.gitkeep
+/root/.cache
+root@66b764a95aae:~#

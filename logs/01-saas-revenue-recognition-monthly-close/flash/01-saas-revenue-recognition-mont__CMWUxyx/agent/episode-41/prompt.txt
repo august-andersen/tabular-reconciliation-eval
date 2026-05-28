@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 54 (char 55) | Content preview: '{\n  "analysis": "This is looking absolutely incredible!\nLet\'s verify the sheet contents:\n1. Sheet na'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,21 @@
+{
+  "analysis": "Wow, each terminated employee has exactly one grant! Let's write them down:
+- `E-0849`: grant `G-1048` (NSO, 2000 shares, jurisdiction TX)
+- `E-0707`: grant `G-1126` (ISO, 20000 shares, jurisdiction WA)
+- `E-0462`: grant `G-1208` (NSO, 2000 shares, jurisdiction CA)
+- `E-1153`: grant `G-1236` (RSU, 4000 shares, jurisdiction MA)
+- `E-0408`: grant `G-1296` (RSU, 12000 shares, jurisdiction MA)
+- `E-0906`: grant `G-1300` (NSO, 8000 shares, jurisdiction MA)
+
+Let's double-check if there are other grants for these employees. Let's list all grants for these employees to make absolutely sure. Yes, there are exactly 6 rows returned, so they indeed have exactly one grant each!
+
+Let's inspect their vesting schedules and see their parameters:
+`G-1048`, `G-1126`, `G-1208`, `G-1236`, `G-1296`, `G-1300`",
+  "plan": "I will run a python command to display the schedules for these specific grants.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; s=pd.read_csv('/root/data/vesting_schedules.csv'); print(s[s['grant_id'].isin(['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300'])])\"\n",
+      "duration": 1.0
+    }
+  ]
+}

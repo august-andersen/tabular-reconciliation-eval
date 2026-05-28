@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# python3 -c "import openpyxl; print(openpyxl.__version__)"
+

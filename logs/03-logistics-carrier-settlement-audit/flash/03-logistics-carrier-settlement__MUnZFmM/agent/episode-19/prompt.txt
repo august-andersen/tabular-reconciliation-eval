@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@619b2352883f:~# python3 -c "with open('process.py') as f: lines = f.readlines(); [print(f'{idx+200}: {repr(lines[idx+199])}') for idx in range(12)]"
+200: "    ws_summary.append([row['carrier_id'], row['carrier_name'], row['invoice_count'], row['total_claimed'], row['total_payable'], row['net_variance']])\n"
+201: '\n'
+202: '# InvoiceDetail sheet\n'
+203: "ws_detail = wb.create_sheet('InvoiceDetail')\n"
+204: "ws_detail.append(['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', '
+variance', 'status'])\n"
+205: 'for row in invoice_details:\n'
+206: "    ws_detail.append([row['invoice_id'], row['carrier_id'], row['service_code'], row['claimed_amount'], row['computed_base'], row['fuel_surcharge'], row['
+accessorial_total'], row['total_payable'], row['variance'], row['status']])\n"
+207: '\n'
+208: '# Variances sheet\n'
+209: "ws_variances = wb.create_sheet('Variances')\n"
+210: "ws_variances.append(['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance'])\n"
+211: 'for row in variances_list:\n'
+root@619b2352883f:~#

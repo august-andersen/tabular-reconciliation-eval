@@ -1,0 +1,55 @@
+New Terminal Output:
+
+root@66b764a95aae:~# cat << 'EOF' > /root/reconcile.py
+> import pandas as pd
+> import numpy as np
+>
+> # Load datasets
+> claims_df = pd.read_csv('/root/data/dispensing_claims.csv')
+> patient_df = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carveout_df = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices_df = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> # 1. Map patient window
+> # We have unique patients
+> patient_map = patient_df.set_index('patient_id')[['eligibility_start_date', 'eligibility_end_date']].to_dict('index')
+>
+> # 2. Carve-out set
+> carveout_set = set(carveout_df['carve_out_program_id'])
+> carveout_map = carveout_df.set_index('carve_out_program_id')['plan_name'].to_dict()
+>
+> # 3. Process eligibility
+> eligibility_statuses = []
+> for idx, row in claims_df.iterrows():
+>     payer = row['payer_program_id']
+>     pat_id = row['patient_id']
+>     disp_date = row['dispense_date']
+>
+>     # Rule 1: Carve-out
+>     if payer in carveout_set:
+>         eligibility_statuses.append('carve_out_excluded')
+>     else:
+>         # Rule 2: Patient register and window
+>         if pat_id in patient_map:
+>             start = patient_map[pat_id]['eligibility_start_date']
+>             end = patient_map[pat_id]['eligibility_end_date']
+>             if start <= disp_date <= end:
+>                 eligibility_statuses.append('eligible')
+>             else:
+>                 eligibility_statuses.append('ineligible_patient')
+>         else:
+>             eligibility_statuses.append('ineligible_patient')
+>
+> claims_df['eligibility_status'] = eligibility_statuses
+>
+> print("Eligibility Status Counts:")
+> print(claims_df['eligibility_status'].value_counts())
+> EOF
+root@66b764a95aae:~# python3 /root/reconcile.py
+Eligibility Status Counts:
+eligibility_status
+eligible              819
+ineligible_patient    261
+carve_out_excluded     20
+Name: count, dtype: int64
+root@66b764a95aae:~#

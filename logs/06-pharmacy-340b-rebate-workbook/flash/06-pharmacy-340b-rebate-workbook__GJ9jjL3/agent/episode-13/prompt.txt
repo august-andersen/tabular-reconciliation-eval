@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "import pandas, openpyxl; print('Both pandas and openpyxl are installed!')"
+bash: !': event not found
+root@66b764a95aae:~#

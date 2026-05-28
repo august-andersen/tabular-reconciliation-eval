@@ -1,0 +1,211 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# cat << 'EOF' > generate_workbook.py
+> import pandas as pd
+> import openpyxl
+> from openpyxl.utils.dataframe import dataframe_to_rows
+>
+> # 1. Read files
+> parcels = pd.read_csv('/root/data/parcels.csv')
+duty_u> fx = pd.read_csv('/root/data/fx_rates.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+>
+> # 2. Extract configs
+'total_landed_cost_usd'].sum())
+total_net_margin_usd = float(df_sku_margin['net_margin_usd'].sum())
+total_rev> duty_rate = config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0]
+>
+> # FX rate lookup map: (rate_date, currency_code) -> usd_per_unit
+  > fx_lookup = fx.set_index(['rate_date', 'currency_code'])['usd_per_unit'].to_dict()
+>
+> # De-minimis thresholds in local currency
+ {'metric': 'total_parcels', 'value': total_parcels},
+    {'metric': 'total_sku_lines', 'value': total_sku_lines},
+    {'metri> thresholds = {
+>     'US': 800.0,
+>     'GB': 135.0,
+>     'DE': 150.0,
+>     'CA': 20.0,
+>     'AU': 1000.0,
+>     'JP': 10000.0
+> }
+>
+> country_to_currency = {
+>     'US': 'USD',
+>     'GB': 'GBP',
+>     'DE': 'EUR',
+>     'CA': 'CAD',
+>     'AU': 'AUD',
+>     'JP': 'JPY'
+> }
+>
+al_surcharge_usd', 'value': total_surcharge_usd},
+    {'metric': 'total_landed_cost_usd', 'value': total_landed_c> # Sum of carrier surcharges per parcel
+> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum().to_dict()
+,>
+> # 3. Process ParcelLanded
+> parcels_rows = []
+> for idx, row in parcels.iterrows():
+>     pid = row['parcel_id']
+>     sdate = row['shipment_date']
+>     country = row['destination_country']
+>     carrier = row['carrier']
+>     val_usd = float(row['declared_value_usd'])
+>     act_w = float(row['actual_weight_kg'])
+>     dim_w = float(row['dim_weight_kg'])
+>
+>     # billable weight
+>     bill_w = max(act_w, dim_w)
+>
+>     # deminimis threshold in USD
+>     curr = country_to_currency[country]
+>     local_threshold = thresholds[country]
+arcel_landed as it's not in Sheet 1 spec
+df_parcel_landed.drop(columns=['threshold_usd'], inplace=True)
+
+# 7. Write to Excel
+wb = openpyxl.Workbook()
+# Remove default sheet
+wb.remove(wb.active)
+
+def add_sheet(wb, df, name):
+    ws = wb.create_sheet(title=name)
+    # Write headers
+    ws.append(list(df.columns))
+    # Write rows
+    for idx, row in df.iterrows():
+        val_row = []
+        for col in df.columns:>     if curr == 'USD':
+[c>         threshold_usd = local_threshold
+>     elif curr in ['GBP', 'EUR', 'CAD']:
+>         rate = fx_lookup.get((sdate, curr))
+>         if rate is None:
+>             raise ValueError(f"Missing FX rate for {curr} on {sdate}")
+>         threshold_usd = local_threshold * rate
+>     else:
+>         # AUD or JPY
+>         threshold_usd = local_threshold
+>
+>     # is deminimis exempt
+>     is_exempt = bool(val_usd < threshold_usd)
+>
+>     # duty
+>     duty = 0.0 if is_exempt else (val_usd * duty_rate)
+>
+>     # surcharge
+>     surch = float(surcharge_sum.get(pid, 0.0))
+>
+>     # total landed cost
+>     total_landed = val_usd + duty + surch
+>
+>     parcels_rows.append({
+>         'parcel_id': pid,
+>         'shipment_date': sdate,
+>         'destination_country': country,
+>         'carrier': carrier,
+>         'declared_value_usd': val_usd,
+>         'billable_weight_kg': bill_w,
+>         'duty_usd': duty,
+>         'surcharge_usd': surch,
+>         'total_landed_cost_usd': total_landed,
+>         'is_deminimis_exempt': is_exempt,
+>         'threshold_usd': threshold_usd  # keep for sheet 3
+>     })
+>
+> df_parcel_landed = pd.DataFrame(parcels_rows)
+>
+> # 4. Process SKUMargin
+> # Calculate line cost
+> lines['line_cost'] = lines['quantity'] * lines['unit_cost_usd']
+>
+> # Sum of line costs per parcel
+> parcel_total_cost = lines.groupby('parcel_id')['line_cost'].sum().rename('parcel_total_cost')
+> lines = lines.join(parcel_total_cost, on='parcel_id')
+>
+> # Join with total landed cost
+> lines = lines.join(df_parcel_landed.set_index('parcel_id')['total_landed_cost_usd'], on='parcel_id')
+>
+> # Allocate landed cost
+> lines['allocated_landed_cost_usd'] = lines['total_landed_cost_usd'] * (lines['line_cost'] / lines['parcel_total_cost'])
+>
+> # Net margin and margin percent
+> lines['net_margin_usd'] = (lines['sale_price_usd'] - lines['unit_cost_usd']) * lines['quantity'] - lines['allocated_landed_cost_usd']
+> lines['margin_pct'] = lines['net_margin_usd'] / (lines['sale_price_usd'] * lines['quantity'])
+>
+> # Columns for SKUMargin
+> df_sku_margin = lines[[
+>     'line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd',
+>     'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct'
+> ]].copy()
+>
+> # 5. Process DeMinimisExempt
+> df_exempt = df_parcel_landed[df_parcel_landed['is_deminimis_exempt'] == True][[
+>     'parcel_id', 'destination_country', 'declared_value_usd', 'threshold_usd'
+> ]].copy()
+> df_exempt.rename(columns={'threshold_usd': 'deminimis_threshold_usd'}, inplace=True)
+>
+> # 6. Process Summary
+> total_parcels = int(len(df_parcel_landed))
+> total_sku_lines = int(len(df_sku_margin))
+> exempt_parcel_count = int(df_parcel_landed['is_deminimis_exempt'].sum())
+> total_duty_usd = float(df_parcel_landed['duty_usd'].sum())
+> total_surcharge_usd = float(df_parcel_landed['surcharge_usd'].sum())
+> total_landed_cost_usd = float(df_parcel_landed['total_landed_cost_usd'].sum())
+> total_net_margin_usd = float(df_sku_margin['net_margin_usd'].sum())
+> total_revenue_usd = float((lines['sale_price_usd'] * lines['quantity']).sum())
+> overall_margin_pct = float(total_net_margin_usd / total_revenue_usd)
+>
+> summary_rows = [
+>     {'metric': 'total_parcels', 'value': total_parcels},
+>     {'metric': 'total_sku_lines', 'value': total_sku_lines},
+>     {'metric': 'exempt_parcel_count', 'value': exempt_parcel_count},
+>     {'metric': 'total_duty_usd', 'value': total_duty_usd},
+>     {'metric': 'total_surcharge_usd', 'value': total_surcharge_usd},
+>     {'metric': 'total_landed_cost_usd', 'value': total_landed_cost_usd},
+>     {'metric': 'total_net_margin_usd', 'value': total_net_margin_usd},
+>     {'metric': 'overall_margin_pct', 'value': overall_margin_pct}
+> ]
+> df_summary = pd.DataFrame(summary_rows)
+>
+> # Drop threshold_usd from df_parcel_landed as it's not in Sheet 1 spec
+> df_parcel_landed.drop(columns=['threshold_usd'], inplace=True)
+>
+> # 7. Write to Excel
+> wb = openpyxl.Workbook()
+> # Remove default sheet
+> wb.remove(wb.active)
+>
+> def add_sheet(wb, df, name):
+>     ws = wb.create_sheet(title=name)
+>     # Write headers
+>     ws.append(list(df.columns))
+>     # Write rows
+>     for idx, row in df.iterrows():
+>         val_row = []
+>         for col in df.columns:
+>             v = row[col]
+>             # Make sure standard python numeric types are used
+>             if isinstance(v, (pd.Timestamp, pd.Period)):
+>                 v = str(v)
+>             elif isinstance(v, (int, float, bool, str)):
+>                 pass
+>             elif pd.isna(v):
+>                 v = None
+>             else:
+>                 v = v.item() if hasattr(v, 'item') else v
+>             val_row.append(v)
+>         ws.append(val_row)
+>
+> add_sheet(wb, df_parcel_landed, 'ParcelLanded')
+> add_sheet(wb, df_sku_margin, 'SKUMargin')
+> add_sheet(wb, df_exempt, 'DeMinimisExempt')
+> add_sheet(wb, df_summary, 'Summary')
+>
+> wb.save('/root/landed_cost_audit.xlsx')
+> print("Workbook created successfully!")
+> EOF
+root@f5eb24cbe8aa:~# python3 generate_workbook.py
+Workbook created successfully!
+root@f5eb24cbe8aa:~#

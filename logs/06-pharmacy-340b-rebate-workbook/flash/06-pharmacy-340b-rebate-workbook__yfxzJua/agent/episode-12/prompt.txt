@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/process3.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> print("NDCs in claims:", len(claims['ndc'].unique()), sorted(claims['ndc'].unique()))
+> print("NDCs in invoices:", len(invoices['ndc'].unique()), sorted(invoices['ndc'].unique()))
+> print("Claims NDCs not in invoices:", set(claims['ndc']) - set(invoices['ndc']))
+> print("Invoices NDCs not in claims:", set(invoices['ndc']) - set(claims['ndc']))
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/process3.py
+NDCs in claims: 18 ['NDC-10000', 'NDC-10001', 'NDC-10002', 'NDC-10003', 'NDC-10004', 'NDC-10005', 'NDC-10006', 'NDC-10007', 'NDC-10008', 'NDC-10009', 'NDC-10010
+', 'NDC-10011', 'NDC-10012', 'NDC-10013', 'NDC-10014', 'NDC-10015', 'NDC-10016', 'NDC-10017']
+NDCs in invoices: 18 ['NDC-10000', 'NDC-10001', 'NDC-10002', 'NDC-10003', 'NDC-10004', 'NDC-10005', 'NDC-10006', 'NDC-10007', 'NDC-10008', 'NDC-10009', 'NDC-100
+10', 'NDC-10011', 'NDC-10012', 'NDC-10013', 'NDC-10014', 'NDC-10015', 'NDC-10016', 'NDC-10017']
+Claims NDCs not in invoices: set()
+Invoices NDCs not in claims: set()
+root@96bb2ef8b6cf:~#

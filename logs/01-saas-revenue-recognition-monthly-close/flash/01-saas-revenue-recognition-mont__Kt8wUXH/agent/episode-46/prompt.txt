@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; subs = pd.read_csv('/root/data/subscriptions.csv'); amends = pd.read_csv('/root/data/amendments.csv'); pau
+sed_subs = subs[subs['status'] == 'paused']['subscription_id']; print(amends[amends['subscription_id'].isin(paused_subs)].sort_values(['subscription_id', 'amend
+ment_date']))"
+

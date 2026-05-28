@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 699 (char 700) | Content preview: '{\n  "analysis": "Let\'s check the rate bases and the interpretation in `/root/data/reference/vesting_'...
+
+Please fix these issues and provide a proper JSON response.

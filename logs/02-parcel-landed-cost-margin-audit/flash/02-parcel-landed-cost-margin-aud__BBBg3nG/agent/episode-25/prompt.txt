@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 113 (char 114) | Content preview: '{\n  "analysis": "Excellent! Every date in `parcels.csv` is present in `fx_rates.csv` (there are no m'...
+
+Please fix these issues and provide a proper JSON response.

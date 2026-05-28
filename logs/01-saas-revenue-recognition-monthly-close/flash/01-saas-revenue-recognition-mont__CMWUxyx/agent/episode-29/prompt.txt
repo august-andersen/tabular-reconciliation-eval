@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 182 (char 183) | Content preview: '{\n  "analysis": "Opening deferred balance is 11,839,835.04. Billed in November is 4,079,515.02. Now,'...
+
+Please fix these issues and provide a proper JSON response.

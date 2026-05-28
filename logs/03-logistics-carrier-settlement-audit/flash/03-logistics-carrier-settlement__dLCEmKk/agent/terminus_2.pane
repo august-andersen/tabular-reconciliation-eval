@@ -1,0 +1,641 @@
+[?2004hroot@ff997fef558b:~# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@ff997fef558b:~# clear
+[?2004l[H[J[3J[?2004hroot@ff997fef558b:~# ls -la /root
+[?2004ltotal 60
+drwx------ 1 root root 4096 May 28 03:10 [0m[01;34m.[0m
+drwxr-xr-x 1 root root 4096 May 28 03:10 [01;34m..[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.agents[0m
+-rw-r--r-- 1 root root 3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root 4096 May 27 00:04 [01;34m.cache[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.claude[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.codex[0m
+drwxr-xr-x 3 root root 4096 May 28 03:10 [01;34m.config[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.factory[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.gemini[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.github[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.goose[0m
+drwxr-xr-x 3 root root 4096 May 27 13:10 [01;34m.opencode[0m
+-rw-r--r-- 1 root root  161 Apr 22  2024 .profile
+drwxr-xr-x 2 root root 4096 May 27 13:10 [01;34mdata[0m
+[?2004hroot@ff997fef558b:~# ls -la /root/data
+[?2004ltotal 128
+drwxr-xr-x 2 root root  4096 May 27 13:10 [0m[01;34m.[0m
+drwx------ 1 root root  4096 May 28 03:10 [01;34m..[0m
+-rw-r--r-- 1 root root   363 May 27 13:10 accessorials.csv
+-rw-r--r-- 1 root root 17345 May 27 13:10 carrier_invoices.csv
+-rw-r--r-- 1 root root   253 May 27 13:10 carriers.csv
+-rw-r--r-- 1 root root    91 May 27 13:10 fuel_schedule.csv
+-rw-r--r-- 1 root root 90085 May 27 13:10 shipment_manifests.csv
+[?2004hroot@ff997fef558b:~# head -n 5 /root/data/*.csv
+[?2004l==> /root/data/accessorials.csv <==
+accessorial_code,description,charge,rounding_method
+AC-01,Residential Delivery,4.255,bankers
+AC-02,Lift Gate Service,7.835,bankers
+AC-03,Inside Delivery,12.145,bankers
+AC-04,Signature Required,3.565,bankers
+
+==> /root/data/carrier_invoices.csv <==
+carrier_id,invoice_id,service_code,claimed_amount,accessorial_codes
+C001,INV-0001,EXPRESS,1085.79,
+C001,INV-0002,OVERNIGHT,1189.93,AC-01
+C007,INV-0003,LTL,2563.96,
+C001,INV-0004,LTL,2174.64,AC-07
+
+==> /root/data/carriers.csv <==
+carrier_id,carrier_name
+C001,Apex Freight
+C002,BlueLine Logistics
+C003,Cascade Carriers
+C004,Delta Transport
+
+==> /root/data/fuel_schedule.csv <==
+service_code,factor_pct
+GROUND,8.5
+EXPRESS,12.0
+FREIGHT,6.75
+LTL,7.25
+
+==> /root/data/shipment_manifests.csv <==
+invoice_id,carrier_id,service_code,shipment_id,base_charge,fuel_factor_pct
+INV-0001,C001,EXPRESS,SHP-000001,342.11,12.0
+INV-0001,C001,EXPRESS,SHP-000002,627.35,12.0
+INV-0002,C001,OVERNIGHT,SHP-000003,757.06,15.0
+INV-0002,C001,OVERNIGHT,SHP-000004,273.96,15.0
+[?2004hroot@ff997fef558b:~# cat /root/data/accessorials.csv /root/data/fuel_schedule.csv /root/data/carriers.csv
+[?2004laccessorial_code,description,charge,rounding_method
+AC-01,Residential Delivery,4.255,bankers
+AC-02,Lift Gate Service,7.835,bankers
+AC-03,Inside Delivery,12.145,bankers
+AC-04,Signature Required,3.565,bankers
+AC-05,Saturday Delivery,9.875,bankers
+AC-06,Oversize Handling,6.225,bankers
+AC-07,Hazmat Fee,15.495,bankers
+AC-08,Address Correction,8.505,bankers
+service_code,factor_pct
+GROUND,8.5
+EXPRESS,12.0
+FREIGHT,6.75
+LTL,7.25
+OVERNIGHT,15.0
+carrier_id,carrier_name
+C001,Apex Freight
+C002,BlueLine Logistics
+C003,Cascade Carriers
+C004,Delta Transport
+C005,Eagle Express
+C006,FastLane Shipping
+C007,Global Moves
+C008,Harbor Freight Lines
+C009,Interstate Cargo
+C010,Jetway Distribution
+[?2004hroot@ff997fef558b:~# python3 -c "import pandas, openpyxl, xlsxwriter; print('available')"
+[?2004lTraceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'xlsxwriter'
+[?2004hroot@ff997fef558b:~# python3 -c "import pandas; print('pandas ok')"
+[?2004lpandas ok
+python3 -c "import openpyxl; print('openpyxl ok')"
+[?2004hroot@ff997fef558b:~# python3 -c "import openpyxl; print('openpyxl ok')"
+[?2004lopenpyxl ok
+[?2004hroot@ff997fef558b:~# python3 -c "import xlsxwriter; print('xlsxwriter ok')"
+[?2004lTraceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'xlsxwriter'
+[?2004hroot@ff997fef558b:~# python3 -c "from decimal import Decimal, ROUND_HALF_EVEN
+[?2004l[?2004h> def b_round(val, places=2):
+[?2004l[?2004h>     d = Decimal(str(val))
+[?2004l[?2004h>     return d.quantize(Decimal('1.' + '0'*places), rounding=ROUND_HALF_EVEN)
+[?2004l[?2004h> for v in [4.255, 7.835, 12.145, 3.565, 9.875, 6.225, 15.495, 8.505]:
+[?2004l[?2004h>     print(f'{v} -> {b_round(v)}')
+[?2004l[?2004h> "
+[?2004l4.255 -> 4.26
+7.835 -> 7.84
+12.145 -> 12.14
+3.565 -> 3.56
+9.875 -> 9.88
+6.225 -> 6.22
+15.495 -> 15.50
+8.505 -> 8.50
+[?2004hroot@ff997fef558b:~# python3 -c "import pandas as pd; df = pd.read_csv('/root/data/accessorials.csv'); print(df['rounding_method'].unique())"
+[?2004l['bankers']
+[?2004hroot@ff997fef558b:~# cut -d, -f4 /root/data/accessorials.csv | sort | uniq
+[?2004lbankers
+rounding_method
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> man = pd.read_csv('/root/data/shipment_manifests.csv')
+[?2004l[?2004h> missing = set(inv['invoice_id']) - set(man['invoice_id'])
+[?2004l[?2004h> print('Invoices missing in manifest:', missing)
+[?2004l[?2004h> "
+[?2004lInvoices missing in manifest: set()
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> man = pd.read_csv('/root/data/shipment_manifests.csv')
+[?2004l[?2004h> print('inv service codes:', inv['service_code'].unique())
+[?2004l[?2004h> print('man service codes:', man['service_code'].unique())
+[?2004l[?2004h> "
+[?2004linv service codes: ['EXPRESS' 'OVERNIGHT' 'LTL' 'FREIGHT' 'GROUND']
+man service codes: ['EXPRESS' 'OVERNIGHT' 'LTL' 'FREIGHT' 'GROUND']
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> man = pd.read_csv('/root/data/shipment_manifests.csv')
+[?2004l[?2004h> sched = pd.read_csv('/root/data/fuel_schedule.csv')
+[?2004l[?2004h> sched_dict = dict(zip(sched['service_code'], sched['factor_pct']))
+[?2004l[?2004h> print('Schedule:', sched_dict)
+[?2004l[?2004h> for sc, group in man.groupby('service_code'):
+[?2004l[?2004h>     unq = group['fuel_factor_pct'].unique()
+[?2004l[?2004h>     print(f'Service {sc}: unique fuel factor in manifests: {unq}, schedule factor: {sched_dict.get(sc)}')
+[?2004l[?2004h> "
+[?2004lSchedule: {'GROUND': 8.5, 'EXPRESS': 12.0, 'FREIGHT': 6.75, 'LTL': 7.25, 'OVERNIGHT': 15.0}
+Service EXPRESS: unique fuel factor in manifests: [12.], schedule factor: 12.0
+Service FREIGHT: unique fuel factor in manifests: [6.75], schedule factor: 6.75
+Service GROUND: unique fuel factor in manifests: [8.5], schedule factor: 8.5
+Service LTL: unique fuel factor in manifests: [7.25], schedule factor: 7.25
+Service OVERNIGHT: unique fuel factor in manifests: [15.], schedule factor: 15.0
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> cars = pd.read_csv('/root/data/carriers.csv')
+[?2004l[?2004h> print('Invoices unique carriers:', sorted(inv['carrier_id'].unique()))
+[?2004l[?2004h> print('Carriers master:', dict(zip(cars['carrier_id'], cars['carrier_name'])))
+[?2004l[?2004h> "
+[?2004lInvoices unique carriers: ['C001', 'C002', 'C003', 'C004', 'C005', 'C006', 'C007', 'C008', 'C009', 'C010']
+Carriers master: {'C001': 'Apex Freight', 'C002': 'BlueLine Logistics', 'C003': 'Cascade Carriers', 'C004': 'Delta Transport', 'C005': 'Eagle Express', 'C006': 'FastLane Shipping', 'C007': 'Global Moves', 'C008': 'Harbor Freight Lines', 'C009': 'Interstate Cargo', 'C010': 'Jetway Distribution'}
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> acc = pd.read_csv('/root/data/accessorials.csv')
+[?2004l[?2004h> referenced = set()
+[?2004l[?2004h> for codes in inv['accessorial_codes'].dropna():
+[?2004l[?2004h>     referenced.update(codes.split())
+[?2004l[?2004h> print('Referenced accessorials:', sorted(referenced))
+[?2004l[?2004h> print('Catalog accessorials:', sorted(acc['accessorial_code'].unique()))
+[?2004l[?2004h> "
+[?2004lReferenced accessorials: ['AC-01', 'AC-02', 'AC-03', 'AC-04', 'AC-05', 'AC-06', 'AC-07', 'AC-08']
+Catalog accessorials: ['AC-01', 'AC-02', 'AC-03', 'AC-04', 'AC-05', 'AC-06', 'AC-07', 'AC-08']
+[?2004hroot@ff997fef558b:~# cat << 'EOF' > /root/process_audit.py
+[?2004l sorted(details_df['c[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> from decimal import Decimal, ROUND_HALF_EVEN
+[?2004l[?2004h> 
+[?2004l[?2004h> def b_round(val, places=2):
+[?2004l[?2004h>     if pd.isna(val):
+[?2004l[?2004h>         return Decimal('0.00')
+[?2004l[?2004h>     s = f"{float(val):.12f}"
+[?2004l[?2004h>     d = Decimal(s)
+[?2004l[?2004h>     return d.quantize(Decimal('1.' + '0'*places), rounding=ROUND_HALF_EVEN)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load files
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> man = pd.read_csv('/root/data/shipment_manifests.csv')
+[?2004l[?2004h> sched = pd.read_csv('/root/data/fuel_schedule.csv')
+[?2004l[?2004h> acc = pd.read_csv('/root/data/accessorials.csv')
+[?2004l[?2004h> cars = pd.read_csv('/root/data/carriers.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Build dictionary for accessorials
+[?2004l[?2004h> acc_dict = {}
+[?2004l[?2004h> for _, row in acc.iterrows():
+[?2004l[?2004h>     acc_dict[row['accessorial_code']] = {
+[?2004l[?2004h>         'description': row['description'],
+[?2004l[?2004h>         'charge': float(row['charge']),
+[?2004l[?2004h>         'rounding_method': row['rounding_method']
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Group manifests by invoice_id
+[?2004l[?2004h> man_grouped = {}
+[?2004l[?2004h> for inv_id, group in man.groupby('invoice_id'):
+[?2004l[?2004h>     base_sum = 0.0
+[?2004l[?2004h>     fuel_sum = 0.0
+[?2004l[?2004h>     for _, row in group.iterrows():
+[?2004l[?2004h>         bc = float(row['base_charge'])
+[?2004l[?2004h>         ff = float(row['fuel_factor_pct'])
+[?2004l[?2004h>         base_sum += bc
+[?2004l[?2004h>         fuel_sum += bc * ff / 100.0
+[?2004l[?2004h>     man_grouped[inv_id] = {
+[?2004l[?2004h>         'computed_base': base_sum,
+[?2004l[?2004h>         'fuel_surcharge': fuel_sum
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Process invoices
+[?2004l[?2004h> details = []
+[?2004l[?2004h> accessorial_counts = {code: {'line_count': 0, 'total_charged': Decimal('0.00')} for code in acc_dict}
+[?2004l[?2004h> 
+[?2004l[?2004h> for _, row in inv.iterrows():
+[?2004l[?2004h>     inv_id = row['invoice_id']
+[?2004l[?2004h>     carrier_id = row['carrier_id']
+[?2004l[?2004h>     service_code = row['service_code']
+[?2004l[?2004h>     claimed_amount = float(row['claimed_amount'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Check if we have matching shipments
+[?2004l[?2004h>     if inv_id in man_grouped:
+[?2004l[?2004h>         has_manifest = True
+[?2004l[?2004h>         comp_base_raw = man_grouped[inv_id]['computed_base']
+[?2004l[?2004h>         fuel_sur_raw = man_grouped[inv_id]['fuel_surcharge']
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         has_manifest = False
+[?2004l[?2004h>         comp_base_raw = 0.0
+[?2004l[?2004h>         fuel_sur_raw = 0.0
+[?2004l[?2004h>         
+[?2004l[?2004h>     comp_base = b_round(comp_base_raw)
+[?2004l[?2004h>     fuel_sur = b_round(fuel_sur_raw)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Process accessorials
+[?2004l[?2004h>     acc_codes_str = row['accessorial_codes']
+[?2004l[?2004h>     acc_total = Decimal('0.00')
+[?2004l[?2004h>     row_codes = []
+[?2004l[?2004h>     if pd.notna(acc_codes_str) and str(acc_codes_str).strip() != '':
+[?2004l[?2004h>         row_codes = str(acc_codes_str).split()
+[?2004l[?2004h>         
+[?2004l[?2004h>     for code in row_codes:
+[?2004l[?2004h>         if code in acc_dict:
+[?2004l[?2004h>             # If there's no manifest, accessorial_total is zero, so charge is zero
+[?2004l[?2004h>             charge_val = acc_dict[code]['charge'] if has_manifest else 0.0
+[?2004l[?2004h>             rounded_charge = b_round(charge_val)
+[?2004l[?2004h>             acc_total += rounded_charge
+[?2004l[?2004h>             
+[?2004l[?2004h>             # Update breakdown
+[?2004l[?2004h>             accessorial_counts[code]['line_count'] += 1
+[?2004l[?2004h>             accessorial_counts[code]['total_charged'] += rounded_charge
+[?2004l[?2004h>             
+[?2004l[?2004h>     # Round everything
+[?2004l[?2004h>     acc_total = b_round(acc_total)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate total payable
+[?2004l[?2004h>     # "Total payable = computed_base + fuel_surcharge + accessorial_total, rounded to two decimal places..."
+[?2004l[?2004h>     # Let's see if we sum the unrounded or rounded values. Let's do rounded since we rounded each component first
+[?2004l[?2004h>     # and carry them as separate columns in the spreadsheet.
+[?2004l[?2004h>     tot_payable = b_round(comp_base + fuel_sur + acc_total)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Variance: "claimed_amount minus total_payable"
+[?2004l[?2004h>     variance = b_round(Decimal(f'{claimed_amount:.12f}') - tot_payable)
+[?2004l[?2004h>     
+[?2004l[?2004h>     status = 'DISPUTE' if abs(variance) > Decimal('0.02') else 'SETTLED'
+[?2004l[?2004h>     
+[?2004l[?2004h>     details.append({
+[?2004l[?2004h>         'invoice_id': inv_id,
+[?2004l[?2004h>         'carrier_id': carrier_id,
+[?2004l[?2004h>         'service_code': service_code,
+[?2004l[?2004h>         'claimed_amount': float(claimed_amount),
+[?2004l[?2004h>         'computed_base': float(comp_base),
+[?2004l[?2004h>         'fuel_surcharge': float(fuel_sur),
+[?2004l[?2004h>         'accessorial_total': float(acc_total),
+[?2004l[?2004h>         'total_payable': float(tot_payable),
+[?2004l[?2004h>         'variance': float(variance),
+[?2004l[?2004h>         'status': status
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> details_df = pd.DataFrame(details)
+[?2004l[?2004h> details_df = details_df.sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> print('Total disputes:', (details_df['status'] == 'DISPUTE').sum())
+[?2004l[?2004h> print('Total settled:', (details_df['status'] == 'SETTLED').sum())
+[?2004l[?2004h> print('Unique carriers in results:', sorted(details_df['carrier_id'].unique()))
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@ff997fef558b:~# python3 /root/process_audit.py
+[?2004lTotal disputes: 125
+Total settled: 375
+Unique carriers in results: ['C001', 'C002', 'C003', 'C004', 'C005', 'C006', 'C007', 'C008', 'C009', 'C010']
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> print('Total lines:', len(inv))
+[?2004l[?2004h> print('Min invoice_id:', inv['invoice_id'].min())
+[?2004l[?2004h> print('Max invoice_id:', inv['invoice_id'].max())
+[?2004l[?2004h> print('Sample of invoice_ids:', inv['invoice_id'].head().tolist())
+[?2004l[?2004h> "
+[?2004lTotal lines: 500
+Min invoice_id: INV-0001
+Max invoice_id: INV-0500
+Sample of invoice_ids: ['INV-0001', 'INV-0002', 'INV-0003', 'INV-0004', 'INV-0005']
+[?2004hroot@ff997fef558b:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004l[?2004h> duplicates = False
+[?2004l[?2004h> for idx, row in inv.iterrows():
+[?2004l[?2004h>     codes = str(row['accessorial_codes']).split() if pd.notna(row['accessorial_codes']) else []
+[?2004l[?2004h>     if len(codes) != len(set(codes)):
+[?2004l[?2004h>         print(f'Row {idx} has duplicate codes: {codes}')
+[?2004l[?2004h>         duplicates = True
+[?2004l[?2004h> if not duplicates:
+[?2004l[?2004h>     print('No duplicate codes on any single line!')
+[?2004l[?2004h> "
+[?2004lNo duplicate codes on any single line!
+[?2004hroot@ff997fef558b:~# python3 -c "import pandas as pd; inv = pd.read_csv('/root/data/carrier_invoices.csv'); print(any(len(str(x).split()) != len(set(str(x).split())) for x in inv['accessorial_codes'].dropna()))"
+[?2004lFalse
+[?2004hroot@ff997fef558b:~# echo 'ok'
+[?2004lok
+[?2004hroot@ff997fef558b:~# cat << 'EOF' > /root/generate_sheets.py
+[?2004lal': float(accessorial_total_rounded),
+[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004lle': float(total_pa[?2004h> from decimal import Decimal, ROUND_HALF_EVEN
+[?2004liance),
+[?2004h> 
+[?2004l[?2004h> def b_round(val, places=2):
+[?2004l[?2004h>     if pd.isna(val):
+[?2004l[?2004h>         return Decimal('0.00')
+[?2004l[?2004h>     # Using str(float(val)) is good, but formatting with high precision ensures precision
+[?2004l[?2004h>     s = f"{float(val):.12f}"
+[?2004lalues(by='invoice_id', ascending=True).reset_index(drop=True)
+
+# 5. Bui[?2004h>     d = Decimal(s)
+[?2004l[?2004h>     return d.quantize(Decimal('1.' + '0'*places), rounding=ROUND_HALF_EVEN)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Read files
+[?2004l   c_invs = deta[?2004h> inv_df = pd.read_csv('/root/data/carrier_invoices.csv')
+[?2004lnt = [?2004h> man_df = pd.read_csv('/root/data/shipment_manifests.csv')
+[?2004l[?2004h> sched_df = pd.read_csv('/root/data/fuel_schedule.csv')
+[?2004l[?2004h> acc_df = pd.read_csv('/root/data/accessorials.csv')
+[?2004l[?2004h> cars_df = pd.read_csv('/root/data/carriers.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. Build lookups
+[?2004l[?2004h> carriers_dict = dict(zip(cars_df['carrier_id'], cars_df['carrier_name']))
+[?2004l[?2004h> acc_dict = {}
+[?2004l[?2004h> for _, r in acc_df.iterrows():
+[?2004l[?2004h>     acc_dict[r['accessorial_code']] = {
+[?2004l[?2004h>         'description': r['description'],
+[?2004list.append({
+        'carrier_id': cid,
+        'carrier_name': carriers_dict[?2004h>         'charge': Decimal(str(r['charge'])),
+[?2004lnvoice_count': int(inv_count[?2004h>         'rounding_method': r['rounding_method']
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> # 3. Aggregate manifests by invoice_id
+[?2004l[?2004h> # We will use high-precision Decimals for aggregations to avoid any floating point issues
+[?2004l[?2004h> man_agg = {}
+[?2004l[?2004h> for inv_id, group in man_df.groupby('invoice_id'):
+[?2004l[?2004h>     base_sum = Decimal('0.00')
+[?2004l[?2004h>     fuel_sum = Decimal('0.00')
+[?2004l[?2004h>     for _, r in group.iterrows():
+[?2004l[?2004h>         bc = Decimal(str(r['base_charge']))
+[?2004larrier_id ascending because we iterated over sorted keys
+
+# 6. Build Variances dataframe
+variances_df = details_df[details_df['status'] == '[?2004h>         ff = Decimal(str(r['fuel_factor_pct']))
+[?2004l[?2004h>         base_sum += bc
+[?2004l[?2004h>         fuel_sum += bc * ff / Decimal('100')
+[?2004l[?2004h>     man_agg[inv_id] = {
+[?2004l[?2004h>         'computed_base': base_sum,
+[?2004lnvoice_id', ascending=True).reset_index(drop=True)
+
+# 7. Build Ac[?2004h>         'fuel_surcharge': fuel_sum
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> # 4. Process invoice detail
+[?2004l[?2004h> details_list = []
+[?2004l[?2004h> # Track accessorial stats: {code: {'line_count': 0, 'total_charged': Decimal('0.00')}}
+[?2004l[?2004h> acc_stats = {code: {'line_count': 0, 'total_charged': Decimal('0.00')} for code in acc_dict}
+[?2004l[?2004h> 
+[?2004l[?2004h> for _, r in inv_df.iterrows():
+[?2004l[?2004h>     inv_id = r['invoice_id']
+[?2004l[?2004h>     carrier_id = r['carrier_id']
+[?2004l[?2004h>     service_code = r['service_code']
+[?2004l[?2004h>     claimed_amount = Decimal(str(r['claimed_amount']))
+[?2004l[?2004h>     
+[?2004le we [?2004h>     # Get shipment charges
+[?2004l[?2004h>     if inv_id in man_agg:
+[?2004l[?2004h>         has_manifest = True
+[?2004l[?2004h>         comp_base = man_agg[inv_id]['computed_base']
+[?2004l[?2004h>         fuel_surcharge_raw = man_agg[inv_id]['fuel_surcharge']
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         has_manifest = False
+[?2004l[?2004h>         comp_base = Decimal('0.00')
+[?2004l[?2004h>         fuel_surcharge_raw = Decimal('0.00')
+[?2004l[?2004h>         
+[?2004l[?2004h>     # Round computed_base and fuel_surcharge to 2 decimal places using bankers rounding
+[?2004l[?2004h>     computed_base_rounded = b_round(comp_base)
+[?2004la[?2004h>     fuel_surcharge_rounded = b_round(fuel_surcharge_raw)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Parse and calculate accessorials
+[?2004l
+python3 /root/generate_sheets.py
+[?2004h>     acc_codes_str = r['accessorial_codes']
+[?2004l[?2004h>     acc_codes = str(acc_codes_str).split() if pd.notna(acc_codes_str) and str(acc_codes_str).strip() != '' else []
+[?2004l[?2004h>     
+[?2004l[?2004h>     accessorial_total = Decimal('0.00')
+[?2004l[?2004h>     for code in acc_codes:
+[?2004l[?2004h>         if code in acc_dict:
+[?2004l[?2004h>             # If there's no manifest, accessorial_total is 0, so charge is 0
+[?2004l[?2004h>             chg = acc_dict[code]['charge'] if has_manifest else Decimal('0.00')
+[?2004l[?2004h>             # Apply bankers rounding on each individual charge before summing them
+[?2004l[?2004h>             rounded_chg = b_round(chg) 
+[?2004l[?2004h>             accessorial_total += rounded_chg
+[?2004l[?2004h>             
+[?2004l[?2004h>             # Record stats for AccessorialBreakdown
+[?2004l[?2004h>             acc_stats[code]['line_count'] += 1
+[?2004l[?2004h>             acc_stats[code]['total_charged'] += rounded_chg
+[?2004l[?2004h>             
+[?2004l[?2004h>     accessorial_total_rounded = b_round(accessorial_total)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Total payable
+[?2004l[?2004h>     total_payable = b_round(computed_base_rounded + fuel_surcharge_rounded + accessorial_total_rounded)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Variance: claimed_amount minus total_payable
+[?2004l[?2004h>     variance = b_round(claimed_amount - total_payable)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Status: DISPUTE when absolute variance exceeds 0.02, otherwise SETTLED
+[?2004l[?2004h>     status = 'DISPUTE' if abs(variance) > Decimal('0.02') else 'SETTLED'
+[?2004l[?2004h>     
+[?2004l[?2004h>     details_list.append({
+[?2004l[?2004h>         'invoice_id': inv_id,
+[?2004l[?2004h>         'carrier_id': carrier_id,
+[?2004l[?2004h>         'service_code': service_code,
+[?2004l[?2004h>         'claimed_amount': float(claimed_amount),
+[?2004l[?2004h>         'computed_base': float(computed_base_rounded),
+[?2004l[?2004h>         'fuel_surcharge': float(fuel_surcharge_rounded),
+[?2004l[?2004h>         'accessorial_total': float(accessorial_total_rounded),
+[?2004l[?2004h>         'total_payable': float(total_payable),
+[?2004l[?2004h>         'variance': float(variance),
+[?2004l[?2004h>         'status': status
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> # InvoiceDetail dataframe
+[?2004l[?2004h> details_df = pd.DataFrame(details_list)
+[?2004l[?2004h> details_df = details_df.sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 5. Build CarrierSummary dataframe
+[?2004l[?2004h> carrier_summary_list = []
+[?2004l[?2004h> for cid in sorted(carriers_dict.keys()):
+[?2004l[?2004h>     c_invs = details_df[details_df['carrier_id'] == cid]
+[?2004l[?2004h>     inv_count = len(c_invs)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Use Decimal for summing columns
+[?2004l[?2004h>     tot_claimed = sum(Decimal(f"{x:.12f}") for x in c_invs['claimed_amount']) if inv_count > 0 else Decimal('0.00')
+[?2004l[?2004h>     tot_payable = sum(Decimal(f"{x:.12f}") for x in c_invs['total_payable']) if inv_count > 0 else Decimal('0.00')
+[?2004l[?2004h>     net_variance = tot_claimed - tot_payable
+[?2004l[?2004h>     
+[?2004l[?2004h>     carrier_summary_list.append({
+[?2004l[?2004h>         'carrier_id': cid,
+[?2004l[?2004h>         'carrier_name': carriers_dict[cid],
+[?2004l[?2004h>         'invoice_count': int(inv_count),
+[?2004l[?2004h>         'total_claimed': float(b_round(tot_claimed)),
+[?2004l[?2004h>         'total_payable': float(b_round(tot_payable)),
+[?2004l[?2004h>         'net_variance': float(b_round(net_variance))
+[?2004l[?2004h>     })
+[?2004l[?2004h> carrier_summary_df = pd.DataFrame(carrier_summary_list)
+[?2004l[?2004h> # Already sorted by carrier_id ascending because we iterated over sorted keys
+[?2004l[?2004h> 
+[?2004l[?2004h> # 6. Build Variances dataframe
+[?2004l[?2004h> variances_df = details_df[details_df['status'] == 'DISPUTE'][
+[?2004l[?2004h>     ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+[?2004l[?2004h> ].sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 7. Build AccessorialBreakdown dataframe
+[?2004l[?2004h> acc_breakdown_list = []
+[?2004l[?2004h> for code in sorted(acc_dict.keys()):
+[?2004l[?2004h>     acc_breakdown_list.append({
+[?2004l[?2004h>         'accessorial_code': code,
+[?2004l[?2004h>         'description': acc_dict[code]['description'],
+[?2004l[?2004h>         'line_count': int(acc_stats[code]['line_count']),
+[?2004l[?2004h>         'total_charged': float(b_round(acc_stats[code]['total_charged']))
+[?2004l[?2004h>     })
+[?2004l[?2004h> acc_breakdown_df = pd.DataFrame(acc_breakdown_list)
+[?2004l[?2004h> # Already sorted by accessorial_code ascending because we iterated over sorted keys
+[?2004l[?2004h> 
+[?2004l[?2004h> # Save to excel
+[?2004l[?2004h> file_path = '/root/carrier_settlement_audit.xlsx'
+[?2004l[?2004h> with pd.ExcelWriter(file_path, engine='openpyxl') as writer:
+[?2004l[?2004h>     carrier_summary_df.to_excel(writer, sheet_name='CarrierSummary', index=False)
+[?2004l[?2004h>     details_df.to_excel(writer, sheet_name='InvoiceDetail', index=False)
+[?2004l[?2004h>     variances_df.to_excel(writer, sheet_name='Variances', index=False)
+[?2004l[?2004h>     acc_breakdown_df.to_excel(writer, sheet_name='AccessorialBreakdown', index=False)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Saved workbook successfully!")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@ff997fef558b:~# python3 /root/generate_sheets.py
+[?2004lSaved workbook successfully!
+[?2004hroot@ff997fef558b:~# ls -l /root/carrier_settlement_audit.xlsx
+[?2004l-rw-r--r-- 1 root root 38893 May 28 03:12 /root/carrier_settlement_audit.xlsx
+[?2004hroot@ff997fef558b:~# cat << 'EOF' > /root/verify_sheets.py
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> wb = openpyxl.load_workbook('/root/carrier_settlement_audit.xlsx')
+[?2004l[?2004h> sheet_names = wb.sheetnames
+[?2004l[?2004h> print("Sheet Names:", sheet_names)
+[?2004l[?2004h> assert sheet_names == ['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown'], "Sheet names or order are incorrect!"
+[?2004l[?2004h> 
+[?2004l[?2004h> # Helper to verify column types and print some info
+[?2004l[?2004h> def verify_sheet(sheet_name, expected_cols):
+[?2004l[?2004h>     print(f"\n--- Checking Sheet: {sheet_name} ---")
+[?2004l[?2004h>     df = pd.read_excel('/root/carrier_settlement_audit.xlsx', sheet_name=sheet_name)
+[?2004l[?2004h>     print("Columns:", list(df.columns))
+[?2004l[?2004h>     assert list(df.columns) == expected_cols, f"Columns do not match expected: {expected_cols}"
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Check row 1 starts with headers (pandas read_excel does this by default if headers are in row 1)
+[?2004l[?2004h>     # Check numerical columns are indeed numerical
+[?2004l[?2004h>     # Load sheet cells directly to verify cell value types
+[?2004l[?2004h>     ws = wb[sheet_name]
+[?2004l[?2004h>     # Verify row 1 contains expected column names
+[?2004l[?2004h>     row1_vals = [cell.value for cell in ws[1]]
+[?2004l[?2004h>     print("Row 1 cells:", row1_vals)
+[?2004l[?2004h>     assert row1_vals == expected_cols, f"Row 1 cells do not match expected columns!"
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Check data cell types for some rows
+[?2004l[?2004h>     numeric_types = (int, float)
+[?2004l[?2004h>     for row_idx in range(2, min(5, ws.max_row + 1)):
+[?2004l[?2004h>         row_vals = [cell.value for cell in ws[row_idx]]
+[?2004l[?2004h>         print(f"Row {row_idx} cell values:", row_vals)
+[?2004l[?2004h>         # Let's check cell types
+[?2004l[?2004h>         types = [type(cell.value) for cell in ws[row_idx]]
+[?2004l[?2004h>         print(f"Row {row_idx} cell types: ", types)
+[?2004l[?2004h>         
+[?2004l[?2004h>     print("Data shape:", df.shape)
+[?2004l[?2004h>     print(df.head(3))
+[?2004l[?2004h>     print(df.tail(3))
+[?2004l[?2004h> 
+[?2004l[?2004h> verify_sheet('CarrierSummary', ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance'])
+[?2004l[?2004h> verify_sheet('InvoiceDetail', ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance', 'status'])
+[?2004l[?2004h> verify_sheet('Variances', ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance'])
+[?2004l[?2004h> verify_sheet('AccessorialBreakdown', ['accessorial_code', 'description', 'line_count', 'total_charged'])
+[?2004l[?2004h> 
+[?2004l[?2004h> print("\nAll sheets verified successfully! No issues found.")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@ff997fef558b:~# python3 /root/verify_sheets.py
+[?2004lSheet Names: ['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown']
+
+--- Checking Sheet: CarrierSummary ---
+Columns: ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']
+Row 1 cells: ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']
+Row 2 cell values: ['C001', 'Apex Freight', 51, 95365.59, 95366.27, -0.68]
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 3 cell values: ['C002', 'BlueLine Logistics', 52, 97707.45, 97706.15, 1.3]
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 4 cell values: ['C003', 'Cascade Carriers', 42, 80728.76, 80728.52, 0.24]
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Data shape: (10, 6)
+  carrier_id        carrier_name  invoice_count  total_claimed  total_payable  net_variance
+0       C001        Apex Freight             51       95365.59       95366.27         -0.68
+1       C002  BlueLine Logistics             52       97707.45       97706.15          1.30
+2       C003    Cascade Carriers             42       80728.76       80728.52          0.24
+  carrier_id          carrier_name  invoice_count  total_claimed  total_payable  net_variance
+7       C008  Harbor Freight Lines             52       99424.18       99424.08          0.10
+8       C009      Interstate Cargo             46       81820.38       81819.39          0.99
+9       C010   Jetway Distribution             51       90999.07       90997.98          1.09
+
+--- Checking Sheet: InvoiceDetail ---
+Columns: ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance', 'status']
+Row 1 cells: ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance', 'status']
+Row 2 cell values: ['INV-0001', 'C001', 'EXPRESS', 1085.79, 969.46, 116.34, 0, 1085.8, -0.01, 'SETTLED']
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'str'>]
+Row 3 cell values: ['INV-0002', 'C001', 'OVERNIGHT', 1189.93, 1031.02, 154.65, 4.26, 1189.93, 0, 'SETTLED']
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'int'>, <class 'str'>]
+Row 4 cell values: ['INV-0003', 'C007', 'LTL', 2563.96, 2390.41, 173.3, 0, 2563.71, 0.25, 'DISPUTE']
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'str'>]
+Data shape: (500, 10)
+  invoice_id carrier_id service_code  claimed_amount  computed_base  fuel_surcharge  accessorial_total  total_payable  variance   status
+0   INV-0001       C001      EXPRESS         1085.79         969.46          116.34               0.00        1085.80     -0.01  SETTLED
+1   INV-0002       C001    OVERNIGHT         1189.93        1031.02          154.65               4.26        1189.93      0.00  SETTLED
+2   INV-0003       C007          LTL         2563.96        2390.41          173.30               0.00        2563.71      0.25  DISPUTE
+    invoice_id carrier_id service_code  claimed_amount  computed_base  fuel_surcharge  accessorial_total  total_payable  variance   status
+497   INV-0498       C003      EXPRESS         1816.66        1622.02          194.64               0.00        1816.66      0.00  SETTLED
+498   INV-0499       C007       GROUND         3240.95        2974.10          252.80              14.06        3240.96     -0.01  SETTLED
+499   INV-0500       C006    OVERNIGHT        16537.69       14380.59         2157.09               0.00       16537.68      0.01  SETTLED
+
+--- Checking Sheet: Variances ---
+Columns: ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+Row 1 cells: ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+Row 2 cell values: ['INV-0003', 'C007', 2563.96, 2563.71, 0.25]
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 3 cell values: ['INV-0013', 'C005', 1289.66, 1289.86, -0.2]
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 4 cell values: ['INV-0024', 'C004', 1081.98, 1082.47, -0.49]
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Data shape: (125, 5)
+  invoice_id carrier_id  claimed_amount  total_payable  variance
+0   INV-0003       C007         2563.96        2563.71      0.25
+1   INV-0013       C005         1289.66        1289.86     -0.20
+2   INV-0024       C004         1081.98        1082.47     -0.49
+    invoice_id carrier_id  claimed_amount  total_payable  variance
+122   INV-0483       C003         3705.58        3705.74     -0.16
+123   INV-0486       C008         4098.38        4098.14      0.24
+124   INV-0492       C004         3540.54        3540.14      0.40
+
+--- Checking Sheet: AccessorialBreakdown ---
+Columns: ['accessorial_code', 'description', 'line_count', 'total_charged']
+Row 1 cells: ['accessorial_code', 'description', 'line_count', 'total_charged']
+Row 2 cell values: ['AC-01', 'Residential Delivery', 40, 170.4]
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>]
+Row 3 cell values: ['AC-02', 'Lift Gate Service', 48, 376.32]
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>]
+Row 4 cell values: ['AC-03', 'Inside Delivery', 47, 570.58]
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>]
+Data shape: (8, 4)
+  accessorial_code           description  line_count  total_charged
+0            AC-01  Residential Delivery          40         170.40
+1            AC-02     Lift Gate Service          48         376.32
+2            AC-03       Inside Delivery          47         570.58
+  accessorial_code         description  line_count  total_charged
+5            AC-06   Oversize Handling          31         192.82
+6            AC-07          Hazmat Fee          36         558.00
+7            AC-08  Address Correction          34         289.00
+
+All sheets verified successfully! No issues found.
+[?2004hroot@ff997fef558b:~# echo 'verification done'
+[?2004lverification done
+[?2004hroot@ff997fef558b:~# rm -f /root/process_audit.py /root/verify_sheets.py /root/generate_sheets.py
+[?2004l[?2004hroot@ff997fef558b:~# 

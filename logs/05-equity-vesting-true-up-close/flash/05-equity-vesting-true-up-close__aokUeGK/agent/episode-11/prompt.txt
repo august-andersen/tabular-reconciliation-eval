@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 106 (char 107) | Content preview: '{\n  "analysis": "All vesting start dates are on the 1st day of the month! That simplifies things imm'...
+
+Please fix these issues and provide a proper JSON response.

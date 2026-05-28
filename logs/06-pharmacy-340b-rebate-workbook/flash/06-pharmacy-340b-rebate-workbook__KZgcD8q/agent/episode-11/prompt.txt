@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# find / -name "*test*" -o -name "*check*" -o -name "*qa*" 2>/dev/null | grep -i -E "rebate|reconciliation|340" || true
+root@d91c1d8b6b96:~#

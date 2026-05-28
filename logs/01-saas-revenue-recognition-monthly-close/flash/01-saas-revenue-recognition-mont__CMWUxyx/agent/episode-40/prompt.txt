@@ -1,0 +1,39 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > verify_sheets.py
+> import pandas as pd
+> xls = pd.ExcelFile('/root/revrec_close_november.xlsx')
+> print("Sheet names:", xls.sheet_names)
+> for sheet in xls.sheet_names:
+>     df = pd.read_excel('/root/revrec_close_november.xlsx', sheet_name=sheet)
+>     print(f"Sheet '{sheet}' shape:", df.shape)
+>     print(df.head(2))
+>     print("----")
+> EOF
+root@f575f3076f3e:~# python3 verify_sheets.py
+Sheet names: ['Summary', 'RevRecBySubscription', 'DeferredWaterfall', 'Amendments', 'Exceptions']
+Sheet 'Summary' shape: (1, 3)
+          metric  period_recognized_revenue close_status
+0  November 2024                 2003165.64         Open
+----
+Sheet 'RevRecBySubscription' shape: (400, 7)
+  subscription_id customer_id product_line       arr  recognized_revenue  pause_applied close_status
+0       SUB-00001   CUST-0056         Core  32523.34             2673.15          False       Closed
+1       SUB-00002   CUST-0184      Support  80086.83             6582.48          False       Closed
+----
+Sheet 'DeferredWaterfall' shape: (4, 5)
+  product_line  opening_deferred  billed_in_period  recognized_in_period  closing_deferred
+0         Core         3164491.3        1196267.17             509852.78        3850905.69
+1    Analytics         2630680.1         880980.01             436874.29        3074785.82
+----
+Sheet 'Amendments' shape: (60, 7)
+  amendment_id subscription_id amendment_type   old_arr   new_arr amendment_date  overlaps_pause
+0     AMD-0001       SUB-00263      downgrade  26680.23  18504.44     2024-11-13           False
+1     AMD-0002       SUB-00274        upgrade  19678.22  23231.48     2024-11-13           False
+----
+Sheet 'Exceptions' shape: (8, 3)
+  subscription_id                 exception_reason close_status
+0       SUB-00017  amendment_overlaps_pause_window         Held
+1       SUB-00045  amendment_overlaps_pause_window         Held
+----
+root@f575f3076f3e:~#

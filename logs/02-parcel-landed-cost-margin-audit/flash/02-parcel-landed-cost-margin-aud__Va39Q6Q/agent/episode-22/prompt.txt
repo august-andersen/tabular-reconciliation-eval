@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 -c "import pandas as pd; xls = pd.ExcelFile('/root/landed_cost_audit.xlsx'); print('Sheet names:', xls.sheet_names); print('\nSumma
+ry Sheet:'); print(xls.parse('Summary'))"
+Sheet names: ['ParcelLanded', 'SKUMargin', 'DeMinimisExempt', 'Summary']
+
+Summary Sheet:
+                  metric          value
+0          total_parcels     700.000000
+1        total_sku_lines    2120.000000
+2    exempt_parcel_count     327.000000
+3         total_duty_usd   21373.584000
+4    total_surcharge_usd    8327.440000
+5  total_landed_cost_usd  453871.484000
+6   total_net_margin_usd  556733.236000
+7     overall_margin_pct       0.318972
+root@1aa3286d6b36:~#

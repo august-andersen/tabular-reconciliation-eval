@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@619b2352883f:~# cat << 'EOF' > test_excel.py
+> import openpyxl
+> from decimal import Decimal
+> wb = openpyxl.Workbook()
+> ws = wb.active
+> ws['A1'] = Decimal('10.25')
+> ws['B1'] = float(Decimal('10.25'))
+> print('A1 type in openpyxl:', type(ws['A1'].value))
+> print('B1 type in openpyxl:', type(ws['B1'].value))
+> wb.save('test.xlsx')
+> EOF
+root@619b2352883f:~# python3 test_excel.py
+A1 type in openpyxl: <class 'decimal.Decimal'>
+B1 type in openpyxl: <class 'float'>
+

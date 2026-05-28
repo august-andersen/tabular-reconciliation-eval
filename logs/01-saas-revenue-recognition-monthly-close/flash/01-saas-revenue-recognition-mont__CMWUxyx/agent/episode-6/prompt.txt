@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 87 (char 88) | Content preview: '{\n  "analysis": "Let\'s inspect more closely: how are pause_date and resume_date handled?\nThe prompt '...
+
+Please fix these issues and provide a proper JSON response.

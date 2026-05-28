@@ -1,0 +1,86 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/verify_output.py
+> import pandas as pd
+>
+> path = '/root/rebate_reconciliation.xlsx'
+> xls = pd.ExcelFile(path)
+> print("Sheet Names:", xls.sheet_names)
+>
+> for name in xls.sheet_names:
+>     df = pd.read_excel(path, sheet_name=name)
+>     print(f"\nSheet: {name}")
+>     print("Columns:", list(df.columns))
+>     print("Shape:", df.shape)
+>     print("Data types:\n", df.dtypes)
+>     print(df.head(5))
+>
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/verify_output.py
+Sheet Names: ['Claim Eligibility', 'NDC Rebate Detail', 'Duplicate Discount Exceptions', 'Wholesaler Reconciliation']
+
+Sheet: Claim Eligibility
+Columns: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+Shape: (1100, 6)
+Data types:
+ claim_id              object
+dispense_date         object
+ndc                   object
+patient_id            object
+payer_program_id      object
+eligibility_status    object
+dtype: object
+         claim_id dispense_date        ndc patient_id payer_program_id  eligibility_status
+0  CLM-2026040426    2026-04-21  NDC-10005     P-1163      MED-FFS-501  ineligible_patient
+1  CLM-2026041090    2026-04-01  NDC-10001     P-1231      MED-FFS-501            eligible
+2  CLM-2026040175    2026-04-23  NDC-10015     P-1146      MED-FFS-500            eligible
+3  CLM-2026040030    2026-04-23  NDC-10002     P-1225          COM-303            eligible
+4  CLM-2026040948    2026-04-07  NDC-10013     P-1186          MCR-401  ineligible_patient
+
+Sheet: NDC Rebate Detail
+Columns: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+Shape: (18, 4)
+Data types:
+ ndc                      object
+eligible_claim_count      int64
+total_dispensed_qty       int64
+total_rebate_usd        float64
+dtype: object
+         ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0  NDC-10000                    45                 4246          42927.06
+1  NDC-10001                    43                 4191         437330.85
+2  NDC-10002                    48                 4783         692626.23
+3  NDC-10003                    50                 4535         109338.85
+4  NDC-10004                    55                 4971         256652.73
+
+Sheet: Duplicate Discount Exceptions
+Columns: ['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']
+Shape: (20, 5)
+Data types:
+ claim_id                object
+patient_id              object
+payer_program_id        object
+carve_out_program_id    object
+plan_name               object
+dtype: object
+         claim_id patient_id payer_program_id carve_out_program_id                                  plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+2  CLM-2026040019     P-1151       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+3  CLM-2026040017     P-1100       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+4  CLM-2026040002     P-1004       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+
+Sheet: Wholesaler Reconciliation
+Columns: ['metric', 'value']
+Shape: (5, 2)
+Data types:
+ metric     object
+value     float64
+dtype: object
+                                   metric       value
+0                  total claims processed     1100.00
+1                    eligible claim count      819.00
+2  count of duplicate-discount exceptions       20.00
+3      distinct NDCs that earned a rebate       18.00
+4    total rebate dollars across all NDCs  5896588.98
+root@d91c1d8b6b96:~#

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 232 (char 233) | Content preview: '{\n  "analysis": "Wait, the ARR of the subscription in `subscriptions.csv` is indeed the `old_arr` of'...
+
+Please fix these issues and provide a proper JSON response.

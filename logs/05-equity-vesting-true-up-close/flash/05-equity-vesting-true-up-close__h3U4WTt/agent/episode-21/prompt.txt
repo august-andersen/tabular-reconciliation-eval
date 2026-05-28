@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > test8.py
+> import pandas as pd
+> import numpy as np
+> from test7 import calculate_vesting, df, terms
+> for gid in ['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300']:
+>     row = df[df['grant_id'] == gid].iloc[0]
+>     term_date = terms.loc[row['employee_id'], 'event_date']
+>     prior = calculate_vesting(row, pd.Timestamp('2025-12-31'))
+>     end_hypo = calculate_vesting(row, pd.Timestamp('2026-03-31'))
+>     print(f"{gid} ({row['employee_id']}): start={row['vesting_start']}, cliff={row['cliff_months']}, shares={row['shares_granted']}, term={term_date}, prior={
+prior:.4f}, end_hypo={end_hypo:.4f}")
+> EOF
+root@71679224fdc5:~# python3 test8.py
+G-1000 on 2025-12-31: 0.0
+G-1000 on 2026-03-31: 1444.4560000000001
+Traceback (most recent call last):
+  File "/root/test8.py", line 3, in <module>
+    from test7 import calculate_vesting, df, terms
+ImportError: cannot import name 'terms' from 'test7' (/root/test7.py)
+root@71679224fdc5:~#

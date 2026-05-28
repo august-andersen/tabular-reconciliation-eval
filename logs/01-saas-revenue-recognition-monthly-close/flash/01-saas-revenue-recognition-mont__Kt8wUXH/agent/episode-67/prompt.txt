@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 calculate_revrec.py
+Number of exception subscriptions: 8
+Total recognized revenue in Nov: 2003165.64
+  subscription_id customer_id product_line       arr  recognized_revenue  pause_applied close_status
+0       SUB-00001   CUST-0056         Core  32523.34             2673.15          False       Closed
+1       SUB-00002   CUST-0184      Support  80086.83             6582.48          False       Closed
+2       SUB-00003   CUST-0151         Core  37713.74             3099.76          False       Closed
+3       SUB-00004   CUST-0088    Analytics  37677.33             3096.77          False       Closed
+4       SUB-00005   CUST-0024   Enterprise  49311.71             4053.02          False       Closed
+root@38116bf68749:~#
+root@38116bf68749:~#

@@ -1,0 +1,6 @@
+{
+  "analysis": "I have thoroughly verified the output workbook `/root/carrier_settlement_audit.xlsx`. The sheets are in the correct order, with exactly the required column headers, correctly computed and rounded monetary and count values as real numbers, correct status (DISPUTE/SETTLED), correct inclusion criteria, correct sorting (ascending on corresponding IDs), and all carriers and accessorials accounted for. I am ready to close this task.",
+  "plan": "Declare the task complete.",
+  "commands": [],
+  "task_complete": true
+}

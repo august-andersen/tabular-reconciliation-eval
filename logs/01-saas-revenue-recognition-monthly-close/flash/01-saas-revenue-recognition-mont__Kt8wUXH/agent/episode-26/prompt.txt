@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; amends = pd.read_csv('/root/data/amendments.csv'); print(amends[amends['subscription_id'].isin(['SUB-00108
+', 'SUB-00366', 'SUB-00347'])].sort_values(['subscription_id', 'amendment_date']))"
+

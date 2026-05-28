@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 575 (char 576) | Content preview: '{\n  "analysis": "This is perfect! Let\'s examine the datatypes: \\n- `shares_vested_this_quarter` and '...
+
+Please fix these issues and provide a proper JSON response.

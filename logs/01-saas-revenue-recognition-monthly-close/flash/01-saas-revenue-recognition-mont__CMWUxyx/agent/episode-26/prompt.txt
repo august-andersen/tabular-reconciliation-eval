@@ -1,0 +1,76 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > sim_rec.py
+> import pandas as pd
+> import numpy as np
+>
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+>
+> # Let's map out each day of November 2024 (from 1 to 30)
+> days = [pd.Timestamp(f'2024-11-{i:02d}') for i in range(1, 31)]
+>
+> def get_daily_arr_and_pause(sub_row):
+>     sub_id = sub_row['subscription_id']
+>     init_arr = sub_row['arr']
+>     pause_date = sub_row['pause_date']
+>     resume_date = sub_row['resume_date']
+>
+>     # Get amendments for this subscription
+>     sub_amends = amend[amend['subscription_id'] == sub_id].copy()
+>     sub_amends['amendment_date'] = pd.to_datetime(sub_amends['amendment_date'])
+>     # Sort by date and then by amendment_id
+>     sub_amends = sub_amends.sort_values(['amendment_date', 'amendment_id'])
+>
+>     # Check if there is any overlap between amendment date and pause window
+>     overlaps_pause = False
+>     if pd.notna(pause_date) and pd.notna(resume_date):
+>         p_start = pd.Timestamp(pause_date)
+>         p_end = pd.Timestamp(resume_date)
+>         for _, am_row in sub_amends.iterrows():
+>             am_dt = am_row['amendment_date']
+>             if p_start <= am_dt <= p_end: # overlap definition
+>                 overlaps_pause = True
+>                 break
+>
+>     daily_arr = []
+>     daily_paused = []
+>
+>     for d in days:
+>         # Check if paused
+>         is_paused = False
+>         if pd.notna(pause_date) and pd.notna(resume_date):
+>             p_start = pd.Timestamp(pause_date)
+>             p_end = pd.Timestamp(resume_date)
+>             if p_start <= d < p_end: # pause window is [pause_date, resume_date)
+>                 is_paused = True
+>
+>         # Find active ARR on day d
+>         active_arr = init_arr
+>         for _, am_row in sub_amends.iterrows():
+>             am_dt = am_row['amendment_date']
+>             if d >= am_dt:
+>                 active_arr = am_row['new_arr']
+>
+>         daily_arr.append(active_arr)
+>         daily_paused.append(is_paused)
+>
+>     return daily_arr, daily_paused, overlaps_pause
+>
+> sub_id = 'SUB-00108'
+> print(sub_id)
+> row = sub[sub['subscription_id'] == sub_id].iloc[0]
+> arrs, pauses, overlap = get_daily_arr_and_pause(row)
+> print("Daily ARRs:", arrs)
+> print("Daily Paused:", pauses)
+> print("Overlap:", overlap)
+> EOF
+root@f575f3076f3e:~# python3 sim_rec.py
+SUB-00108
+Daily ARRs: [np.float64(59115.37), np.float64(59115.37), 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 376
+06.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37606.39, 37242.27, 37242.27, 37242.27, 37242.27, 37242.27, 37242.27, 37242.27, 37242.27, 37242.27, 372
+42.27, 37242.27]
+Daily Paused: [False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False
+, False, False, False, False, False, False, False, False, False]
+Overlap: False
+root@f575f3076f3e:~#

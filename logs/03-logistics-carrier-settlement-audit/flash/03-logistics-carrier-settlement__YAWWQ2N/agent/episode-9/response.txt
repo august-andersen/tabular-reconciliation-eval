@@ -1,0 +1,10 @@
+{
+  "analysis": "Ah! There are absolutely ZERO invoices with no matching shipments! That is wonderful. Let's make sure we still implement the rule in the script just in case, but it means we don't need to worry about edge cases where an invoice has no matching shipments but has accessorials in terms of actual data mismatches, as it doesn't occur in our dataset.\nWait, let's verify if there are any invoices in `shipment_manifests.csv` that are NOT in `carrier_invoices.csv`.",
+  "plan": "I will run a python snippet to verify if there are shipments with invoice_ids not in carrier_invoices.csv.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"\nimport pandas as pd\ninvoices = pd.read_csv('/root/data/carrier_invoices.csv')\nshipments = pd.read_csv('/root/data/shipment_manifests.csv')\ninv_ids = set(invoices['invoice_id'])\nshipment_no_invoice = shipments[~shipments['invoice_id'].isin(inv_ids)]\nprint('Number of shipments with no invoice:', len(shipment_no_invoice))\n\"\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# find /root -type f -not -path '*/.*'
+/root/data/chart_of_accounts.csv
+/root/data/subscriptions.csv
+/root/data/amendments.csv
+/root/data/deferred_balance_opening.csv
+/root/data/billing_events.csv
+/root/data/recognition_rules.csv
+root@c8486129ebdd:~#

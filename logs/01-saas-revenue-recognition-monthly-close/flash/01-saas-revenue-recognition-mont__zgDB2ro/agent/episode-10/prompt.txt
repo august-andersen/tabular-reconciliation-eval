@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "
+> import pandas as pd
+> subs = pd.read_csv('/root/data/subscriptions.csv')
+> amends = pd.read_csv('/root/data/amendments.csv')
+> merged = amends.merge(subs, on='subscription_id', suffixes=('', '_sub'))
+> merged['amendment_date'] = pd.to_datetime(merged['amendment_date'])
+> merged['pause_date'] = pd.to_datetime(merged['pause_date'])
+> merged['resume_date'] = pd.to_datetime(merged['resume_date'])
+>
+> # check overlap: pause_date <= amendment_date <= resume_date
+> merged['overlaps'] = (merged['amendment_date'] >= merged['pause_date']) & (merged['amendment_date'] <= merged['resume_date'])
+> print(merged[merged['overlaps']][['amendment_id', 'subscription_id', 'amendment_date', 'pause_date', 'resume_date', 'status']])
+> "
+

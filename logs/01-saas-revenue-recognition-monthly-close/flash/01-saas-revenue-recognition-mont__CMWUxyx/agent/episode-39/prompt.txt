@@ -1,0 +1,140 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > create_sheets.py
+> import pandas as pd
+ idx, row in amend.i> import numpy as np
+n> sub = pd.read_csv('/root/data/subscriptions.csv')
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> def_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+': r> coa = pd.read_csv('/root/data/chart_of_accounts.csv')
+> days = [pd.Timestamp(f'2024-11-{i:02d}') for i in range(1, 31)]
+> def_bal_dict = dict(zip(def_bal['subscription_id'], def_bal['opening_deferred_balance']))
+> sub_info = sub.set_index('subscription_id')[['customer_id', 'product_line', 'arr', 'pause_date', 'resume_date']].to_dict('index')
+p> exceptions = set()
+> overlaps_pause_map = {}
+> for idx, row in amend.iterrows():
+s_pause_window',
+        'close_status': 'Held'
+    })
+exceptions_df = pd.Dat>     sub_id = row['subscription_id']
+>     am_date = pd.Timestamp(row['amendment_date'])
+>     info = sub_info[sub_id]
+pyxl') as writer:
+    >     pause_date = info['pause_date']
+>     resume_date = info['resume_date']
+_name='Summary', index=False)
+    revrec_>     is_overlap = False
+>     if pd.notna(pause_date) and pd.notna(resume_date):
+iption', index=False)
+    waterf>         p_start = pd.Timestamp(pause_date)
+>         p_end = pd.Timestamp(resume_date)
+>         if p_start <= am_date <= p_end:
+>             is_overlap = True
+s_df.>             exceptions.add(sub_id)
+writer, sheet_name='Except>     overlaps_pause_map[row['amendment_id']] = is_overlap
+> sub_rec = {}
+> sub_pause_applied = {}
+> sub_status = {}
+> for sub_id, info in sub_info.items():
+>     init_arr = info['arr']
+>     pause_date = info['pause_date']
+>     resume_date = info['resume_date']
+>     if sub_id in exceptions:
+>         sub_rec[sub_id] = 0.0
+>         sub_pause_applied[sub_id] = True
+>         sub_status[sub_id] = 'Held'
+>         continue
+>     sub_amends = amend[amend['subscription_id'] == sub_id].copy()
+>     sub_amends['amendment_date'] = pd.to_datetime(sub_amends['amendment_date'])
+>     sub_amends = sub_amends.sort_values(['amendment_date', 'amendment_id'])
+>     rec_sum = 0.0
+>     pause_applied = False
+>     for d in days:
+>         is_paused = False
+>         if pd.notna(pause_date) and pd.notna(resume_date):
+>             p_start = pd.Timestamp(pause_date)
+>             p_end = pd.Timestamp(resume_date)
+>             if p_start <= d < p_end:
+>                 is_paused = True
+>                 pause_applied = True
+>         if is_paused:
+>             daily_rec = 0.0
+>         else:
+>             active_arr = init_arr
+>             for _, am_row in sub_amends.iterrows():
+>                 am_dt = am_row['amendment_date']
+>                 if d >= am_dt:
+>                     active_arr = am_row['new_arr']
+>             daily_rec = active_arr / 365.0
+>         rec_sum += daily_rec
+>     sub_rec[sub_id] = round(rec_sum, 2)
+>     sub_pause_applied[sub_id] = pause_applied
+>     sub_status[sub_id] = 'Closed'
+> total_rec = sum(sub_rec.values())
+> summary_df = pd.DataFrame([{
+>     'metric': 'November 2024',
+>     'period_recognized_revenue': round(total_rec, 2),
+>     'close_status': 'Open'
+> }])
+> revrec_rows = []
+> for sub_id, info in sub_info.items():
+>     revrec_rows.append({
+>         'subscription_id': sub_id,
+>         'customer_id': info['customer_id'],
+>         'product_line': info['product_line'],
+>         'arr': info['arr'],
+>         'recognized_revenue': sub_rec[sub_id],
+>         'pause_applied': sub_pause_applied[sub_id],
+>         'close_status': sub_status[sub_id]
+>     })
+> revrec_df = pd.DataFrame(revrec_rows)
+> bill_nov = bill[(bill['event_date'] >= '2024-11-01') & (bill['event_date'] <= '2024-11-30')]
+> sub_bill_sums = bill_nov.groupby('subscription_id')['amount'].sum().to_dict()
+> product_lines = coa['product_line'].unique()
+> waterfall_rows = []
+> for pl in product_lines:
+>     pl_subs = [sid for sid, info in sub_info.items() if info['product_line'] == pl]
+>     opening_def = round(sum(def_bal_dict.get(sid, 0.0) for sid in pl_subs), 2)
+>     billed_in_p = round(sum(sub_bill_sums.get(sid, 0.0) for sid in pl_subs), 2)
+>     rec_in_p = round(sum(sub_rec.get(sid, 0.0) for sid in pl_subs), 2)
+>     close_def = round(opening_def + billed_in_p - rec_in_p, 2)
+>     waterfall_rows.append({
+>         'product_line': pl,
+>         'opening_deferred': opening_def,
+>         'billed_in_period': billed_in_p,
+>         'recognized_in_period': rec_in_p,
+>         'closing_deferred': close_def
+>     })
+> waterfall_df = pd.DataFrame(waterfall_rows)
+> amend_rows = []
+> for idx, row in amend.iterrows():
+>     amend_rows.append({
+>         'amendment_id': row['amendment_id'],
+>         'subscription_id': row['subscription_id'],
+>         'amendment_type': row['amendment_type'],
+>         'old_arr': row['old_arr'],
+>         'new_arr': row['new_arr'],
+>         'amendment_date': row['amendment_date'],
+>         'overlaps_pause': overlaps_pause_map[row['amendment_id']]
+>     })
+> amend_df = pd.DataFrame(amend_rows)
+> exceptions_rows = []
+> for sid in sorted(list(exceptions)):
+>     exceptions_rows.append({
+>         'subscription_id': sid,
+>         'exception_reason': 'amendment_overlaps_pause_window',
+>         'close_status': 'Held'
+>     })
+> exceptions_df = pd.DataFrame(exceptions_rows)
+> with pd.ExcelWriter('/root/revrec_close_november.xlsx', engine='openpyxl') as writer:
+>     summary_df.to_excel(writer, sheet_name='Summary', index=False)
+>     revrec_df.to_excel(writer, sheet_name='RevRecBySubscription', index=False)
+>     waterfall_df.to_excel(writer, sheet_name='DeferredWaterfall', index=False)
+>     amend_df.to_excel(writer, sheet_name='Amendments', index=False)
+>     exceptions_df.to_excel(writer, sheet_name='Exceptions', index=False)
+> print("Excel sheet created successfully!")
+> EOF
+root@f575f3076f3e:~# python3 create_sheets.py
+Excel sheet created successfully!
+root@f575f3076f3e:~#

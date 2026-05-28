@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 48 (char 49) | Content preview: '{\n  "analysis": "Wait, looking at the amendments:\nFor SUB-00108, we have:\n- AMD-0037 on 2024-11-03: '...
+
+Please fix these issues and provide a proper JSON response.

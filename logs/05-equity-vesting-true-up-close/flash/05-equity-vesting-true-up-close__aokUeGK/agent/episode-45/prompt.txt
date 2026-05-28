@@ -1,0 +1,169 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "
+> with open('/tmp/calculate_close.py', 'w') as f:
+icti>     f.write('''
+> import pandas as pd
+> import numpy as np
+> import os
+>
+> data_dir = '/root/data'
+n,
+            'shares_vested': shares_vested_this_quarter,
+            'f> grants = pd.read_csv(os.path.join(data_dir, 'grant_agreements.csv'))
+> schedules = pd.read_csv(os.path.join(data_dir, 'vesting_schedules.csv'))
+> events = pd.read_csv(os.path.join(data_dir, 'event_log.csv'))
+> fv = pd.read_csv(os.path.join(data_dir, 'grant_date_fair_value.csv'))
+> withholding = pd.read_csv(os.path.join(data_dir, 'withholding_assumptions.csv'))
+>
+> q4_end = pd.Timestamp('2025-12-31')
+> q1_end = pd.Timestamp('2026-03-31')
+>
+> terminations = events[events['event_type'] == 'termination']
+> term_map = terminations.set_index('employee_id')['event_date'].to_dict()
+> term_employees = set(term_map.keys())
+>
+> def get_completed_months(start_date, target_date):
+>     y_diff = target_date.year - start_date.year
+>     m_diff = target_date.month - start_date.month
+>     months = y_diff * 12 + m_diff
+18_accru>     if target_date.day < start_date.day:
+>         months -= 1
+>     return max(0, months)
+>
+ = sum(row['shares_vested_this_quarter'] * fv[fv['grant_id'] == row['grant_id']]['fv_p> def get_completed_years(start_date, target_date):
+ow>     y_diff = target_date.year - start_date.year
+s())
+withholding_total = rsu_df['tax_due'].sum()>     if (target_date.month, target_date.day) < (start_date.month, start_date.day):
+>         y_diff -= 1
+'NORMAL'
+
+>     return max(0, y_diff)
+>
+> def get_vested_shares(row, target_date):
+d>     start = pd.to_datetime(row['vesting_start'])
+>     target = pd.to_datetime(target_date)
+>     cliff_months = row['cliff_months']
+>     shares_granted = row['shares_granted']
+>     rate = row['vesting_rate']
+>     basis = row['rate_basis']
+ac>
+>     y_cliff = start.year + (start.month - 1 + cliff_months) // 12
+>     m_cliff = (start.month - 1 + cliff_months) % 12 + 1
+>     cliff_date = pd.Timestamp(year=y_cliff, month=m_cliff, day=1)
+>
+>     if target < cliff_date:
+>         return 0.0
+>
+>     if basis == 'monthly_pct':
+>         months = get_completed_months(start, target)
+>         v = shares_granted * (rate / 100.0) * months
+>     elif basis == 'shares_per_period':
+>         months = get_completed_months(start, target)
+>         v = rate * months
+>     elif basis == 'annual_pct_bps':
+>         years = get_completed_years(start, target)
+>         v = shares_granted * (rate / 10000.0) * years
+>     else:
+>         raise ValueError(f'Unknown rate basis {basis}')
+>
+>     return min(shares_granted, v)
+>
+> vesting_detail = []
+> forfeitures = []
+> rsu_withholdings = []
+> cap_table_deltas = {}
+>
+> m = pd.merge(grants, schedules, on='grant_id')
+> m = pd.merge(m, fv, on='grant_id', how='left')
+> m = pd.merge(m, withholding, on='jurisdiction', how='left')
+>
+> for idx, row in m.iterrows():
+>     grant_id = row['grant_id']
+>     emp_id = row['employee_id']
+>     basis = row['rate_basis']
+>     shares_granted = row['shares_granted']
+>     grant_type = row['grant_type']
+>     fv_val = row['fv_per_share']
+>     jurisdiction = row['jurisdiction']
+>     supp_rate = row['supplemental_rate']
+>     soc_rate = row['social_rate']
+>
+>     is_term = emp_id in term_employees
+>     v_q4 = get_vested_shares(row, q4_end)
+>
+>     if is_term:
+>         term_date = pd.Timestamp(term_map[emp_id])
+>         v_term = get_vested_shares(row, term_date)
+>         shares_vested_this_quarter = 0.0
+>         cumulative_vested = v_term
+>
+>         shares_forfeited = shares_granted - v_term
+>         forfeitures.append({
+>             'grant_id': grant_id,
+>             'employee_id': emp_id,
+>             'event_type': 'termination',
+>             'event_date': term_map[emp_id],
+>             'shares_forfeited': shares_forfeited
+>         })
+>     else:
+>         v_q1 = get_vested_shares(row, q1_end)
+>         shares_vested_this_quarter = v_q1 - v_q4
+>         cumulative_vested = v_q1
+>
+>     vesting_detail.append({
+>         'grant_id': grant_id,
+>         'employee_id': emp_id,
+>         'rate_basis': basis,
+>         'shares_vested_this_quarter': shares_vested_this_quarter,
+>         'cumulative_vested': cumulative_vested
+>     })
+>
+>     if grant_type == 'RSU' and shares_vested_this_quarter > 0:
+>         taxable_amount = shares_vested_this_quarter * fv_val
+>         tax_due = taxable_amount * (supp_rate + soc_rate)
+>         rsu_withholdings.append({
+>             'grant_id': grant_id,
+>             'employee_id': emp_id,
+>             'jurisdiction': jurisdiction,
+>             'shares_vested': shares_vested_this_quarter,
+>             'fv_per_share': fv_val,
+>             'taxable_amount': taxable_amount,
+>             'tax_due': tax_due
+>         })
+>
+>     if shares_vested_this_quarter > 0:
+>         cap_table_deltas[emp_id] = cap_table_deltas.get(emp_id, 0.0) + shares_vested_this_quarter
+>
+> vd_df = pd.DataFrame(vesting_detail).sort_values(by='grant_id')
+> forf_df = pd.DataFrame(forfeitures).sort_values(by='grant_id')
+>
+> ctd_list = [{'employee_id': emp, 'net_shares_vested_this_quarter': val} for emp, val in cap_table_deltas.items() if val > 0]
+> ctd_df = pd.DataFrame(ctd_list).sort_values(by='employee_id')
+>
+> register_df = events.copy().sort_values(by='event_id')
+> rsu_df = pd.DataFrame(rsu_withholdings).sort_values(by='grant_id')
+>
+> total_shares_vested_this_quarter = vd_df['shares_vested_this_quarter'].sum()
+> asc718_accrual = sum(row['shares_vested_this_quarter'] * fv[fv['grant_id'] == row['grant_id']]['fv_per_share'].values[0] for idx, row in vd_df.iterrows())
+> withholding_total = rsu_df['tax_due'].sum() if len(rsu_df) > 0 else 0.0
+> close_status_token = 'HIGH' if asc718_accrual >= 250000.0 else 'NORMAL'
+>
+> print("vd_df count:", len(vd_df))
+> print("forf_df count:", len(forf_df))
+> print("ctd_df count:", len(ctd_df))
+> print("register_df count:", len(register_df))
+> print("rsu_df count:", len(rsu_df))
+> print("total_shares_vested_this_quarter:", total_shares_vested_this_quarter)
+> print("asc718_accrual:", asc718_accrual)
+> print("withholding_total:", withholding_total)
+> print("close_status_token:", close_status_token)
+> ''')
+> "
+  File "<string>", line 3
+    f.write('''
+            ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 145)
+root@1c05363d17f7:~# python3 /tmp/calculate_close.py
+python3: can't open file '/tmp/calculate_close.py': [Errno 2] No such file or directory
+root@1c05363d17f7:~#

@@ -1,0 +1,74 @@
+New Terminal Output:
+root@c8486129ebdd:~# ls -la /root
+total 60
+drwx------ 1 root root 4096 May 28 03:08 .
+drwxr-xr-x 1 root root 4096 May 28 03:09 ..
+drwxr-xr-x 3 root root 4096 May 27 13:09 .agents
+-rw-r--r-- 1 root root 3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root 4096 May 27 00:04 .cache
+drwxr-xr-x 3 root root 4096 May 27 13:09 .claude
+drwxr-xr-x 3 root root 4096 May 27 13:09 .codex
+drwxr-xr-x 3 root root 4096 May 28 03:08 .config
+drwxr-xr-x 3 root root 4096 May 27 13:09 .factory
+drwxr-xr-x 3 root root 4096 May 27 13:09 .gemini
+drwxr-xr-x 3 root root 4096 May 27 13:09 .github
+drwxr-xr-x 3 root root 4096 May 27 13:09 .goose
+drwxr-xr-x 3 root root 4096 May 27 13:09 .opencode
+-rw-r--r-- 1 root root  161 Apr 22  2024 .profile
+drwxr-xr-x 2 root root 4096 May 27 13:09 data
+root@c8486129ebdd:~# ls -la /root/data
+total 116
+drwxr-xr-x 2 root root  4096 May 27 13:09 .
+drwx------ 1 root root  4096 May 28 03:08 ..
+-rw-r--r-- 1 root root  3568 May 27 13:09 amendments.csv
+-rw-r--r-- 1 root root 58516 May 27 13:09 billing_events.csv
+-rw-r--r-- 1 root root   115 May 27 13:09 chart_of_accounts.csv
+-rw-r--r-- 1 root root  7900 May 27 13:09 deferred_balance_opening.csv
+-rw-r--r-- 1 root root  1182 May 27 13:09 recognition_rules.csv
+-rw-r--r-- 1 root root 27244 May 27 13:09 subscriptions.csv
+root@c8486129ebdd:~# head -n 5 /root/data/*.csv
+==> /root/data/amendments.csv <==
+amendment_id,subscription_id,amendment_type,old_arr,new_arr,amendment_date
+AMD-0001,SUB-00263,downgrade,26680.23,18504.44,2024-11-13
+AMD-0002,SUB-00274,upgrade,19678.22,23231.48,2024-11-13
+AMD-0003,SUB-00366,downgrade,48055.87,38336.61,2024-11-23
+AMD-0004,SUB-00347,upgrade,81344.79,93952.51,2024-11-16
+
+==> /root/data/billing_events.csv <==
+event_id,subscription_id,event_type,event_date,amount
+EVT-000001,SUB-00355,invoice,2024-11-28,4034.13
+EVT-000002,SUB-00210,invoice,2024-11-05,1513.21
+EVT-000003,SUB-00325,invoice,2024-11-09,680.54
+EVT-000004,SUB-00338,invoice,2024-11-14,7873.81
+
+==> /root/data/chart_of_accounts.csv <==
+product_line,revenue_gl,deferred_gl
+Core,4000,2300
+Analytics,4100,2310
+Enterprise,4200,2320
+Support,4300,2330
+
+==> /root/data/deferred_balance_opening.csv <==
+subscription_id,opening_deferred_balance
+SUB-00001,16261.67
+SUB-00002,20021.71
+SUB-00003,21999.68
+SUB-00004,31397.78
+
+==> /root/data/recognition_rules.csv <==
+rule_id,rule_name,condition,recognition_treatment,deferred_treatment,notes
+RR-01,straight_line_active,status=active AND no_pause,daily_straight_line: arr/365,reduce_by_recognized,Standard ASC-606 straight-line over contract term
+RR-02,pause_halt,status=paused,halt: recognized=0 for paused days,hold: deferred unchanged during pause,Recognition halts on pause_date; deferred balance held;
+no proration across pause window
+RR-03,resume_post_pause,status=active AND prior_pause=True,daily_straight_line: arr/365 from resume_date,reduce_by_recognized from resume_date,Contract term doe
+s not extend; remaining recognition compressed
+RR-04,upgrade_amendment,amendment_type=upgrade,prospective: new_arr/365 from amendment_date,recalculate_deferred at new_arr from amendment_date,Prospective trea
+tment; no catch-up entry
+
+==> /root/data/subscriptions.csv <==
+subscription_id,customer_id,arr,product_line,billing_frequency,contract_start,status,pause_date,resume_date
+SUB-00001,CUST-0056,32523.34,Core,annual,2024-04-01,active,,
+SUB-00002,CUST-0184,80086.83,Support,monthly,2024-08-01,active,,
+SUB-00003,CUST-0151,37713.74,Core,monthly,2024-07-01,active,,
+SUB-00004,CUST-0088,37677.33,Analytics,quarterly,2024-02-01,active,,
+root@c8486129ebdd:~#

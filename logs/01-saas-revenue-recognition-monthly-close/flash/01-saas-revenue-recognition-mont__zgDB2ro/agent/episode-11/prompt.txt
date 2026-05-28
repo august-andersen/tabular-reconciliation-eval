@@ -1,0 +1,20 @@
+New Terminal Output:
+
+> "
+   amendment_id subscription_id amendment_date pause_date resume_date  status
+3      AMD-0004       SUB-00347     2024-11-16 2024-11-16  2024-11-19  paused
+4      AMD-0005       SUB-00380     2024-11-21 2024-11-18  2024-11-23  paused
+7      AMD-0008       SUB-00303     2024-11-17 2024-11-15  2024-11-22  paused
+9      AMD-0010       SUB-00017     2024-11-19 2024-11-16  2024-11-22  paused
+37     AMD-0038       SUB-00303     2024-11-17 2024-11-15  2024-11-22  paused
+43     AMD-0044       SUB-00058     2024-11-07 2024-11-06  2024-11-08  paused
+46     AMD-0047       SUB-00045     2024-11-06 2024-11-06  2024-11-08  paused
+47     AMD-0048       SUB-00380     2024-11-20 2024-11-18  2024-11-23  paused
+49     AMD-0050       SUB-00141     2024-11-15 2024-11-13  2024-11-17  paused
+52     AMD-0053       SUB-00378     2024-11-13 2024-11-12  2024-11-19  paused
+56     AMD-0057       SUB-00303     2024-11-16 2024-11-15  2024-11-22  paused
+57     AMD-0058       SUB-00347     2024-11-16 2024-11-16  2024-11-19  paused
+root@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); m=amend
+s.merge(subs, on='subscription_id'); print('Total merged:', len(m)); print('Paused count in merged:', m['pause_date'].notna().sum()); print(m[m['pause_date'].no
+tna()][['subscription_id', 'amendment_date', 'pause_date', 'resume_date']])"
+

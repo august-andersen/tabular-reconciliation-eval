@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > inspect_multi_amend.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> non_paused = sub[sub['pause_date'].isna()]['subscription_id']
+> amend_non_paused = amend[amend['subscription_id'].isin(non_paused)]
+> print("Non-paused subscriptions with multiple amendments:")
+> print(amend_non_paused['subscription_id'].value_counts()[lambda x: x > 1])
+> EOF
+root@f575f3076f3e:~# python3 inspect_multi_amend.py
+Non-paused subscriptions with multiple amendments:
+subscription_id
+SUB-00108    2
+SUB-00157    2
+SUB-00374    2
+SUB-00366    2
+Name: count, dtype: int64
+root@f575f3076f3e:~#

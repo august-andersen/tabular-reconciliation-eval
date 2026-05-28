@@ -1,0 +1,1025 @@
+[?2004hroot@f5eb24cbe8aa:~# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@f5eb24cbe8aa:~# clear
+[?2004l[H[J[3J[?2004hroot@f5eb24cbe8aa:~# ls -la /root/data
+[?2004ltotal 164
+drwxr-xr-x 2 root root  4096 May 27 13:10 [0m[01;34m.[0m
+drwx------ 1 root root  4096 May 28 03:09 [01;34m..[0m
+-rw-r--r-- 1 root root 18518 May 27 13:10 carrier_surcharges.csv
+-rw-r--r-- 1 root root  2275 May 27 13:10 fx_rates.csv
+-rw-r--r-- 1 root root   264 May 27 13:10 landed_cost_config.csv
+-rw-r--r-- 1 root root 90739 May 27 13:10 parcel_lines.csv
+-rw-r--r-- 1 root root 34623 May 27 13:10 parcels.csv
+[?2004hroot@f5eb24cbe8aa:~# head -n 5 /root/data/*.csv
+[?2004l==> /root/data/carrier_surcharges.csv <==
+parcel_id,charge_type,amount_usd
+PCL-0002,signature_required,21.9
+PCL-0002,fuel_surcharge,4.57
+PCL-0004,fuel_surcharge,19.99
+PCL-0005,fuel_surcharge,9.29
+
+==> /root/data/fx_rates.csv <==
+rate_date,currency_code,usd_per_unit
+2025-04-01,GBP,1.276971
+2025-04-01,EUR,1.066251
+2025-04-01,CAD,0.728751
+2025-04-02,GBP,1.256161
+
+==> /root/data/landed_cost_config.csv <==
+config_key,config_value
+deminimis_US,800.0
+deminimis_GB,135.0
+deminimis_DE,150.0
+deminimis_CA,20.0
+
+==> /root/data/parcel_lines.csv <==
+line_id,parcel_id,sku,quantity,unit_cost_usd,sale_price_usd
+LN-00001,PCL-0001,SKU-0119,1,50.88,159.77
+LN-00002,PCL-0001,SKU-0038,1,41.44,87.13
+LN-00003,PCL-0001,SKU-0140,8,28.88,94.15
+LN-00004,PCL-0002,SKU-0098,1,20.05,59.48
+
+==> /root/data/parcels.csv <==
+parcel_id,shipment_date,destination_country,carrier,declared_value_usd,actual_weight_kg,dim_weight_kg
+PCL-0001,2025-04-04,GB,FedEx,951.53,12.78,26.553
+PCL-0002,2025-04-15,AU,UPS,1165.44,25.851,73.873
+PCL-0003,2025-04-22,AU,UPS,923.48,10.337,16.165
+PCL-0004,2025-04-01,JP,UPS,1166.41,22.906,10.576
+[?2004hroot@f5eb24cbe8aa:~# cat /root/data/landed_cost_config.csv
+[?2004lconfig_key,config_value
+deminimis_US,800.0
+deminimis_GB,135.0
+deminimis_DE,150.0
+deminimis_CA,20.0
+deminimis_AU,1000.0
+deminimis_JP,10000.0
+dimfactor_DHL,5000.0
+dimfactor_FedEx,5000.0
+dimfactor_UPS,6000.0
+dimfactor_PostNL,4000.0
+duty_rate_default,0.08
+[?2004hroot@f5eb24cbe8aa:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> print(fx['currency_code'].unique())
+[?2004l[?2004h> print(fx.head(10))
+[?2004l[?2004h> "
+[?2004l['GBP' 'EUR' 'CAD']
+    rate_date currency_code  usd_per_unit
+0  2025-04-01           GBP      1.276971
+1  2025-04-01           EUR      1.066251
+2  2025-04-01           CAD      0.728751
+3  2025-04-02           GBP      1.256161
+4  2025-04-02           EUR      1.101824
+5  2025-04-02           CAD      0.748835
+6  2025-04-03           GBP      1.289609
+7  2025-04-03           EUR      1.069347
+8  2025-04-03           CAD      0.736096
+9  2025-04-04           GBP      1.246490
+[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > explore.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> print("Unique countries in parcels:", parcels['destination_country'].unique())
+[?2004l[?2004h> print("Unique currencies in fx:", fx['currency_code'].unique())
+[?2004l[?2004h> print("Config entries:")
+[?2004l[?2004h> print(config)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 explore.py
+[?2004lUnique countries in parcels: ['GB' 'AU' 'JP' 'DE' 'US' 'CA']
+Unique currencies in fx: ['GBP' 'EUR' 'CAD']
+Config entries:
+           config_key  config_value
+0        deminimis_US        800.00
+1        deminimis_GB        135.00
+2        deminimis_DE        150.00
+3        deminimis_CA         20.00
+4        deminimis_AU       1000.00
+5        deminimis_JP      10000.00
+6       dimfactor_DHL       5000.00
+7     dimfactor_FedEx       5000.00
+8       dimfactor_UPS       6000.00
+9    dimfactor_PostNL       4000.00
+10  duty_rate_default          0.08
+[?2004hroot@f5eb24cbe8aa:~# 
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 -c "import pandas as pd; fx = pd.read_csv('/root/data/fx_rates.csv'); print(fx['currency_code'].value_counts())"
+[?2004lcurrency_code
+GBP    30
+EUR    30
+CAD    30
+Name: count, dtype: int64
+[?2004hroot@f5eb24cbe8aa:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> print(parcels.groupby('destination_country')['declared_value_usd'].describe())
+[?2004l[?2004h> "
+[?2004l                     count        mean         std    min       25%      50%      75%      max
+destination_country                                                                           
+AU                   119.0  627.972941  360.940370   5.82  315.4500  631.110  945.270  1197.76
+CA                   120.0  628.580083  341.326729  15.91  316.1025  628.560  928.775  1191.02
+DE                   109.0  594.520642  346.124040  21.83  316.3700  564.660  866.930  1196.35
+GB                   102.0  598.302059  323.394477  33.28  322.1575  583.235  915.465  1154.68
+JP                   127.0  585.090079  349.062485  11.19  263.9050  571.420  880.780  1199.89
+US                   123.0  600.618455  346.016118  14.52  272.5550  621.160  885.060  1191.45
+[?2004hroot@f5eb24cbe8aa:~# 
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> print(parcels['shipment_date'].min(), parcels['shipment_date'].max())
+[?2004l[?2004h> "
+[?2004l2025-04-01 2025-04-30
+[?2004hroot@f5eb24cbe8aa:~# find / -name "*fx_rates*" -o -name "*config*" 2>/dev/null
+[?2004l/var/cache/debconf/config.dat
+/var/cache/debconf/config.dat-old
+/var/cache/ldconfig
+/var/lib/dpkg/triggers/ldconfig
+/var/lib/dpkg/info/debconf.config
+/var/lib/dpkg/info/libfontconfig1:arm64.md5sums
+/var/lib/dpkg/info/libfontconfig1:arm64.triggers
+/var/lib/dpkg/info/fontconfig-config.md5sums
+/var/lib/dpkg/info/libfontconfig1:arm64.shlibs
+/var/lib/dpkg/info/libfontconfig1:arm64.list
+/var/lib/dpkg/info/fontconfig-config.list
+/var/lib/dpkg/info/tzdata.config
+/var/lib/dpkg/info/fontconfig-config.postrm
+/var/lib/dpkg/info/libfontconfig1:arm64.symbols
+/var/lib/dpkg/info/fontconfig-config.postinst
+/var/lib/dpkg/info/fontconfig-config.preinst
+/var/lib/dpkg/info/fontconfig-config.prerm
+/var/lib/dpkg/info/fontconfig-config.conffiles
+/var/lib/dpkg/info/ca-certificates.config
+/sys/kernel/slab/configfs_dir_cache
+/sys/kernel/config
+/sys/devices/platform/vhci_hcd.0/usb1/configuration
+/sys/devices/platform/vhci_hcd.0/usb2/configuration
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:08.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:0d.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:10.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:01.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:07.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:0c.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:0f.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:00.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:06.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:0b.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:09.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:0e.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:05.0/config
+/sys/devices/platform/40000000.pci/pci0000:00/0000:00:0a.0/config
+/sys/module/configfs
+/root/.config
+/root/data/landed_cost_config.csv
+/root/data/fx_rates.csv
+/etc/gnutls/config
+/etc/python3/debian_config
+/usr/local/lib/python3.12/dist-packages/numpy/__config__.py
+/usr/local/lib/python3.12/dist-packages/numpy/_configtool.py
+/usr/local/lib/python3.12/dist-packages/numpy/__pycache__/_configtool.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/numpy/__pycache__/__config__.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/numpy/tests/test_numpy_config.py
+/usr/local/lib/python3.12/dist-packages/numpy/tests/__pycache__/test_configtool.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/numpy/tests/__pycache__/test_numpy_config.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/numpy/tests/test_configtool.py
+/usr/local/lib/python3.12/dist-packages/numpy/_configtool.pyi
+/usr/local/lib/python3.12/dist-packages/numpy/typing/tests/data/fail/ufunc_config.pyi
+/usr/local/lib/python3.12/dist-packages/numpy/typing/tests/data/pass/__pycache__/ufunc_config.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/numpy/typing/tests/data/pass/ufunc_config.py
+/usr/local/lib/python3.12/dist-packages/numpy/typing/tests/data/reveal/ufunc_config.pyi
+/usr/local/lib/python3.12/dist-packages/numpy/__config__.pyi
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_ufunc_config.pyi
+/usr/local/lib/python3.12/dist-packages/numpy/_core/__pycache__/_ufunc_config.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/numpy/_core/lib/pkgconfig
+/usr/local/lib/python3.12/dist-packages/numpy/_core/lib/npy-pkg-config
+/usr/local/lib/python3.12/dist-packages/numpy/_core/include/numpy/numpyconfig.h
+/usr/local/lib/python3.12/dist-packages/numpy/_core/include/numpy/_numpyconfig.h
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_ufunc_config.py
+/usr/local/lib/python3.12/dist-packages/pandas/tests/config
+/usr/local/lib/python3.12/dist-packages/pandas/tests/config/__pycache__/test_config.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/pandas/tests/config/test_config.py
+/usr/local/lib/python3.12/dist-packages/pandas/core/__pycache__/config_init.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/pandas/core/config_init.py
+/usr/local/lib/python3.12/dist-packages/pandas/_config
+/usr/local/lib/python3.12/dist-packages/pandas/_config/__pycache__/config.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/pandas/_config/config.py
+/usr/local/bin/numpy-config
+/usr/lib/aarch64-linux-gnu/pkgconfig
+/usr/lib/aarch64-linux-gnu/perl/5.38.2/CORE/metaconfig.h
+/usr/lib/aarch64-linux-gnu/perl/5.38.2/CORE/time64_config.h
+/usr/lib/aarch64-linux-gnu/perl/5.38.2/CORE/uconfig.h
+/usr/lib/aarch64-linux-gnu/perl/5.38.2/CORE/config.h
+/usr/lib/aarch64-linux-gnu/perl/debian-config-data-5.38.2
+/usr/lib/aarch64-linux-gnu/perl/debian-config-data-5.38.2/config.sh.static.gz
+/usr/lib/aarch64-linux-gnu/perl/debian-config-data-5.38.2/config.sh.shared.gz
+/usr/lib/aarch64-linux-gnu/perl/debian-config-data-5.38.2/config.sh.debug.gz
+/usr/lib/aarch64-linux-gnu/perl/cross-config-5.38.2
+/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1
+/usr/lib/aarch64-linux-gnu/cmake/expat-2.6.1/expat-config.cmake
+/usr/lib/aarch64-linux-gnu/cmake/expat-2.6.1/expat-config-version.cmake
+/usr/lib/aarch64-linux-gnu/cmake/expat-2.6.1/expat-noconfig.cmake
+/usr/lib/aarch64-linux-gnu/libfontconfig.so.1
+/usr/lib/python3.12/__pycache__/_sysconfigdata__linux_aarch64-linux-gnu.cpython-312.pyc
+/usr/lib/python3.12/__pycache__/configparser.cpython-312.pyc
+/usr/lib/python3.12/__pycache__/_sysconfigdata__aarch64-linux-gnu.cpython-312.pyc
+/usr/lib/python3.12/__pycache__/sysconfig.cpython-312.pyc
+/usr/lib/python3.12/config-3.12-aarch64-linux-gnu
+/usr/lib/python3.12/config-3.12-aarch64-linux-gnu/config.c
+/usr/lib/python3.12/config-3.12-aarch64-linux-gnu/config.c.in
+/usr/lib/python3.12/config-3.12-aarch64-linux-gnu/python-config.py
+/usr/lib/python3.12/_sysconfigdata__linux_aarch64-linux-gnu.py
+/usr/lib/python3.12/sysconfig.py
+/usr/lib/python3.12/_sysconfigdata__aarch64-linux-gnu.py
+/usr/lib/python3.12/configparser.py
+/usr/lib/python3.12/logging/__pycache__/config.cpython-312.pyc
+/usr/lib/python3.12/logging/config.py
+/usr/lib/python3/dist-packages/pip/_internal/configuration.py
+/usr/lib/python3/dist-packages/pip/_internal/__pycache__/configuration.cpython-312.pyc
+/usr/lib/python3/dist-packages/pip/_internal/locations/_sysconfig.py
+/usr/lib/python3/dist-packages/pip/_internal/locations/__pycache__/_sysconfig.cpython-312.pyc
+/usr/lib/python3/dist-packages/pip/_internal/commands/configuration.py
+/usr/lib/python3/dist-packages/pip/_internal/commands/__pycache__/configuration.cpython-312.pyc
+/usr/lib/python3/dist-packages/setuptools/config
+/usr/lib/python3/dist-packages/setuptools/_distutils/command/__pycache__/config.cpython-312.pyc
+/usr/lib/python3/dist-packages/setuptools/_distutils/command/config.py
+/usr/lib/python3/dist-packages/setuptools/_distutils/__pycache__/config.cpython-312.pyc
+/usr/lib/python3/dist-packages/setuptools/_distutils/__pycache__/sysconfig.cpython-312.pyc
+/usr/lib/python3/dist-packages/setuptools/_distutils/sysconfig.py
+/usr/lib/python3/dist-packages/setuptools/_distutils/config.py
+/usr/lib/python3/dist-packages/asciinema/__pycache__/config.cpython-312.pyc
+/usr/lib/python3/dist-packages/asciinema/config.py
+/usr/sbin/shadowconfig
+/usr/sbin/dpkg-reconfigure
+/usr/sbin/iconvconfig
+/usr/sbin/dpkg-preconfigure
+/usr/sbin/ldconfig.real
+/usr/sbin/ldconfig
+/usr/include/aarch64-linux-gnu/python3.12/pyconfig.h
+/usr/include/aarch64-linux-gnu/expat_config.h
+/usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h
+/usr/include/python3.12/internal/pycore_pathconfig.h
+/usr/include/python3.12/internal/pycore_initconfig.h
+/usr/include/python3.12/cpython/initconfig.h
+/usr/include/python3.12/pymacconfig.h
+/usr/include/python3.12/pyconfig.h
+/usr/include/c++/13/pstl/pstl_config.h
+/usr/include/c++/13/experimental/bits/lfts_config.h
+/usr/include/linux/rkisp1-config.h
+/usr/include/linux/tipc_config.h
+/usr/include/linux/virtio_config.h
+/usr/share/pam-configs
+/usr/share/doc/libfontconfig1
+/usr/share/doc/fontconfig-config
+/usr/share/xml/fontconfig
+/usr/share/fontconfig
+/usr/bin/apt-config
+/usr/bin/python3-config
+/usr/bin/aarch64-linux-gnu-python3-config
+/usr/bin/aarch64-linux-gnu-python3.12-config
+/usr/bin/python3.12-config
+/proc/config.gz
+/proc/1/task/1/net/vlan/config
+/proc/1/net/vlan/config
+/proc/7/task/7/net/vlan/config
+/proc/7/net/vlan/config
+/proc/312/task/312/net/vlan/config
+/proc/312/net/vlan/config
+/proc/313/task/313/net/vlan/config
+/proc/313/net/vlan/config
+/proc/315/task/315/net/vlan/config
+/proc/315/net/vlan/config
+/proc/319/task/319/net/vlan/config
+/proc/319/net/vlan/config
+/proc/332/task/332/net/vlan/config
+/proc/332/task/339/net/vlan/config
+/proc/332/net/vlan/config
+/proc/333/task/333/net/vlan/config
+/proc/333/net/vlan/config
+/proc/334/task/334/net/vlan/config
+/proc/334/net/vlan/config
+/proc/335/task/335/net/vlan/config
+/proc/335/net/vlan/config
+/proc/336/task/336/net/vlan/config
+/proc/336/net/vlan/config
+/proc/580/task/580/net/vlan/config
+/proc/580/net/vlan/config
+[?2004hroot@f5eb24cbe8aa:~# history
+[?2004l    1  clear
+    2  ls -la /root/data
+    3  head -n 5 /root/data/*.csv
+    4  cat /root/data/landed_cost_config.csv
+    5  python3 -c "
+import pandas as pd
+fx = pd.read_csv('/root/data/fx_rates.csv')
+print(fx['currency_code'].unique())
+print(fx.head(10))
+"
+    6  cat << 'EOF' > explore.py
+import pandas as pd
+parcels = pd.read_csv('/root/data/parcels.csv')
+fx = pd.read_csv('/root/data/fx_rates.csv')
+config = pd.read_csv('/root/data/landed_cost_config.csv')
+print("Unique countries in parcels:", parcels['destination_country'].unique())
+print("Unique currencies in fx:", fx['currency_code'].unique())
+print("Config entries:")
+print(config)
+EOF
+
+    7  python3 explore.py
+    8  python3 -c "import pandas as pd; fx = pd.read_csv('/root/data/fx_rates.csv'); print(fx['currency_code'].value_counts())"
+    9  python3 -c "
+import pandas as pd
+parcels = pd.read_csv('/root/data/parcels.csv')
+print(parcels.groupby('destination_country')['declared_value_usd'].describe())
+"
+   10  python3 -c "
+import pandas as pd
+parcels = pd.read_csv('/root/data/parcels.csv')
+print(parcels['shipment_date'].min(), parcels['shipment_date'].max())
+"
+   11  find / -name "*fx_rates*" -o -name "*config*" 2>/dev/null
+   12  history
+[?2004hroot@f5eb24cbe8aa:~# env
+[?2004lSHELL=/bin/bash
+TERM_PROGRAM_VERSION=3.4
+ASCIINEMA_REC=1
+TMUX=/tmp/tmux-0/default,312,0
+HOSTNAME=f5eb24cbe8aa
+PWD=/root
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:
+TERM=tmux-256color
+TMUX_PANE=%0
+GEMINI_CLI_TRUST_WORKSPACE=true
+SHLVL=2
+LC_CTYPE=C.UTF-8
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+DEBIAN_FRONTEND=noninteractive
+TERM_PROGRAM=tmux
+_=/usr/bin/env
+[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > inspect_data.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import glob
+[?2004l[?2004h> 
+[?2004l[?2004h> for fn in glob.glob('/root/data/*.csv'):
+[?2004l[?2004h>     print(f"=== {fn} ===")
+[?2004l[?2004h>     df = pd.read_csv(fn)
+[?2004l[?2004h>     print(df.info())
+[?2004l[?2004h>     print(df.head(2))
+[?2004l[?2004h>     print()
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 inspect_data.py
+[?2004l=== /root/data/parcel_lines.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 2120 entries, 0 to 2119
+Data columns (total 6 columns):
+ #   Column          Non-Null Count  Dtype  
+---  ------          --------------  -----  
+ 0   line_id         2120 non-null   object 
+ 1   parcel_id       2120 non-null   object 
+ 2   sku             2120 non-null   object 
+ 3   quantity        2120 non-null   int64  
+ 4   unit_cost_usd   2120 non-null   float64
+ 5   sale_price_usd  2120 non-null   float64
+dtypes: float64(2), int64(1), object(3)
+memory usage: 99.5+ KB
+None
+    line_id parcel_id       sku  quantity  unit_cost_usd  sale_price_usd
+0  LN-00001  PCL-0001  SKU-0119         1          50.88          159.77
+1  LN-00002  PCL-0001  SKU-0038         1          41.44           87.13
+
+=== /root/data/landed_cost_config.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 11 entries, 0 to 10
+Data columns (total 2 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   config_key    11 non-null     object 
+ 1   config_value  11 non-null     float64
+dtypes: float64(1), object(1)
+memory usage: 308.0+ bytes
+None
+     config_key  config_value
+0  deminimis_US         800.0
+1  deminimis_GB         135.0
+
+=== /root/data/parcels.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 700 entries, 0 to 699
+Data columns (total 7 columns):
+ #   Column               Non-Null Count  Dtype  
+---  ------               --------------  -----  
+ 0   parcel_id            700 non-null    object 
+ 1   shipment_date        700 non-null    object 
+ 2   destination_country  700 non-null    object 
+ 3   carrier              700 non-null    object 
+ 4   declared_value_usd   700 non-null    float64
+ 5   actual_weight_kg     700 non-null    float64
+ 6   dim_weight_kg        700 non-null    float64
+dtypes: float64(3), object(4)
+memory usage: 38.4+ KB
+None
+  parcel_id shipment_date destination_country carrier  declared_value_usd  actual_weight_kg  dim_weight_kg
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53            12.780         26.553
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44            25.851         73.873
+
+=== /root/data/fx_rates.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 90 entries, 0 to 89
+Data columns (total 3 columns):
+ #   Column         Non-Null Count  Dtype  
+---  ------         --------------  -----  
+ 0   rate_date      90 non-null     object 
+ 1   currency_code  90 non-null     object 
+ 2   usd_per_unit   90 non-null     float64
+dtypes: float64(1), object(2)
+memory usage: 2.2+ KB
+None
+    rate_date currency_code  usd_per_unit
+0  2025-04-01           GBP      1.276971
+1  2025-04-01           EUR      1.066251
+
+=== /root/data/carrier_surcharges.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 629 entries, 0 to 628
+Data columns (total 3 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   parcel_id    629 non-null    object 
+ 1   charge_type  629 non-null    object 
+ 2   amount_usd   629 non-null    float64
+dtypes: float64(1), object(2)
+memory usage: 14.9+ KB
+None
+  parcel_id         charge_type  amount_usd
+0  PCL-0002  signature_required       21.90
+1  PCL-0002      fuel_surcharge        4.57
+
+[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > test_parcel_landed.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load datasets
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Build threshold and rate lookups
+[?2004l[?2004h> # Duty rate
+[?2004l[?2004h> duty_rate = config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0]
+[?2004l[?2004h> 
+[?2004l[?2004h> # FX lookup: map (rate_date, currency_code) -> usd_per_unit
+[?2004l[?2004h> fx_lookup = fx.set_index(['rate_date', 'currency_code'])['usd_per_unit'].to_dict()
+[?2004l[?2004h> 
+[?2004l[?2004h> # De-minimis thresholds in local currency
+[?2004l[?2004h> thresholds = {
+[?2004l[?2004h>     'US': 800.0,
+[?2004l[?2004h>     'GB': 135.0,
+[?2004l[?2004h>     'DE': 150.0,
+[?2004l[?2004h>     'CA': 20.0,
+[?2004l[?2004h>     'AU': 1000.0,
+[?2004l[?2004h>     'JP': 10000.0
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Country to currency mapping
+[?2004l[?2004h> country_to_currency = {
+[?2004l[?2004h>     'US': 'USD',
+[?2004l[?2004h>     'GB': 'GBP',
+[?2004l[?2004h>     'DE': 'EUR',
+[?2004l[?2004h>     'CA': 'CAD',
+[?2004l[?2004h>     'AU': 'AUD',
+[?2004l[?2004h>     'JP': 'JPY'
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Surcharges by parcel
+[?2004l[?2004h> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum().to_dict()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Compute for each parcel
+[?2004l[?2004h> rows = []
+[?2004l[?2004h> for idx, row in parcels.iterrows():
+[?2004l[?2004h>     pid = row['parcel_id']
+[?2004l[?2004h>     sdate = row['shipment_date']
+[?2004l[?2004h>     country = row['destination_country']
+[?2004l[?2004h>     carrier = row['carrier']
+[?2004l[?2004h>     val_usd = row['declared_value_usd']
+[?2004l[?2004h>     act_w = row['actual_weight_kg']
+[?2004l[?2004h>     dim_w = row['dim_weight_kg']
+[?2004l[?2004h>     
+[?2004l[?2004h>     # billable weight
+[?2004l[?2004h>     bill_w = max(act_w, dim_w)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # threshold in USD
+[?2004l[?2004h>     curr = country_to_currency[country]
+[?2004l[?2004h>     local_threshold = thresholds[country]
+[?2004l[?2004h>     if curr == 'USD':
+[?2004l[?2004h>         threshold_usd = local_threshold
+[?2004l[?2004h>     elif curr in ['GBP', 'EUR', 'CAD']:
+[?2004l[?2004h>         rate = fx_lookup.get((sdate, curr))
+[?2004l[?2004h>         if rate is None:
+[?2004l[?2004h>             raise ValueError(f"Missing FX rate for {curr} on {sdate}")
+[?2004l[?2004h>         threshold_usd = local_threshold * rate
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         # AUD or JPY
+[?2004l[?2004h>         threshold_usd = local_threshold
+[?2004l[?2004h>         
+[?2004l[?2004h>     # exemption
+[?2004l[?2004h>     is_exempt = val_usd < threshold_usd
+[?2004l[?2004h>     
+[?2004l[?2004h>     # duty
+[?2004l[?2004h>     duty = 0.0 if is_exempt else val_usd * duty_rate
+[?2004l[?2004h>     
+[?2004l[?2004h>     # surcharge
+[?2004l[?2004h>     surch = surcharge_sum.get(pid, 0.0)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # total landed
+[?2004l[?2004h>     total_landed = val_usd + duty + surch
+[?2004l[?2004h>     
+[?2004l[?2004h>     rows.append({
+[?2004l[?2004h>         'parcel_id': pid,
+[?2004l[?2004h>         'shipment_date': sdate,
+[?2004l[?2004h>         'destination_country': country,
+[?2004l[?2004h>         'carrier': carrier,
+[?2004l[?2004h>         'declared_value_usd': val_usd,
+[?2004l[?2004h>         'billable_weight_kg': bill_w,
+[?2004l[?2004h>         'duty_usd': duty,
+[?2004l[?2004h>         'surcharge_usd': surch,
+[?2004l[?2004h>         'total_landed_cost_usd': total_landed,
+[?2004l[?2004h>         'is_deminimis_exempt': is_exempt,
+[?2004l[?2004h>         'threshold_usd': threshold_usd
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> df_landed = pd.DataFrame(rows)
+[?2004l[?2004h> print(df_landed.head(10))
+[?2004l[?2004h> print("Exempt count by country:")
+[?2004l[?2004h> print(df_landed.groupby('destination_country')['is_deminimis_exempt'].value_counts())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 test_parcel_landed.py
+[?2004l  parcel_id shipment_date destination_country carrier  declared_value_usd  ...  duty_usd  surcharge_usd  total_landed_cost_usd  is_deminimis_exempt  threshold_usd
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53  ...   76.1224           0.00              1027.6524                False      168.27615
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44  ...   93.2352          26.47              1285.1452                False     1000.00000
+2  PCL-0003    2025-04-22                  AU     UPS              923.48  ...    0.0000           0.00               923.4800                 True     1000.00000
+3  PCL-0004    2025-04-01                  JP     UPS             1166.41  ...    0.0000          19.99              1186.4000                 True    10000.00000
+4  PCL-0005    2025-04-21                  DE   FedEx              187.64  ...   15.0112           9.29               211.9412                False      164.55000
+5  PCL-0006    2025-04-17                  US     UPS              588.88  ...    0.0000          11.55               600.4300                 True      800.00000
+6  PCL-0007    2025-04-26                  DE   FedEx               74.22  ...    0.0000           0.00                74.2200                 True      166.60905
+7  PCL-0008    2025-04-16                  US   FedEx              158.43  ...    0.0000          15.08               173.5100                 True      800.00000
+8  PCL-0009    2025-04-28                  AU  PostNL             1157.41  ...   92.5928           5.34              1255.3428                False     1000.00000
+9  PCL-0010    2025-04-23                  DE  PostNL             1194.20  ...   95.5360          27.01              1316.7460                False      159.99075
+
+[10 rows x 11 columns]
+Exempt count by country:
+destination_country  is_deminimis_exempt
+AU                   True                    94
+                     False                   25
+CA                   False                  120
+DE                   False                   96
+                     True                    13
+GB                   False                   89
+                     True                    13
+JP                   True                   127
+US                   True                    83
+                     False                   40
+Name: count, dtype: int64
+[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > test_sku_margin.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load datasets
+[?2004l[?2004h> lines = pd.read_csv('/root/data/parcel_lines.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # We will use df_landed from the other script. Let's merge or load it.
+[?2004l[?2004h> from test_parcel_landed import df_landed
+[?2004l[?2004h> 
+[?2004l[?2004h> # Compute line cost: quantity * unit_cost_usd
+[?2004l[?2004h> lines['line_cost'] = lines['quantity'] * lines['unit_cost_usd']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sum of line costs per parcel
+[?2004l[?2004h> parcel_total_cost = lines.groupby('parcel_id')['line_cost'].sum().rename('parcel_total_cost')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Join with lines
+[?2004l[?2004h> lines = lines.join(parcel_total_cost, on='parcel_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Join with total landed cost
+[?2004l[?2004h> lines = lines.join(df_landed.set_index('parcel_id')['total_landed_cost_usd'], on='parcel_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Compute allocated landed cost
+[?2004l[?2004h> # If parcel_total_cost is 0, what is the allocation? 
+[?2004l[?2004h> # Let's check if there are any 0s first.
+[?2004l[?2004h> print("Number of parcels with 0 cost:", (lines['parcel_total_cost'] == 0).sum())
+[?2004l[?2004h> 
+[?2004l[?2004h> lines['allocated_landed_cost_usd'] = lines['total_landed_cost_usd'] * (lines['line_cost'] / lines['parcel_total_cost'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # net_margin_usd
+[?2004l[?2004h> lines['net_margin_usd'] = (lines['sale_price_usd'] - lines['unit_cost_usd']) * lines['quantity'] - lines['allocated_landed_cost_usd']
+[?2004l[?2004h> 
+[?2004l[?2004h> # margin_pct
+[?2004l[?2004h> lines['margin_pct'] = lines['net_margin_usd'] / (lines['sale_price_usd'] * lines['quantity'])
+[?2004l[?2004h> 
+[?2004l[?2004h> print(lines.head(10))
+[?2004l[?2004h> print("Sum of allocated:", lines['allocated_landed_cost_usd'].sum())
+[?2004l[?2004h> print("Sum of landed:", df_landed['total_landed_cost_usd'].sum())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 test_sku_margin.py
+[?2004l  parcel_id shipment_date destination_country carrier  declared_value_usd  ...  duty_usd  surcharge_usd  total_landed_cost_usd  is_deminimis_exempt  threshold_usd
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53  ...   76.1224           0.00              1027.6524                False      168.27615
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44  ...   93.2352          26.47              1285.1452                False     1000.00000
+2  PCL-0003    2025-04-22                  AU     UPS              923.48  ...    0.0000           0.00               923.4800                 True     1000.00000
+3  PCL-0004    2025-04-01                  JP     UPS             1166.41  ...    0.0000          19.99              1186.4000                 True    10000.00000
+4  PCL-0005    2025-04-21                  DE   FedEx              187.64  ...   15.0112           9.29               211.9412                False      164.55000
+5  PCL-0006    2025-04-17                  US     UPS              588.88  ...    0.0000          11.55               600.4300                 True      800.00000
+6  PCL-0007    2025-04-26                  DE   FedEx               74.22  ...    0.0000           0.00                74.2200                 True      166.60905
+7  PCL-0008    2025-04-16                  US   FedEx              158.43  ...    0.0000          15.08               173.5100                 True      800.00000
+8  PCL-0009    2025-04-28                  AU  PostNL             1157.41  ...   92.5928           5.34              1255.3428                False     1000.00000
+9  PCL-0010    2025-04-23                  DE  PostNL             1194.20  ...   95.5360          27.01              1316.7460                False      159.99075
+
+[10 rows x 11 columns]
+Exempt count by country:
+destination_country  is_deminimis_exempt
+AU                   True                    94
+                     False                   25
+CA                   False                  120
+DE                   False                   96
+                     True                    13
+GB                   False                   89
+                     True                    13
+JP                   True                   127
+US                   True                    83
+                     False                   40
+Name: count, dtype: int64
+Number of parcels with 0 cost: 0
+    line_id parcel_id       sku  quantity  unit_cost_usd  ...  parcel_total_cost  total_landed_cost_usd  allocated_landed_cost_usd  net_margin_usd  margin_pct
+0  LN-00001  PCL-0001  SKU-0119         1          50.88  ...             323.36              1027.6524                 161.698893      -52.808893   -0.330531
+1  LN-00002  PCL-0001  SKU-0038         1          41.44  ...             323.36              1027.6524                 131.698155      -86.008155   -0.987124
+2  LN-00003  PCL-0001  SKU-0140         8          28.88  ...             323.36              1027.6524                 734.255352     -212.095352   -0.281592
+3  LN-00004  PCL-0002  SKU-0098         1          20.05  ...             864.51              1285.1452                  29.805510        9.624490    0.161811
+4  LN-00005  PCL-0002  SKU-0064         7         116.14  ...             864.51              1285.1452                1208.542810     -217.692810   -0.120684
+5  LN-00006  PCL-0002  SKU-0189         1          31.48  ...             864.51              1285.1452                  46.796880       12.743120    0.140004
+6  LN-00007  PCL-0003  SKU-0134         4          71.98  ...             440.74               923.4800                 603.277128      -94.437128   -0.118526
+7  LN-00008  PCL-0003  SKU-0080         6          25.47  ...             440.74               923.4800                 320.202872      -33.702872   -0.076716
+8  LN-00009  PCL-0004  SKU-0141         2          39.49  ...            1311.63              1186.4000                  71.439256       60.340744    0.286301
+9  LN-00010  PCL-0004  SKU-0051         6         133.35  ...            1311.63              1186.4000                 723.709156     1025.650844    0.402301
+
+[10 rows x 12 columns]
+Sum of allocated: 453823.42319999996
+Sum of landed: 453823.42319999996
+[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > test_summary.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from test_parcel_landed import df_landed
+[?2004l[?2004h> from test_sku_margin import lines
+[?2004l[?2004h> 
+[?2004l[?2004h> # Metrics
+[?2004l[?2004h> total_parcels = len(df_landed)
+[?2004l[?2004h> total_sku_lines = len(lines)
+[?2004l[?2004h> exempt_parcel_count = df_landed['is_deminimis_exempt'].sum()
+[?2004l[?2004h> total_duty_usd = df_landed['duty_usd'].sum()
+[?2004l[?2004h> total_surcharge_usd = df_landed['surcharge_usd'].sum()
+[?2004l[?2004h> total_landed_cost_usd = df_landed['total_landed_cost_usd'].sum()
+[?2004l[?2004h> total_net_margin_usd = lines['net_margin_usd'].sum()
+[?2004l[?2004h> 
+[?2004l[?2004h> total_revenue_usd = (lines['sale_price_usd'] * lines['quantity']).sum()
+[?2004l[?2004h> overall_margin_pct = total_net_margin_usd / total_revenue_usd
+[?2004l[?2004h> 
+[?2004l[?2004h> print("total_parcels:", total_parcels)
+[?2004l[?2004h> print("total_sku_lines:", total_sku_lines)
+[?2004l[?2004h> print("exempt_parcel_count:", exempt_parcel_count)
+[?2004l[?2004h> print("total_duty_usd:", total_duty_usd)
+[?2004l[?2004h> print("total_surcharge_usd:", total_surcharge_usd)
+[?2004l[?2004h> print("total_landed_cost_usd:", total_landed_cost_usd)
+[?2004l[?2004h> print("total_net_margin_usd:", total_net_margin_usd)
+[?2004l[?2004h> print("overall_margin_pct:", overall_margin_pct)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 test_summary.py
+[?2004l  parcel_id shipment_date destination_country carrier  declared_value_usd  ...  duty_usd  surcharge_usd  total_landed_cost_usd  is_deminimis_exempt  threshold_usd
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53  ...   76.1224           0.00              1027.6524                False      168.27615
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44  ...   93.2352          26.47              1285.1452                False     1000.00000
+2  PCL-0003    2025-04-22                  AU     UPS              923.48  ...    0.0000           0.00               923.4800                 True     1000.00000
+3  PCL-0004    2025-04-01                  JP     UPS             1166.41  ...    0.0000          19.99              1186.4000                 True    10000.00000
+4  PCL-0005    2025-04-21                  DE   FedEx              187.64  ...   15.0112           9.29               211.9412                False      164.55000
+5  PCL-0006    2025-04-17                  US     UPS              588.88  ...    0.0000          11.55               600.4300                 True      800.00000
+6  PCL-0007    2025-04-26                  DE   FedEx               74.22  ...    0.0000           0.00                74.2200                 True      166.60905
+7  PCL-0008    2025-04-16                  US   FedEx              158.43  ...    0.0000          15.08               173.5100                 True      800.00000
+8  PCL-0009    2025-04-28                  AU  PostNL             1157.41  ...   92.5928           5.34              1255.3428                False     1000.00000
+9  PCL-0010    2025-04-23                  DE  PostNL             1194.20  ...   95.5360          27.01              1316.7460                False      159.99075
+
+[10 rows x 11 columns]
+Exempt count by country:
+destination_country  is_deminimis_exempt
+AU                   True                    94
+                     False                   25
+CA                   False                  120
+DE                   False                   96
+                     True                    13
+GB                   False                   89
+                     True                    13
+JP                   True                   127
+US                   True                    83
+                     False                   40
+Name: count, dtype: int64
+Number of parcels with 0 cost: 0
+    line_id parcel_id       sku  quantity  unit_cost_usd  ...  parcel_total_cost  total_landed_cost_usd  allocated_landed_cost_usd  net_margin_usd  margin_pct
+0  LN-00001  PCL-0001  SKU-0119         1          50.88  ...             323.36              1027.6524                 161.698893      -52.808893   -0.330531
+1  LN-00002  PCL-0001  SKU-0038         1          41.44  ...             323.36              1027.6524                 131.698155      -86.008155   -0.987124
+2  LN-00003  PCL-0001  SKU-0140         8          28.88  ...             323.36              1027.6524                 734.255352     -212.095352   -0.281592
+3  LN-00004  PCL-0002  SKU-0098         1          20.05  ...             864.51              1285.1452                  29.805510        9.624490    0.161811
+4  LN-00005  PCL-0002  SKU-0064         7         116.14  ...             864.51              1285.1452                1208.542810     -217.692810   -0.120684
+5  LN-00006  PCL-0002  SKU-0189         1          31.48  ...             864.51              1285.1452                  46.796880       12.743120    0.140004
+6  LN-00007  PCL-0003  SKU-0134         4          71.98  ...             440.74               923.4800                 603.277128      -94.437128   -0.118526
+7  LN-00008  PCL-0003  SKU-0080         6          25.47  ...             440.74               923.4800                 320.202872      -33.702872   -0.076716
+8  LN-00009  PCL-0004  SKU-0141         2          39.49  ...            1311.63              1186.4000                  71.439256       60.340744    0.286301
+9  LN-00010  PCL-0004  SKU-0051         6         133.35  ...            1311.63              1186.4000                 723.709156     1025.650844    0.402301
+
+[10 rows x 12 columns]
+Sum of allocated: 453823.42319999996
+Sum of landed: 453823.42319999996
+total_parcels: 700
+total_sku_lines: 2120
+exempt_parcel_count: 330
+total_duty_usd: 21325.5232
+total_surcharge_usd: 8327.439999999999
+total_landed_cost_usd: 453823.42319999996
+total_net_margin_usd: 556781.2968
+overall_margin_pct: 0.3189997230602087
+[?2004hroot@f5eb24cbe8aa:~# python3 -c "import openpyxl; print(openpyxl.__version__)"
+[?2004l3.1.5
+[?2004hroot@f5eb24cbe8aa:~# 
+[?2004l[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > generate_workbook.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> from openpyxl.utils.dataframe import dataframe_to_rows
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Read files
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004lduty_u[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+[?2004l[?2004h> lines = pd.read_csv('/root/data/parcel_lines.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. Extract configs
+[?2004l'total_landed_cost_usd'].sum())
+total_net_margin_usd = float(df_sku_margin['net_margin_usd'].sum())
+total_rev[?2004h> duty_rate = config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0]
+[?2004l[?2004h> 
+[?2004l[?2004h> # FX rate lookup map: (rate_date, currency_code) -> usd_per_unit
+[?2004l  [?2004h> fx_lookup = fx.set_index(['rate_date', 'currency_code'])['usd_per_unit'].to_dict()
+[?2004l[?2004h> 
+[?2004l[?2004h> # De-minimis thresholds in local currency
+[?2004l {'metric': 'total_parcels', 'value': total_parcels},
+    {'metric': 'total_sku_lines', 'value': total_sku_lines},
+    {'metri[?2004h> thresholds = {
+[?2004l[?2004h>     'US': 800.0,
+[?2004l[?2004h>     'GB': 135.0,
+[?2004l[?2004h>     'DE': 150.0,
+[?2004l[?2004h>     'CA': 20.0,
+[?2004l[?2004h>     'AU': 1000.0,
+[?2004l[?2004h>     'JP': 10000.0
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> country_to_currency = {
+[?2004l[?2004h>     'US': 'USD',
+[?2004l[?2004h>     'GB': 'GBP',
+[?2004l[?2004h>     'DE': 'EUR',
+[?2004l[?2004h>     'CA': 'CAD',
+[?2004l[?2004h>     'AU': 'AUD',
+[?2004l[?2004h>     'JP': 'JPY'
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004lal_surcharge_usd', 'value': total_surcharge_usd},
+    {'metric': 'total_landed_cost_usd', 'value': total_landed_c[?2004h> # Sum of carrier surcharges per parcel
+[?2004l[?2004h> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum().to_dict()
+[?2004l,[?2004h> 
+[?2004l[?2004h> # 3. Process ParcelLanded
+[?2004l[?2004h> parcels_rows = []
+[?2004l[?2004h> for idx, row in parcels.iterrows():
+[?2004l[?2004h>     pid = row['parcel_id']
+[?2004l[?2004h>     sdate = row['shipment_date']
+[?2004l[?2004h>     country = row['destination_country']
+[?2004l[?2004h>     carrier = row['carrier']
+[?2004l[?2004h>     val_usd = float(row['declared_value_usd'])
+[?2004l[?2004h>     act_w = float(row['actual_weight_kg'])
+[?2004l[?2004h>     dim_w = float(row['dim_weight_kg'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     # billable weight
+[?2004l[?2004h>     bill_w = max(act_w, dim_w)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # deminimis threshold in USD
+[?2004l[?2004h>     curr = country_to_currency[country]
+[?2004l[?2004h>     local_threshold = thresholds[country]
+[?2004larcel_landed as it's not in Sheet 1 spec
+df_parcel_landed.drop(columns=['threshold_usd'], inplace=True)
+
+# 7. Write to Excel
+wb = openpyxl.Workbook()
+# Remove default sheet
+wb.remove(wb.active)
+
+def add_sheet(wb, df, name):
+    ws = wb.create_sheet(title=name)
+    # Write headers
+    ws.append(list(df.columns))
+    # Write rows
+    for idx, row in df.iterrows():
+        val_row = []
+        for col in df.columns:[?2004h>     if curr == 'USD':
+[?2004l[c[?2004h>         threshold_usd = local_threshold
+[?2004l[?2004h>     elif curr in ['GBP', 'EUR', 'CAD']:
+[?2004l[?2004h>         rate = fx_lookup.get((sdate, curr))
+[?2004l[?2004h>         if rate is None:
+[?2004l[?2004h>             raise ValueError(f"Missing FX rate for {curr} on {sdate}")
+[?2004l[?2004h>         threshold_usd = local_threshold * rate
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         # AUD or JPY
+[?2004l[?2004h>         threshold_usd = local_threshold
+[?2004l[?2004h>         
+[?2004l[?2004h>     # is deminimis exempt
+[?2004l[?2004h>     is_exempt = bool(val_usd < threshold_usd)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # duty
+[?2004l[?2004h>     duty = 0.0 if is_exempt else (val_usd * duty_rate)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # surcharge
+[?2004l[?2004h>     surch = float(surcharge_sum.get(pid, 0.0))
+[?2004l[?2004h>     
+[?2004l[?2004h>     # total landed cost
+[?2004l[?2004h>     total_landed = val_usd + duty + surch
+[?2004l[?2004h>     
+[?2004l[?2004h>     parcels_rows.append({
+[?2004l[?2004h>         'parcel_id': pid,
+[?2004l[?2004h>         'shipment_date': sdate,
+[?2004l[?2004h>         'destination_country': country,
+[?2004l[?2004h>         'carrier': carrier,
+[?2004l[?2004h>         'declared_value_usd': val_usd,
+[?2004l[?2004h>         'billable_weight_kg': bill_w,
+[?2004l[?2004h>         'duty_usd': duty,
+[?2004l[?2004h>         'surcharge_usd': surch,
+[?2004l[?2004h>         'total_landed_cost_usd': total_landed,
+[?2004l[?2004h>         'is_deminimis_exempt': is_exempt,
+[?2004l[?2004h>         'threshold_usd': threshold_usd  # keep for sheet 3
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> df_parcel_landed = pd.DataFrame(parcels_rows)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 4. Process SKUMargin
+[?2004l[?2004h> # Calculate line cost
+[?2004l[?2004h> lines['line_cost'] = lines['quantity'] * lines['unit_cost_usd']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sum of line costs per parcel
+[?2004l[?2004h> parcel_total_cost = lines.groupby('parcel_id')['line_cost'].sum().rename('parcel_total_cost')
+[?2004l[?2004h> lines = lines.join(parcel_total_cost, on='parcel_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Join with total landed cost
+[?2004l[?2004h> lines = lines.join(df_parcel_landed.set_index('parcel_id')['total_landed_cost_usd'], on='parcel_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Allocate landed cost
+[?2004l[?2004h> lines['allocated_landed_cost_usd'] = lines['total_landed_cost_usd'] * (lines['line_cost'] / lines['parcel_total_cost'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Net margin and margin percent
+[?2004l[?2004h> lines['net_margin_usd'] = (lines['sale_price_usd'] - lines['unit_cost_usd']) * lines['quantity'] - lines['allocated_landed_cost_usd']
+[?2004l[?2004h> lines['margin_pct'] = lines['net_margin_usd'] / (lines['sale_price_usd'] * lines['quantity'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Columns for SKUMargin
+[?2004l[?2004h> df_sku_margin = lines[[
+[?2004l[?2004h>     'line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd',
+[?2004l[?2004h>     'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct'
+[?2004l[?2004h> ]].copy()
+[?2004l[?2004h> 
+[?2004l[?2004h> # 5. Process DeMinimisExempt
+[?2004l[?2004h> df_exempt = df_parcel_landed[df_parcel_landed['is_deminimis_exempt'] == True][[
+[?2004l[?2004h>     'parcel_id', 'destination_country', 'declared_value_usd', 'threshold_usd'
+[?2004l[?2004h> ]].copy()
+[?2004l[?2004h> df_exempt.rename(columns={'threshold_usd': 'deminimis_threshold_usd'}, inplace=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 6. Process Summary
+[?2004l[?2004h> total_parcels = int(len(df_parcel_landed))
+[?2004l[?2004h> total_sku_lines = int(len(df_sku_margin))
+[?2004l[?2004h> exempt_parcel_count = int(df_parcel_landed['is_deminimis_exempt'].sum())
+[?2004l[?2004h> total_duty_usd = float(df_parcel_landed['duty_usd'].sum())
+[?2004l[?2004h> total_surcharge_usd = float(df_parcel_landed['surcharge_usd'].sum())
+[?2004l[?2004h> total_landed_cost_usd = float(df_parcel_landed['total_landed_cost_usd'].sum())
+[?2004l[?2004h> total_net_margin_usd = float(df_sku_margin['net_margin_usd'].sum())
+[?2004l[?2004h> total_revenue_usd = float((lines['sale_price_usd'] * lines['quantity']).sum())
+[?2004l[?2004h> overall_margin_pct = float(total_net_margin_usd / total_revenue_usd)
+[?2004l[?2004h> 
+[?2004l[?2004h> summary_rows = [
+[?2004l[?2004h>     {'metric': 'total_parcels', 'value': total_parcels},
+[?2004l[?2004h>     {'metric': 'total_sku_lines', 'value': total_sku_lines},
+[?2004l[?2004h>     {'metric': 'exempt_parcel_count', 'value': exempt_parcel_count},
+[?2004l[?2004h>     {'metric': 'total_duty_usd', 'value': total_duty_usd},
+[?2004l[?2004h>     {'metric': 'total_surcharge_usd', 'value': total_surcharge_usd},
+[?2004l[?2004h>     {'metric': 'total_landed_cost_usd', 'value': total_landed_cost_usd},
+[?2004l[?2004h>     {'metric': 'total_net_margin_usd', 'value': total_net_margin_usd},
+[?2004l[?2004h>     {'metric': 'overall_margin_pct', 'value': overall_margin_pct}
+[?2004l[?2004h> ]
+[?2004l[?2004h> df_summary = pd.DataFrame(summary_rows)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Drop threshold_usd from df_parcel_landed as it's not in Sheet 1 spec
+[?2004l[?2004h> df_parcel_landed.drop(columns=['threshold_usd'], inplace=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 7. Write to Excel
+[?2004l[?2004h> wb = openpyxl.Workbook()
+[?2004l[?2004h> # Remove default sheet
+[?2004l[?2004h> wb.remove(wb.active)
+[?2004l[?2004h> 
+[?2004l[?2004h> def add_sheet(wb, df, name):
+[?2004l[?2004h>     ws = wb.create_sheet(title=name)
+[?2004l[?2004h>     # Write headers
+[?2004l[?2004h>     ws.append(list(df.columns))
+[?2004l[?2004h>     # Write rows
+[?2004l[?2004h>     for idx, row in df.iterrows():
+[?2004l[?2004h>         val_row = []
+[?2004l[?2004h>         for col in df.columns:
+[?2004l[?2004h>             v = row[col]
+[?2004l[?2004h>             # Make sure standard python numeric types are used
+[?2004l[?2004h>             if isinstance(v, (pd.Timestamp, pd.Period)):
+[?2004l[?2004h>                 v = str(v)
+[?2004l[?2004h>             elif isinstance(v, (int, float, bool, str)):
+[?2004l[?2004h>                 pass
+[?2004l[?2004h>             elif pd.isna(v):
+[?2004l[?2004h>                 v = None
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 v = v.item() if hasattr(v, 'item') else v
+[?2004l[?2004h>             val_row.append(v)
+[?2004l[?2004h>         ws.append(val_row)
+[?2004l[?2004h> 
+[?2004l[?2004h> add_sheet(wb, df_parcel_landed, 'ParcelLanded')
+[?2004l[?2004h> add_sheet(wb, df_sku_margin, 'SKUMargin')
+[?2004l[?2004h> add_sheet(wb, df_exempt, 'DeMinimisExempt')
+[?2004l[?2004h> add_sheet(wb, df_summary, 'Summary')
+[?2004l[?2004h> 
+[?2004l[?2004h> wb.save('/root/landed_cost_audit.xlsx')
+[?2004l[?2004h> print("Workbook created successfully!")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 generate_workbook.py
+[?2004lWorkbook created successfully!
+[?2004hroot@f5eb24cbe8aa:~# ls -la /root/landed_cost_audit.xlsx
+[?2004l-rw-r--r-- 1 root root 220478 May 28 03:12 /root/landed_cost_audit.xlsx
+[?2004hroot@f5eb24cbe8aa:~# cat << 'EOF' > verify_workbook.py
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> 
+[?2004l[?2004h> wb = openpyxl.load_workbook('/root/landed_cost_audit.xlsx')
+[?2004l[?2004h> print("Sheet names:", wb.sheetnames)
+[?2004l[?2004h> 
+[?2004l[?2004h> for name in wb.sheetnames:
+[?2004l[?2004h>     ws = wb[name]
+[?2004l[?2004h>     print(f"Sheet: {name}")
+[?2004l[?2004h>     print(f"  Dimensions: {ws.dimensions}")
+[?2004l[?2004h>     # Check first row and first data row types
+[?2004l[?2004h>     rows = list(ws.iter_rows(values_only=False))
+[?2004l[?2004h>     headers = [cell.value for cell in rows[0]]
+[?2004l[?2004h>     print(f"  Headers: {headers}")
+[?2004l[?2004h>     if len(rows) > 1:
+[?2004l[?2004h>         first_data = [cell.value for cell in rows[1]]
+[?2004l[?2004h>         first_types = [type(cell.value).__name__ for cell in rows[1]]
+[?2004l[?2004h>         print(f"  First data row: {first_data}")
+[?2004l[?2004h>         print(f"  First data types: {first_types}")
+[?2004l[?2004h>     print(f"  Total rows: {len(rows)}")
+[?2004l[?2004h>     print()
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@f5eb24cbe8aa:~# python3 verify_workbook.py
+[?2004lSheet names: ['ParcelLanded', 'SKUMargin', 'DeMinimisExempt', 'Summary']
+Sheet: ParcelLanded
+  Dimensions: A1:J701
+  Headers: ['parcel_id', 'shipment_date', 'destination_country', 'carrier', 'declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_landed_cost_usd', 'is_deminimis_exempt']
+  First data row: ['PCL-0001', '2025-04-04', 'GB', 'FedEx', 951.53, 26.553, 76.1224, 0, 1027.6524, False]
+  First data types: ['str', 'str', 'str', 'str', 'float', 'float', 'float', 'int', 'float', 'bool']
+  Total rows: 701
+
+Sheet: SKUMargin
+  Dimensions: A1:I2121
+  Headers: ['line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']
+  First data row: ['LN-00001', 'PCL-0001', 'SKU-0119', 1, 50.88, 159.77, 161.6988932211776, -52.80889322117761, -0.3305307205431408]
+  First data types: ['str', 'str', 'str', 'int', 'float', 'float', 'float', 'float', 'float']
+  Total rows: 2121
+
+Sheet: DeMinimisExempt
+  Dimensions: A1:D331
+  Headers: ['parcel_id', 'destination_country', 'declared_value_usd', 'deminimis_threshold_usd']
+  First data row: ['PCL-0003', 'AU', 923.48, 1000]
+  First data types: ['str', 'str', 'float', 'int']
+  Total rows: 331
+
+Sheet: Summary
+  Dimensions: A1:B9
+  Headers: ['metric', 'value']
+  First data row: ['total_parcels', 700]
+  First data types: ['str', 'int']
+  Total rows: 9
+
+[?2004hroot@f5eb24cbe8aa:~# python3 -c "
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> wb = openpyxl.load_workbook('/root/landed_cost_audit.xlsx')
+[?2004l[?2004h> ws = wb['Summary']
+[?2004l[?2004h> for r in range(1, ws.max_row+1):
+[?2004l[?2004h>     print([cell.value for cell in ws[r]])
+[?2004l[?2004h> "
+[?2004l['metric', 'value']
+['total_parcels', 700]
+['total_sku_lines', 2120]
+['exempt_parcel_count', 330]
+['total_duty_usd', 21325.5232]
+['total_surcharge_usd', 8327.439999999999]
+['total_landed_cost_usd', 453823.4232]
+['total_net_margin_usd', 556781.2968]
+['overall_margin_pct', 0.3189997230602087]
+[?2004hroot@f5eb24cbe8aa:~# 
+[?2004l[?2004hroot@f5eb24cbe8aa:~# rm explore.py inspect_data.py test_parcel_landed.py test_sku_margin.py test_summary.py verify_workbook.py generate_workbook.py
+[?2004l[?2004hroot@f5eb24cbe8aa:~# 

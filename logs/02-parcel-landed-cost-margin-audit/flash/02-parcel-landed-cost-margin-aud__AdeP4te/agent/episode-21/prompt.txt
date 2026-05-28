@@ -1,0 +1,13 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected after JSON object
+
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# python3 -c "
+> import openpyxl
+> wb = openpyxl.load_workbook('/root/landed_cost_audit.xlsx')
+> ws = wb['Summary']
+> for r in range(1, ws.max_row+1):
+>     print([cell.value for cell in ws[r]])
+> "
+

@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); paused_
+subs = subs[subs.pause_date.notna()]['subscription_id'].unique(); amend_subs = amends['subscription_id'].unique(); print('All paused subs:', paused_subs); print
+('Paused subs with amendments:', [s for s in paused_subs if s in amend_subs]); print('Paused subs without amendments:', [s for s in paused_subs if s not in amen
+d_subs])"
+

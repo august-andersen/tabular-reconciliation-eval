@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/reconcile.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> print('claims:', claims.head(2))
+> print('register:', register.head(2))
+> print('carve_out:', carve_out.head(2))
+> print('invoices:', invoices.head(2))
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/reconcile.py
+claims:          claim_id dispense_date        ndc patient_id prescriber_id payer_program_id contract_pharmacy_flag  dispensed_qty  ingredient_cost_usd
+0  CLM-2026040426    2026-04-21  NDC-10005     P-1163        PR-711      MED-FFS-501                      N            129                16.99
+1  CLM-2026041090    2026-04-01  NDC-10001     P-1231        PR-759      MED-FFS-501                      N             57                12.24
+register:   patient_id eligibility_start_date eligibility_end_date
+0     P-1000             2024-01-01           2099-12-31
+1     P-1001             2024-01-01           2099-12-31
+carve_out:   carve_out_program_id                                  plan_name                                       applies_when
+0           MED-MC-200  Statewide Medicaid Managed Care - Coastal  Apply only to claims whose payer_program_id eq...
+1           MED-MC-201   Statewide Medicaid Managed Care - Inland  Apply only to claims whose payer_program_id eq...
+invoices:          ndc  ceiling_price_usd  wac_price_usd       invoice_id
+0  NDC-10000              10.76          20.87  INV-2026-04-100
+1  NDC-10001             202.12         306.47  INV-2026-04-101
+root@96bb2ef8b6cf:~#

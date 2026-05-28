@@ -1,0 +1,5 @@
+New Terminal Output:
+
+['C010', 'Jetway Distribution', 51, 90999.07, 90997.98, 1.09]
+root@619b2352883f:~# rm -f test.xlsx test_excel.py test_round.py analyze.py process.py verify_output.py
+root@619b2352883f:~#

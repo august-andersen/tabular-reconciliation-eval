@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 -c "import pandas as pd; df = pd.read_csv('/root/data/fx_rates.csv'); print(df['currency_code'].unique()); print(df.head(20))"
+['GBP' 'EUR' 'CAD']
+     rate_date currency_code  usd_per_unit
+0   2025-04-01           GBP      1.276971
+1   2025-04-01           EUR      1.066251
+2   2025-04-01           CAD      0.728751
+3   2025-04-02           GBP      1.256161
+4   2025-04-02           EUR      1.101824
+5   2025-04-02           CAD      0.748835
+6   2025-04-03           GBP      1.289609
+7   2025-04-03           EUR      1.069347
+8   2025-04-03           CAD      0.736096
+9   2025-04-04           GBP      1.246490
+10  2025-04-04           EUR      1.075932
+11  2025-04-04           CAD      0.740268
+12  2025-04-05           GBP      1.246327
+13  2025-04-05           EUR      1.074942
+14  2025-04-05           CAD      0.747494
+15  2025-04-06           GBP      1.272247
+16  2025-04-06           EUR      1.076022
+17  2025-04-06           CAD      0.744463
+18  2025-04-07           GBP      1.285472
+19  2025-04-07           EUR      1.065325
+root@1aa3286d6b36:~#

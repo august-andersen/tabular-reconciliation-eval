@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 115 (char 116) | Content preview: '{\n  "analysis": "Both pandas and openpyxl are installed and ready. Let\'s read the task requirements '...
+
+Please fix these issues and provide a proper JSON response.

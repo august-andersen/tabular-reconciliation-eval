@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@38116bf68749:~# find / -name "*revrec*" -o -name "*recog*" -not -path "/proc/*" -not -path "/sys/*" -not -path "/dev/*" 2>/dev/null
+/root/data/recognition_rules.csv
+root@38116bf68749:~#

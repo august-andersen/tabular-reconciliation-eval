@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# cat /root/data/reference/equity_close_template.csv
+sheet,columns_in_order
+Vesting Detail,grant_id|employee_id|rate_basis|shares_vested_this_quarter|cumulative_vested
+Forfeiture Roster,grant_id|employee_id|event_type|event_date|shares_forfeited
+Cap Table Delta,employee_id|net_shares_vested_this_quarter
+409A Event Register,event_id|employee_id|event_type|event_date
+RSU Withholding,grant_id|employee_id|jurisdiction|shares_vested|fv_per_share|taxable_amount|tax_due
+Summary,"A column holds labels (overall_status, total_shares_vested, asc718_accrual_usd, withholding_total_usd); B column holds values. A1=overall_status, B1=cl
+ose_status_token. Materiality threshold for status token: if asc718_accrual_usd >= 250000 then HIGH else NORMAL."
+root@1c05363d17f7:~#

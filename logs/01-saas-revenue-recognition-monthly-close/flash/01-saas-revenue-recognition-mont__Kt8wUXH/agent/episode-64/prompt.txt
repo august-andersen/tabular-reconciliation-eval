@@ -1,0 +1,36 @@
+New Terminal Output:
+
+root@38116bf68749:~# cat << 'EOF' > test_waterfall.py
+> import pandas as pd
+>
+> subs = pd.read_csv('/root/data/subscriptions.csv')
+> amends = pd.read_csv('/root/data/amendments.csv')
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> opening = pd.read_csv('/root/data/deferred_balance_opening.csv')
+>
+> # Join product lines to billing events and opening balances
+> bill_merged = bill.merge(subs[['subscription_id', 'product_line']], on='subscription_id', how='left')
+> opening_merged = opening.merge(subs[['subscription_id', 'product_line']], on='subscription_id', how='left')
+>
+> print('Billing sum by product line:')
+> print(bill_merged.groupby('product_line')['amount'].sum())
+> print('\nOpening balance sum by product line:')
+> print(opening_merged.groupby('product_line')['opening_deferred_balance'].sum())
+> EOF
+root@38116bf68749:~# python3 test_waterfall.py
+Billing sum by product line:
+product_line
+Analytics      880980.01
+Core          1196267.17
+Enterprise    1110846.09
+Support        891421.75
+Name: amount, dtype: float64
+
+Opening balance sum by product line:
+product_line
+Analytics     2630680.10
+Core          3164491.30
+Enterprise    3356765.54
+Support       2687448.10
+Name: opening_deferred_balance, dtype: float64
+root@38116bf68749:~#

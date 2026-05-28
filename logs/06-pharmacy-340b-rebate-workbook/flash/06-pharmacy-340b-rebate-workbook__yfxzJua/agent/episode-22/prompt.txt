@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# python3 /root/calculate_metrics.py
+Total claims: 1100
+Eligible claims: 819
+Exceptions: 20
+NDCs that earned a rebate: 18
+Total rebate dollars: 5896588.98
+Sample NDC Rebates:
+          ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0   NDC-10000                    45                 4246          42927.06
+1   NDC-10001                    43                 4191         437330.85
+2   NDC-10002                    48                 4783         692626.23
+3   NDC-10003                    50                 4535         109338.85
+4   NDC-10004                    55                 4971         256652.73
+5   NDC-10005                    43                 4405         658239.15
+6   NDC-10006                    29                 2767         140176.22
+7   NDC-10007                    42                 4192         385705.92
+8   NDC-10008                    31                 3337         341108.14
+9   NDC-10009                    48                 5136         287051.04
+10  NDC-10010                    42                 3840         213043.20
+11  NDC-10011                    39                 4177         193562.18
+12  NDC-10012                    49                 5067         413517.87
+13  NDC-10013                    57                 5963          30113.15
+14  NDC-10014                    42                 3997         155523.27
+15  NDC-10015                    64                 5930        1006439.60
+16  NDC-10016                    46                 4481          96072.64
+17  NDC-10017                    46                 4628         437160.88
+root@96bb2ef8b6cf:~#
+root@96bb2ef8b6cf:~#

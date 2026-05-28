@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_parcels.py
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> print(parcels['destination_country'].value_counts())
+> EOF
+root@cb66690a1767:~# python3 /tmp/inspect_parcels.py
+

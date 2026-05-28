@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 83 (char 84) | Content preview: '{\n  "analysis": "The schedules with annual_pct_bps have rates like 2500.0 or 3333.0.\nLet\'s see what '...
+
+Please fix these issues and provide a proper JSON response.

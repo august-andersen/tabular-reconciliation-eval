@@ -1,0 +1,7 @@
+New Terminal Output:
+
+> "
+No duplicate codes on any single line!
+root@ff997fef558b:~# python3 -c "import pandas as pd; inv = pd.read_csv('/root/data/carrier_invoices.csv'); print(any(len(str(x).split()) != len(set(str(x).spli
+t())) for x in inv['accessorial_codes'].dropna()))"
+

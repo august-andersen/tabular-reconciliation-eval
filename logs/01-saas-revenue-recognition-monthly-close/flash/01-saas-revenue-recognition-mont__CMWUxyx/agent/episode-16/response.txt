@@ -1,0 +1,10 @@
+{
+  "analysis": "Some non-paused subscriptions have multiple amendments. Let's inspect these subscriptions and see how they are structured (dates and ARR values). This will help us write a robust prospective calculation.",
+  "plan": "Check details of amendments for non-paused subscriptions that have multiple amendments.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > inspect_multi_details.py\nimport pandas as pd\namend = pd.read_csv('/root/data/amendments.csv')\nids = ['SUB-00108', 'SUB-00157', 'SUB-00374', 'SUB-00366']\nprint(amend[amend['subscription_id'].isin(ids)].sort_values(['subscription_id', 'amendment_date']))\nEOF\npython3 inspect_multi_details.py\n",
+      "duration": 1.0
+    }
+  ]
+}

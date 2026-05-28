@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 113 (char 114) | Content preview: '{\n  "analysis": "Let\'s read and write a detailed analysis of the columns in `subscriptions.csv`. Let'...
+
+Please fix these issues and provide a proper JSON response.

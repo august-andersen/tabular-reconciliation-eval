@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# cat << 'EOF' > /tmp/inspect_data.py
+> import pandas as pd
+> import os
+>
+> data_dir = '/root/data'
+> grants = pd.read_csv(os.path.join(data_dir, 'grant_agreements.csv'))
+> schedules = pd.read_csv(os.path.join(data_dir, 'vesting_schedules.csv'))
+> events = pd.read_csv(os.path.join(data_dir, 'event_log.csv'))
+>
+> print('Grants:', len(grants))
+> print('Schedules:', len(schedules))
+> print('Events:', len(events))
+> print(events['event_type'].value_counts())
+> print(schedules['rate_basis'].value_counts())
+> EOF
+root@1c05363d17f7:~# python3 /tmp/inspect_data.py
+Grants: 380
+Schedules: 380
+Events: 14
+event_type
+loa_start                 7
+termination               6
+milestone_acceleration    1
+Name: count, dtype: int64
+rate_basis
+monthly_pct          230
+annual_pct_bps       114
+shares_per_period     36
+Name: count, dtype: int64
+root@1c05363d17f7:~#

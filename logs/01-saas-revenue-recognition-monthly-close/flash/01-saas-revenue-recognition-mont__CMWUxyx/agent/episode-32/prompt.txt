@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 105 (char 106) | Content preview: '{\n  "analysis": "All billing events are strictly in November 2024 (from Nov 1 to Nov 30). This is pe'...
+
+Please fix these issues and provide a proper JSON response.

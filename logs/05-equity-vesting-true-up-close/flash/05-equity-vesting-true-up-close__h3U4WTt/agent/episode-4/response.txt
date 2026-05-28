@@ -1,0 +1,14 @@
+{
+  "analysis": "Let's inspect the files in more detail. Let's write a python script to examine the unique events and what dates we are working with.",
+  "plan": "Print the distinct event_types and event dates, and withholding rules.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; events = pd.read_csv('data/event_log.csv'); print(events)\"\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; withholding = pd.read_csv('data/withholding_assumptions.csv'); print(withholding)\"\n",
+      "duration": 0.5
+    }
+  ]
+}

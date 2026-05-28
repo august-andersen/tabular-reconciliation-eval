@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 /tmp/compare.py
+A 212777.16400000002
+B 210187.23066666667
+root@1c05363d17f7:~#

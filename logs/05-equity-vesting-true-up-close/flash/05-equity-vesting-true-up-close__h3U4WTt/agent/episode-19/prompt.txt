@@ -1,0 +1,52 @@
+New Terminal Output:
+
+root@71679224fdc5:~# python3 test6.py
+  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY    2025-02-01            12        2.7778  monthly_pct
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY    2022-11-01            12        2.0833  monthly_pct
+root@71679224fdc5:~# cat << 'EOF' > test7.py
+> import pandas as pd
+> import numpy as np
+> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+> events = pd.read_csv('data/event_log.csv')
+> df = pd.merge(grants, schedules, on='grant_id')
+> def calculate_vesting(row, target_date):
+>     start = pd.to_datetime(row['vesting_start'])
+>     granted = row['shares_granted']
+>     cliff = row['cliff_months']
+>     rate = row['vesting_rate']
+>     basis = row['rate_basis']
+>     if basis == 'monthly_pct':
+>         m_rate = granted * (rate / 100.0)
+>     elif basis == 'annual_pct_bps':
+>         m_rate = granted * (rate / 10000.0) / 12.0
+>     elif basis == 'shares_per_period':
+>         m_rate = rate
+>     else:
+>         raise ValueError(f'Unknown basis {basis}')
+>     if start > target_date:
+>         return 0.0
+>     vested = 0.0
+>     i = 1
+>     while True:
+>         y = start.year + (start.month - 1 + i) // 12
+>         m = (start.month - 1 + i) % 12 + 1
+>         anniversary_date = pd.Timestamp(year=y, month=m, day=1)
+>         if anniversary_date > target_date:
+>             break
+>         if i >= cliff:
+>             if i == cliff:
+>                 vested += cliff * m_rate
+>             else:
+>                 vested += m_rate
+>         i += 1
+>     return min(vested, granted)
+> g1000 = df[df['grant_id'] == 'G-1000'].iloc[0]
+> print('G-1000 on 2025-12-31:', calculate_vesting(g1000, pd.Timestamp('2025-12-31')))
+> print('G-1000 on 2026-03-31:', calculate_vesting(g1000, pd.Timestamp('2026-03-31')))
+> EOF
+root@71679224fdc5:~# python3 test7.py
+G-1000 on 2025-12-31: 0.0
+G-1000 on 2026-03-31: 1444.4560000000001
+root@71679224fdc5:~#

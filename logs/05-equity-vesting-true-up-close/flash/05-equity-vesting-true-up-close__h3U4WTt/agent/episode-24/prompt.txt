@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@71679224fdc5:~# python3 -c "from test7 import df; print(df[df['grant_id'].isin(['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300'])])"
+G-1000 on 2025-12-31: 0.0
+G-1000 on 2026-03-31: 1444.4560000000001
+    grant_id employee_id  grant_date grant_type  shares_granted jurisdiction vesting_start  cliff_months  vesting_rate      rate_basis
+48    G-1048      E-0849  2024-05-01        NSO            2000           TX    2024-05-01            12        2.0833     monthly_pct
+126   G-1126      E-0707  2024-03-01        ISO           20000           WA    2024-03-01            12        2.0833     monthly_pct
+208   G-1208      E-0462  2024-09-01        NSO            2000           CA    2024-09-01            12        2.7778     monthly_pct
+236   G-1236      E-1153  2025-03-01        RSU            4000           MA    2025-03-01             0     2000.0000  annual_pct_bps
+296   G-1296      E-0408  2023-07-01        RSU           12000           MA    2023-07-01            12     2500.0000  annual_pct_bps
+300   G-1300      E-0906  2023-02-01        NSO            8000           MA    2023-02-01            12     3333.0000  annual_pct_bps
+root@71679224fdc5:~#

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 113 (char 114) | Content preview: '{\n  "analysis": "The script was executed successfully, and the spreadsheet `landed_cost_audit.xlsx` '...
+
+Please fix these issues and provide a proper JSON response.

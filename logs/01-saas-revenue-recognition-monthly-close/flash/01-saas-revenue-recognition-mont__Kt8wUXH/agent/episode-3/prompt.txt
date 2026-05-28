@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas, openpyxl; print('Pandas and openpyxl are installed')"
+Pandas and openpyxl are installed
+root@38116bf68749:~# head -n 5 /root/data/amendments.csv /root/data/billing_events.csv /root/data/deferred_balance_opening.csv
+==> /root/data/amendments.csv <==
+amendment_id,subscription_id,amendment_type,old_arr,new_arr,amendment_date
+AMD-0001,SUB-00263,downgrade,26680.23,18504.44,2024-11-13
+AMD-0002,SUB-00274,upgrade,19678.22,23231.48,2024-11-13
+AMD-0003,SUB-00366,downgrade,48055.87,38336.61,2024-11-23
+AMD-0004,SUB-00347,upgrade,81344.79,93952.51,2024-11-16
+
+==> /root/data/billing_events.csv <==
+event_id,subscription_id,event_type,event_date,amount
+EVT-000001,SUB-00355,invoice,2024-11-28,4034.13
+EVT-000002,SUB-00210,invoice,2024-11-05,1513.21
+EVT-000003,SUB-00325,invoice,2024-11-09,680.54
+EVT-000004,SUB-00338,invoice,2024-11-14,7873.81
+
+==> /root/data/deferred_balance_opening.csv <==
+subscription_id,opening_deferred_balance
+SUB-00001,16261.67
+SUB-00002,20021.71
+SUB-00003,21999.68
+SUB-00004,31397.78
+root@38116bf68749:~#

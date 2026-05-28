@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@619b2352883f:~# python3 analyze.py
+Invoices: 500
+Unique invoice IDs in invoices: 500
+Manifests: 2000
+Unique invoice IDs in manifests: 500
+Invoices with no manifests: 0
+Carriers in invoices: 10
+Carriers in carriers.csv: 10
+root@619b2352883f:~# python3 analyze.py
+Invoices: 500
+Unique invoice IDs in invoices: 500
+Manifests: 2000
+Unique invoice IDs in manifests: 500
+Invoices with no manifests: 0
+Carriers in invoices: 10
+Carriers in carriers.csv: 10
+root@619b2352883f:~#

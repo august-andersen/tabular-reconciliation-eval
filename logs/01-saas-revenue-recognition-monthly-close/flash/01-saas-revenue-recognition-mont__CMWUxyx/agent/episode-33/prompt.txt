@@ -1,0 +1,65 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > sim_revrec.py
+> import pandas as pd
+> import numpy as np
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> def_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+> days = [pd.Timestamp(f'2024-11-{i:02d}') for i in range(1, 31)]
+> def_bal_dict = dict(zip(def_bal['subscription_id'], def_bal['opening_deferred_balance']))
+> def calculate_recognition(row):
+>     sub_id = row['subscription_id']
+>     init_arr = row['arr']
+>     pause_date = row['pause_date']
+>     resume_date = row['resume_date']
+>     sub_amends = amend[amend['subscription_id'] == sub_id].copy()
+>     sub_amends['amendment_date'] = pd.to_datetime(sub_amends['amendment_date'])
+>     sub_amends = sub_amends.sort_values(['amendment_date', 'amendment_id'])
+>     overlaps_pause = False
+>     if pd.notna(pause_date) and pd.notna(resume_date):
+>         p_start = pd.Timestamp(pause_date)
+>         p_end = pd.Timestamp(resume_date)
+>         for _, am_row in sub_amends.iterrows():
+>             am_dt = am_row['amendment_date']
+>             if p_start <= am_dt <= p_end:
+>                 overlaps_pause = True
+>                 break
+>     if overlaps_pause:
+>         return 0.0, True, True
+>     recognized_sum = 0.0
+>     pause_applied = False
+>     for d in days:
+>         is_paused = False
+>         if pd.notna(pause_date) and pd.notna(resume_date):
+>             p_start = pd.Timestamp(pause_date)
+>             p_end = pd.Timestamp(resume_date)
+>             if p_start <= d < p_end:
+>                 is_paused = True
+>                 pause_applied = True
+>         if is_paused:
+>             daily_rec = 0.0
+>         else:
+>             active_arr = init_arr
+>             for _, am_row in sub_amends.iterrows():
+>                 am_dt = am_row['amendment_date']
+>                 if d >= am_dt:
+>                     active_arr = am_row['new_arr']
+>             daily_rec = active_arr / 365.0
+>         recognized_sum += daily_rec
+>     return recognized_sum, pause_applied, False
+> results = []
+> for _, row in sub.iterrows():
+>     rec, pause_applied, is_exception = calculate_recognition(row)
+>     results.append({
+>         'subscription_id': row['subscription_id'],
+>         'recognized': rec,
+>         'pause_applied': pause_applied,
+>         'is_exception': is_exception
+>     })
+> res_df = pd.DataFrame(results)
+> print("Total recognized:", res_df['recognized'].sum())
+> print("Exceptions count:", res_df['is_exception'].sum())
+> EOF
+root@f575f3076f3e:~# python3 sim_revrec.py
+

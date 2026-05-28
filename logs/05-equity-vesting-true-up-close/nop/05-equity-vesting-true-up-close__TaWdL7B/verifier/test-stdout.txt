@@ -1,0 +1,165 @@
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 2.2 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 10.7 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 21.7 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 6 items
+
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist FAILED [ 16%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts FAILED [ 33%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_summary_totals FAILED [ 50%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values FAILED [ 66%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total FAILED [ 83%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_withholding_total FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ TestEquityCloseWorkbook.test_required_sheets_exist ______________
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff71904410>
+
+    def test_required_sheets_exist(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/equity_close_workbook.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists
+
+/tests/test_outputs.py:20: AssertionError
+______ TestEquityCloseWorkbook.test_vesting_detail_samples_across_cohorts ______
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bed2e0>
+
+    def test_vesting_detail_samples_across_cohorts(self):
+        """Float-equality (±0.001 share) on shares_vested_this_quarter for 12
+        grants spanning monthly_pct, annual_pct_bps, shares_per_period cohorts."""
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/equity_close_workbook.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists
+
+/tests/test_outputs.py:20: AssertionError
+_________________ TestEquityCloseWorkbook.test_summary_totals __________________
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff85580e30>
+
+    def test_summary_totals(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/equity_close_workbook.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists
+
+/tests/test_outputs.py:20: AssertionError
+_____ TestEquityCloseWorkbook.test_forfeiture_roster_grant_set_and_values ______
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bd8bc0>
+
+    def test_forfeiture_roster_grant_set_and_values(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/equity_close_workbook.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists
+
+/tests/test_outputs.py:20: AssertionError
+_______ TestEquityCloseWorkbook.test_cap_table_delta_row_count_and_total _______
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bd2810>
+
+    def test_cap_table_delta_row_count_and_total(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/equity_close_workbook.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists
+
+/tests/test_outputs.py:20: AssertionError
+________________ TestEquityCloseWorkbook.test_withholding_total ________________
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bd0cb0>
+
+    def test_withholding_total(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/equity_close_workbook.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists
+
+/tests/test_outputs.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_summary_totals
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_withholding_total
+============================== 6 failed in 0.24s ===============================

@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import csv; f=open('/root/data/recognition_rules.csv'); r=csv.DictReader(f); [print(row['rule_id'], row['rule_name'], row['cond
+ition'], row['recognition_treatment'], row['deferred_treatment']) for row in r]"
+RR-01 straight_line_active status=active AND no_pause daily_straight_line: arr/365 reduce_by_recognized
+RR-02 pause_halt status=paused halt: recognized=0 for paused days hold: deferred unchanged during pause
+RR-03 resume_post_pause status=active AND prior_pause=True daily_straight_line: arr/365 from resume_date reduce_by_recognized from resume_date
+RR-04 upgrade_amendment amendment_type=upgrade prospective: new_arr/365 from amendment_date recalculate_deferred at new_arr from amendment_date
+RR-05 downgrade_amendment amendment_type=downgrade prospective: new_arr/365 from amendment_date reduce_deferred to new_arr from amendment_date
+RR-06 amendment_pause_overlap amendment_date overlaps pause_window exception: hold recognition pending CFO review hold
+root@38116bf68749:~#

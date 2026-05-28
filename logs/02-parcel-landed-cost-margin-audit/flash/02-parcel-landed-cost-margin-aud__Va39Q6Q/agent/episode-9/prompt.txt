@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 -c "import pandas as pd; df = pd.read_csv('/root/data/parcels.csv'); print(df['destination_country'].value_counts())"
+destination_country
+JP    127
+US    123
+CA    120
+AU    119
+DE    109
+GB    102
+Name: count, dtype: int64
+root@1aa3286d6b36:~#

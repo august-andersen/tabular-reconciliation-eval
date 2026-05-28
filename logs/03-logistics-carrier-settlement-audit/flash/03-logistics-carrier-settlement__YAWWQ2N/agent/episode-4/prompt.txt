@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# python3 -c "import pandas, openpyxl; print('OK')"
+OK
+root@d0d1a4eac83d:~# python3 --version
+Python 3.12.3
+root@d0d1a4eac83d:~# pip list
+

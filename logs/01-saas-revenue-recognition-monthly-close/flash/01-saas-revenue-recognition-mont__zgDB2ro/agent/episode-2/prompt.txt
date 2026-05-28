@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# cat /root/data/recognition_rules.csv
+rule_id,rule_name,condition,recognition_treatment,deferred_treatment,notes
+RR-01,straight_line_active,status=active AND no_pause,daily_straight_line: arr/365,reduce_by_recognized,Standard ASC-606 straight-line over contract term
+RR-02,pause_halt,status=paused,halt: recognized=0 for paused days,hold: deferred unchanged during pause,Recognition halts on pause_date; deferred balance held;
+no proration across pause window
+RR-03,resume_post_pause,status=active AND prior_pause=True,daily_straight_line: arr/365 from resume_date,reduce_by_recognized from resume_date,Contract term doe
+s not extend; remaining recognition compressed
+RR-04,upgrade_amendment,amendment_type=upgrade,prospective: new_arr/365 from amendment_date,recalculate_deferred at new_arr from amendment_date,Prospective trea
+tment; no catch-up entry
+RR-05,downgrade_amendment,amendment_type=downgrade,prospective: new_arr/365 from amendment_date,reduce_deferred to new_arr from amendment_date,Prospective treat
+ment; recognize credit memo in period
+RR-06,amendment_pause_overlap,amendment_date overlaps pause_window,exception: hold recognition pending CFO review,hold,Flag to Exceptions sheet; close_status=He
+ld
+root@c8486129ebdd:~# wc -l /root/data/*.csv
+   61 /root/data/amendments.csv
+ 1201 /root/data/billing_events.csv
+    5 /root/data/chart_of_accounts.csv
+  401 /root/data/deferred_balance_opening.csv
+    7 /root/data/recognition_rules.csv
+  401 /root/data/subscriptions.csv
+ 2076 total
+root@c8486129ebdd:~#

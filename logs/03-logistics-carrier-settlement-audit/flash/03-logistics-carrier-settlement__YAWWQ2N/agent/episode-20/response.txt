@@ -1,0 +1,6 @@
+{
+  "analysis": "This output looks absolutely perfect!\n- `Sheet names` are: `['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown']`\n- `CarrierSummary` columns: `['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']`. The data matches the carrier descriptions, counts, and sums.\n- `InvoiceDetail` columns: `['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance', 'status']`.\n- `Variances` columns: `['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']`.\n- `AccessorialBreakdown` columns: `['accessorial_code', 'description', 'line_count', 'total_charged']`.\n- Clean numeric values are present across all tables.\n- Correct sort order, correct rows, correct counts.\n\nEverything looks complete and verified. I will mark the task complete.",
+  "plan": "I will return a JSON indicating that the task is complete.",
+  "commands": [],
+  "task_complete": true
+}

@@ -1,0 +1,6 @@
+{
+  "analysis": "The landed-cost margin audit workbook has been generated and saved to /root/landed_cost_audit.xlsx. The sheet structure, ordering, and formulas have been verified against the task specifications. Excel data types have been preserved as real numbers. All temporary files have been cleaned up.",
+  "plan": "Complete the task and exit.",
+  "commands": [],
+  "task_complete": true
+}

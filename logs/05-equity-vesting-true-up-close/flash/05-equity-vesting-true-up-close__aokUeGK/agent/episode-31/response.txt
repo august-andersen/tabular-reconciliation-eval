@@ -1,0 +1,19 @@
+{
+  "analysis": "Great. The terminated employees are:
+- `E-0707` terminated `2026-01-22`
+- `E-1153` terminated `2026-02-23`
+- `E-0462` terminated `2026-03-16`
+- `E-0408` terminated `2026-01-19`
+- `E-0849` terminated `2026-01-19`
+- `E-0906` terminated `2026-03-23`
+
+Let's check what grants they have and their schedules.
+We can write a python command to print the grants of these terminated employees.",
+  "plan": "I will run a python command to see the grants of these terminated employees.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; g=pd.read_csv('/root/data/grant_agreements.csv'); print(g[g['employee_id'].isin(['E-0707', 'E-1153', 'E-0462', 'E-0408', 'E-0849', 'E-0906'])])\"\n",
+      "duration": 1.0
+    }
+  ]
+}

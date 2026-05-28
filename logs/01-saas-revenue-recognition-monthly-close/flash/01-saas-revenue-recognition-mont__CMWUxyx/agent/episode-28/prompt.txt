@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > inspect_def_bill.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> def_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+>
+> # Let's inspect some totals
+> print("Total opening deferred:", def_bal['opening_deferred_balance'].sum())
+> bill_nov = bill[(bill['event_date'] >= '2024-11-01') & (bill['event_date'] <= '2024-11-30')]
+> print("Total billed in November:", bill_nov['amount'].sum())
+> EOF
+root@f575f3076f3e:~# python3 inspect_def_bill.py
+Total opening deferred: 11839385.040000001
+Total billed in November: 4079515.02
+root@f575f3076f3e:~#

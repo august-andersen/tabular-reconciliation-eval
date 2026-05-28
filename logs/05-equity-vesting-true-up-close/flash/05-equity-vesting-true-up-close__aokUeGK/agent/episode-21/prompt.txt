@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "import pandas as pd; g=pd.read_csv('/root/data/grant_agreements.csv'); s=pd.read_csv('/root/data/vesting_schedules.csv'); m=pd.
+merge(g,s,on='grant_id'); print(m[m['rate_basis']=='annual_pct_bps'].head(10))"
+    grant_id employee_id  grant_date grant_type  shares_granted jurisdiction vesting_start  cliff_months  vesting_rate      rate_basis
+230   G-1230      E-1169  2022-09-01        ISO            8000           CA    2022-09-01             0        2500.0  annual_pct_bps
+231   G-1231      E-0628  2024-11-01        RSU            4000           MA    2024-11-01             0        3333.0  annual_pct_bps
+232   G-1232      E-0692  2023-10-01        NSO           20000           TX    2023-10-01            12        2500.0  annual_pct_bps
+233   G-1233      E-0981  2024-11-01        RSU            4000           NY    2024-11-01            12        2500.0  annual_pct_bps
+234   G-1234      E-1132  2024-07-01        RSU            2000           NY    2024-07-01             0        2500.0  annual_pct_bps
+235   G-1235      E-0714  2023-10-01        RSU            8000           NY    2023-10-01            12        2000.0  annual_pct_bps
+236   G-1236      E-1153  2025-03-01        RSU            4000           MA    2025-03-01             0        2000.0  annual_pct_bps
+237   G-1237      E-1139  2023-03-01        NSO           12000           WA    2023-03-01            12        2500.0  annual_pct_bps
+238   G-1238      E-1127  2025-04-01        NSO            4000           CA    2025-04-01            12        2500.0  annual_pct_bps
+239   G-1239      E-0495  2024-06-01        NSO           12000           TX    2024-06-01            12        2500.0  annual_pct_bps
+root@1c05363d17f7:~#

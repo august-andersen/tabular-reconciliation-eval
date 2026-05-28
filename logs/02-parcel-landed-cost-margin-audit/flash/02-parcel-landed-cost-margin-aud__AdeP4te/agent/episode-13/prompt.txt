@@ -1,0 +1,140 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# cat << 'EOF' > test_parcel_landed.py
+> import pandas as pd
+> import numpy as np
+>
+> # Load datasets
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+>
+> # Build threshold and rate lookups
+> # Duty rate
+> duty_rate = config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0]
+>
+> # FX lookup: map (rate_date, currency_code) -> usd_per_unit
+> fx_lookup = fx.set_index(['rate_date', 'currency_code'])['usd_per_unit'].to_dict()
+>
+> # De-minimis thresholds in local currency
+> thresholds = {
+>     'US': 800.0,
+>     'GB': 135.0,
+>     'DE': 150.0,
+>     'CA': 20.0,
+>     'AU': 1000.0,
+>     'JP': 10000.0
+> }
+>
+> # Country to currency mapping
+> country_to_currency = {
+>     'US': 'USD',
+>     'GB': 'GBP',
+>     'DE': 'EUR',
+>     'CA': 'CAD',
+>     'AU': 'AUD',
+>     'JP': 'JPY'
+> }
+>
+> # Surcharges by parcel
+> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum().to_dict()
+>
+> # Compute for each parcel
+> rows = []
+> for idx, row in parcels.iterrows():
+>     pid = row['parcel_id']
+>     sdate = row['shipment_date']
+>     country = row['destination_country']
+>     carrier = row['carrier']
+>     val_usd = row['declared_value_usd']
+>     act_w = row['actual_weight_kg']
+>     dim_w = row['dim_weight_kg']
+>
+>     # billable weight
+>     bill_w = max(act_w, dim_w)
+>
+>     # threshold in USD
+>     curr = country_to_currency[country]
+>     local_threshold = thresholds[country]
+>     if curr == 'USD':
+>         threshold_usd = local_threshold
+>     elif curr in ['GBP', 'EUR', 'CAD']:
+>         rate = fx_lookup.get((sdate, curr))
+>         if rate is None:
+>             raise ValueError(f"Missing FX rate for {curr} on {sdate}")
+>         threshold_usd = local_threshold * rate
+>     else:
+>         # AUD or JPY
+>         threshold_usd = local_threshold
+>
+>     # exemption
+>     is_exempt = val_usd < threshold_usd
+>
+>     # duty
+>     duty = 0.0 if is_exempt else val_usd * duty_rate
+>
+>     # surcharge
+>     surch = surcharge_sum.get(pid, 0.0)
+>
+>     # total landed
+>     total_landed = val_usd + duty + surch
+>
+>     rows.append({
+>         'parcel_id': pid,
+>         'shipment_date': sdate,
+>         'destination_country': country,
+>         'carrier': carrier,
+>         'declared_value_usd': val_usd,
+>         'billable_weight_kg': bill_w,
+>         'duty_usd': duty,
+>         'surcharge_usd': surch,
+>         'total_landed_cost_usd': total_landed,
+>         'is_deminimis_exempt': is_exempt,
+>         'threshold_usd': threshold_usd
+>     })
+>
+> df_landed = pd.DataFrame(rows)
+> print(df_landed.head(10))
+> print("Exempt count by country:")
+> print(df_landed.groupby('destination_country')['is_deminimis_exempt'].value_counts())
+> EOF
+root@f5eb24cbe8aa:~# python3 test_parcel_landed.py
+  parcel_id shipment_date destination_country carrier  declared_value_usd  ...  duty_usd  surcharge_usd  total_landed_cost_usd  is_deminimis_exempt  threshold_u
+sd
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53  ...   76.1224           0.00              1027.6524                False      168.276
+15
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44  ...   93.2352          26.47              1285.1452                False     1000.000
+00
+2  PCL-0003    2025-04-22                  AU     UPS              923.48  ...    0.0000           0.00               923.4800                 True     1000.000
+00
+3  PCL-0004    2025-04-01                  JP     UPS             1166.41  ...    0.0000          19.99              1186.4000                 True    10000.000
+00
+4  PCL-0005    2025-04-21                  DE   FedEx              187.64  ...   15.0112           9.29               211.9412                False      164.550
+00
+5  PCL-0006    2025-04-17                  US     UPS              588.88  ...    0.0000          11.55               600.4300                 True      800.000
+00
+6  PCL-0007    2025-04-26                  DE   FedEx               74.22  ...    0.0000           0.00                74.2200                 True      166.609
+05
+7  PCL-0008    2025-04-16                  US   FedEx              158.43  ...    0.0000          15.08               173.5100                 True      800.000
+00
+8  PCL-0009    2025-04-28                  AU  PostNL             1157.41  ...   92.5928           5.34              1255.3428                False     1000.000
+00
+9  PCL-0010    2025-04-23                  DE  PostNL             1194.20  ...   95.5360          27.01              1316.7460                False      159.990
+75
+
+[10 rows x 11 columns]
+Exempt count by country:
+destination_country  is_deminimis_exempt
+AU                   True                    94
+                     False                   25
+CA                   False                  120
+DE                   False                   96
+                     True                    13
+GB                   False                   89
+                     True                    13
+JP                   True                   127
+US                   True                    83
+                     False                   40
+Name: count, dtype: int64
+root@f5eb24cbe8aa:~#

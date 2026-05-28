@@ -1,0 +1,27 @@
+New Terminal Output:
+
+root@66b764a95aae:~# ls -la /
+total 72
+drwxr-xr-x   1 root root 4096 May 28 04:04 .
+drwxr-xr-x   1 root root 4096 May 28 04:04 ..
+-rwxr-xr-x   1 root root    0 May 28 04:04 .dockerenv
+lrwxrwxrwx   1 root root    7 Apr 22  2024 bin -> usr/bin
+drwxr-xr-x   2 root root 4096 Apr 22  2024 boot
+drwxr-xr-x   5 root root  340 May 28 04:04 dev
+drwxr-xr-x   1 root root 4096 May 28 04:04 etc
+drwxr-xr-x   3 root root 4096 Apr 10 02:32 home
+lrwxrwxrwx   1 root root    7 Apr 22  2024 lib -> usr/lib
+drwxr-xr-x   5 root root 4096 May 28 04:04 logs
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 media
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 mnt
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 opt
+dr-xr-xr-x 297 root root    0 May 28 04:04 proc
+drwx------   1 root root 4096 May 28 04:04 root
+drwxr-xr-x   4 root root 4096 Apr 10 02:32 run
+lrwxrwxrwx   1 root root    8 Apr 22  2024 sbin -> usr/sbin
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 srv
+dr-xr-xr-x  11 root root    0 May 28 04:04 sys
+drwxrwxrwt   1 root root 4096 May 28 04:04 tmp
+drwxr-xr-x   1 root root 4096 Apr 10 02:23 usr
+drwxr-xr-x   1 root root 4096 Apr 10 02:32 var
+root@66b764a95aae:~#

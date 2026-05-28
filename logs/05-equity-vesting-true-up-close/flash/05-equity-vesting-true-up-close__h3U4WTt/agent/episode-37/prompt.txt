@@ -1,0 +1,60 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > verify_excel.py
+> import pandas as pd
+> excel_file = '/root/equity_close_workbook.xlsx'
+> xl = pd.ExcelFile(excel_file)
+> print('Sheet names found:', xl.sheet_names)
+> for sheet in xl.sheet_names:
+>     header = None if sheet == 'Summary' else 0
+>     df = xl.parse(sheet, header=header)
+>     print(f'Sheet {sheet} shape:', df.shape)
+>     print('Columns:', list(df.columns) if header == 0 else 'No columns')
+>     print(df.head(3))
+>     print('-' * 40)
+> EOF
+root@71679224fdc5:~# python3 verify_excel.py
+Sheet names found: ['Vesting Detail', 'Forfeiture Roster', 'Cap Table Delta', '409A Event Register', 'RSU Withholding', 'Summary']
+Sheet Vesting Detail shape: (380, 5)
+Columns: ['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']
+  grant_id employee_id   rate_basis  shares_vested_this_quarter  cumulative_vested
+0   G-1000      E-0854  monthly_pct                    1444.456           1444.456
+1   G-1001      E-0892  monthly_pct                     124.998           1666.640
+2   G-1002      E-0717  monthly_pct                    1249.980          18333.040
+----------------------------------------
+Sheet Forfeiture Roster shape: (6, 5)
+Columns: ['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']
+  grant_id employee_id   event_type  event_date  shares_forfeited
+0   G-1048      E-0849  termination  2026-01-19          1208.346
+1   G-1126      E-0707  termination  2026-01-22         11250.140
+2   G-1208      E-0462  termination  2026-03-16          1166.660
+----------------------------------------
+Sheet Cap Table Delta shape: (277, 2)
+Columns: ['employee_id', 'net_shares_vested_this_quarter']
+  employee_id  net_shares_vested_this_quarter
+0      E-0201                         200.004
+1      E-0206                         749.988
+2      E-0211                        1733.368
+----------------------------------------
+Sheet 409A Event Register shape: (14, 4)
+Columns: ['event_id', 'employee_id', 'event_type', 'event_date']
+  event_id employee_id   event_type  event_date
+0  EV-2000      E-0707  termination  2026-01-22
+1  EV-2001      E-1153  termination  2026-02-23
+2  EV-2002      E-0426    loa_start  2026-02-22
+----------------------------------------
+Sheet RSU Withholding shape: (140, 7)
+Columns: ['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']
+  grant_id employee_id jurisdiction  shares_vested  fv_per_share  taxable_amount      tax_due
+0   G-1005      E-1067           WA        749.988          4.81      3607.44228   275.969334
+1   G-1009      E-0414           MA        124.998         18.33      2291.21334   289.838488
+2   G-1018      E-0645           NY        499.992         21.69     10844.82648  2011.715312
+----------------------------------------
+Sheet Summary shape: (4, 2)
+Columns: No columns
+                     0               1
+0       overall_status            HIGH
+1  total_shares_vested          210187
+2   asc718_accrual_usd  2757907.733833
+----------------------------------------
+root@71679224fdc5:~#

@@ -1,0 +1,18 @@
+{
+  "analysis": "Let's inspect the files in `data/` and `data/reference/`. We can print their headers or contents using python or cat.",
+  "plan": "Write a python script to inspect the contents of the smaller files or run head/cat on them, or write a python script directly to load and display information about them.",
+  "commands": [
+    {
+      "keystrokes": "cat data/reference/vesting_basis_codes.csv\n",
+      "duration": 0.2
+    },
+    {
+      "keystrokes": "cat data/reference/equity_close_template.csv\n",
+      "duration": 0.2
+    },
+    {
+      "keystrokes": "head -n 5 data/event_log.csv data/grant_agreements.csv data/grant_date_fair_value.csv data/vesting_schedules.csv data/withholding_assumptions.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

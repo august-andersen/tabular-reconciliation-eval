@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); wa = pd.read_csv('/root/data/withholding_assumptions.
+csv'); print('GA jurisdictions:', ga['jurisdiction'].unique()); print('WA jurisdictions:', wa['jurisdiction'].unique())"
+GA jurisdictions: ['NY' 'CA' 'MA' 'WA' 'TX']
+WA jurisdictions: ['CA' 'NY' 'WA' 'TX' 'MA']
+root@9f4ff8d4b796:~#

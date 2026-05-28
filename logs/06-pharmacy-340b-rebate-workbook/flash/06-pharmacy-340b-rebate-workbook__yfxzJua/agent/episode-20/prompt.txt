@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# find /root -maxdepth 2 -name ".*"
+/root/.profile
+/root/.bashrc
+/root/.config
+/root/.gemini
+/root/.github
+/root/.agents
+/root/.factory
+/root/.goose
+/root/.opencode
+/root/.codex
+/root/.claude
+/root/.cache
+root@96bb2ef8b6cf:~#

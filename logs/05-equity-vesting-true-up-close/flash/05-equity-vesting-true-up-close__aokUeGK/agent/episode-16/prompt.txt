@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 111 (char 112) | Content preview: '{\n  "analysis": "Great. Now let\'s think about how to define the cumulative vesting function as of a '...
+
+Please fix these issues and provide a proper JSON response.

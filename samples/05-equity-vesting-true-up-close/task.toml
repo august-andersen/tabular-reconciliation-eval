@@ -1,0 +1,74 @@
+schema_version = "1.0"
+
+[metadata]
+author_name = "August Andersen"
+category = "equity-administration"
+tags = ["finance", "equity", "asc718", "csv", "xlsx", "reconciliation"]
+difficulty_explanation = """
+A senior equity administrator or stock plan analyst running an ASC 718 quarter-close
+would find the workflow familiar but operationally dense, while an LLM agent has to
+disambiguate three coexisting rate_basis encodings (monthly_pct as percent, annual_pct_bps
+as basis points / 12, shares_per_period as absolute shares) on a per-grant basis — getting
+any one wrong silently produces plausible-but-wrong vested-share counts. The cliff convention
+credits the full pre-cliff accrual as a lump on the cliff date, the elapsed-month counter
+caps at 48, terminations forfeit unvested balances AND must zero out the terminated
+employee's vesting-this-quarter and cumulative_vested across all of their grants, and
+RSU withholding must exclude terminated employees because their RSU vesting was zeroed.
+Six output sheets (Vesting Detail, Forfeiture Roster, Cap Table Delta, 409A Event Register,
+RSU Withholding, Summary) have load-bearing names, header orders, and dtypes that
+downstream automation depends on. Inputs are synthetic CSVs generated deterministically
+from a fixed seed so the verifier targets are stable. In the real world this is the
+quarterly equity close that equity admins run for finance, legal, and payroll before the
+board package ships — exactly the kind of multi-source reconciliation that pre-IPO companies
+do every quarter.
+"""
+solution_explanation = """
+The oracle reads the five input CSVs plus two reference files, merges grants with
+schedules and grant-date fair value on grant_id, and computes shares_vested_this_quarter
+by branching on rate_basis: monthly_pct multiplies shares * (rate/100) * months,
+annual_pct_bps applies shares * (rate/10000) / 12 * months, and shares_per_period
+treats the rate as absolute shares per month. Elapsed months are counted from
+vesting_start through quarter end with a hard cap at 48, and the cliff date suppresses
+all vesting until the cliff month, at which point the accumulated months credit in one
+lump. Forfeitures are computed as max(0, shares_granted - cumulative_vested) for each
+grant belonging to a terminated employee, then the terminated employee's
+shares_vested_this_quarter and cumulative_vested are zeroed across all their grants
+so they don't appear on the Cap Table Delta or RSU Withholding sheets. The Cap Table
+Delta rolls up positive net vested shares per employee_id post-forfeiture, RSU
+Withholding covers only RSU grants with positive post-forfeiture vesting and combines
+supplemental + social rates per jurisdiction, and the Summary writes overall_status
+("HIGH" if ASC 718 accrual >= $250k materiality threshold, else "NORMAL").
+"""
+verification_explanation = """
+The verifier asserts six required sheet names exist, then float-equality (±0.001 share)
+on shares_vested_this_quarter for 12 grants chosen to span all three rate_basis
+cohorts — this is the primary unit-conflation tripwire. The Summary checks
+overall_status == "HIGH", total_shares_vested == 232628 (integer), and asc718_accrual_usd
+≈ 3,141,550.05 within ±$1.00 to absorb cent-level rounding across ~380 grants. The
+Forfeiture Roster check asserts the exact grant_id set {G-1048, G-1126, G-1208, G-1236,
+G-1296, G-1300} and per-grant shares_forfeited values (±0.01 share) — the G-1300 = 0
+case catches solutions that drop fully-vested forfeitures, and the per-grant assertions
+catch solutions that get the roster right but the forfeit math wrong. The Cap Table Delta
+check asserts row count == 289 (i.e., terminated employees correctly excluded since their
+vesting was zeroed) plus a total-shares assertion ≈ 232,627.61 within ±0.5. RSU Withholding
+sums tax_due to ≈ 167,636.78 within ±$0.05 — tight because it depends on RSU-terminated
+exclusion behaving correctly. Tolerances were tightened in the most recent regression pass
+to add per-grant forfeit values and the cap-table total assertion without breaking the
+oracle.
+"""
+expert_time_estimate_hours = 3
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+
+[environment.env]
+GEMINI_CLI_TRUST_WORKSPACE = "true"

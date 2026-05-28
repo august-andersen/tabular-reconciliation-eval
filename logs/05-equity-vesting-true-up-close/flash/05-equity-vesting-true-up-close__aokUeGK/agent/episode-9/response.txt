@@ -1,0 +1,14 @@
+{
+  "analysis": "Wait, let's write a python script `/tmp/analyze_vesting.py` that will print all unique days of `vesting_start`. That way we don't have to guess or deal with multi-line quotes in our JSON.",
+  "plan": "I will create a python script `/tmp/analyze_vesting.py` to examine the day of the month of the vesting_start dates and find if there are any that do not start on the 1st.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > /tmp/analyze_vesting.py\nimport pandas as pd\ns = pd.read_csv('/root/data/vesting_schedules.csv')\ns['vesting_start'] = pd.to_datetime(s['vesting_start'])\nprint(s['vesting_start'].dt.day.value_counts())\nEOF\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "python3 /tmp/analyze_vesting.py\n",
+      "duration": 1.0
+    }
+  ]
+}

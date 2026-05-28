@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; bill = pd.read_csv('/root/data/billing_events.csv'); print(bill[bill['subscription_id'].isin(['SUB-00108',
+ 'SUB-00366', 'SUB-00157', 'SUB-00374'])])"
+        event_id subscription_id event_type  event_date   amount
+22    EVT-000023       SUB-00374    invoice  2024-11-10  6533.04
+48    EVT-000049       SUB-00157    invoice  2024-11-12  2473.99
+174   EVT-000175       SUB-00366    invoice  2024-11-14  4004.66
+273   EVT-000274       SUB-00374    invoice  2024-11-23  6533.04
+283   EVT-000284       SUB-00108    invoice  2024-11-03  4926.28
+301   EVT-000302       SUB-00374    invoice  2024-11-22  6533.04
+324   EVT-000325       SUB-00366    invoice  2024-11-19  4004.66
+376   EVT-000377       SUB-00157    invoice  2024-11-23  2473.99
+615   EVT-000616       SUB-00374    invoice  2024-11-01  6533.04
+619   EVT-000620       SUB-00157    invoice  2024-11-24  2473.99
+788   EVT-000789       SUB-00108    invoice  2024-11-04  4926.28
+1004  EVT-001005       SUB-00374     refund  2024-11-23 -1011.40
+1026  EVT-001027       SUB-00374    invoice  2024-11-22  6533.04
+1086  EVT-001087       SUB-00374     credit  2024-11-15 -1407.95
+1112  EVT-001113       SUB-00374     refund  2024-11-17 -1294.05
+1118  EVT-001119       SUB-00374    invoice  2024-11-16  6533.04
+1182  EVT-001183       SUB-00366     credit  2024-11-26 -1255.03
+1196  EVT-001197       SUB-00366     credit  2024-11-11 -1291.34
+root@38116bf68749:~#

@@ -1,0 +1,56 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# cat << 'EOF' > verify_workbook.py
+> import openpyxl
+>
+> wb = openpyxl.load_workbook('/root/landed_cost_audit.xlsx')
+> print("Sheet names:", wb.sheetnames)
+>
+> for name in wb.sheetnames:
+>     ws = wb[name]
+>     print(f"Sheet: {name}")
+>     print(f"  Dimensions: {ws.dimensions}")
+>     # Check first row and first data row types
+>     rows = list(ws.iter_rows(values_only=False))
+>     headers = [cell.value for cell in rows[0]]
+>     print(f"  Headers: {headers}")
+>     if len(rows) > 1:
+>         first_data = [cell.value for cell in rows[1]]
+>         first_types = [type(cell.value).__name__ for cell in rows[1]]
+>         print(f"  First data row: {first_data}")
+>         print(f"  First data types: {first_types}")
+>     print(f"  Total rows: {len(rows)}")
+>     print()
+> EOF
+root@f5eb24cbe8aa:~# python3 verify_workbook.py
+Sheet names: ['ParcelLanded', 'SKUMargin', 'DeMinimisExempt', 'Summary']
+Sheet: ParcelLanded
+  Dimensions: A1:J701
+  Headers: ['parcel_id', 'shipment_date', 'destination_country', 'carrier', 'declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_land
+ed_cost_usd', 'is_deminimis_exempt']
+  First data row: ['PCL-0001', '2025-04-04', 'GB', 'FedEx', 951.53, 26.553, 76.1224, 0, 1027.6524, False]
+  First data types: ['str', 'str', 'str', 'str', 'float', 'float', 'float', 'int', 'float', 'bool']
+  Total rows: 701
+
+Sheet: SKUMargin
+  Dimensions: A1:I2121
+  Headers: ['line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']
+  First data row: ['LN-00001', 'PCL-0001', 'SKU-0119', 1, 50.88, 159.77, 161.6988932211776, -52.80889322117761, -0.3305307205431408]
+  First data types: ['str', 'str', 'str', 'int', 'float', 'float', 'float', 'float', 'float']
+  Total rows: 2121
+
+Sheet: DeMinimisExempt
+  Dimensions: A1:D331
+  Headers: ['parcel_id', 'destination_country', 'declared_value_usd', 'deminimis_threshold_usd']
+  First data row: ['PCL-0003', 'AU', 923.48, 1000]
+  First data types: ['str', 'str', 'float', 'int']
+  Total rows: 331
+
+Sheet: Summary
+  Dimensions: A1:B9
+  Headers: ['metric', 'value']
+  First data row: ['total_parcels', 700]
+  First data types: ['str', 'int']
+  Total rows: 9
+
+root@f5eb24cbe8aa:~#

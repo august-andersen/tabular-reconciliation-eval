@@ -1,0 +1,14 @@
+New Terminal Output:
+
+> "
+Check complete
+root@d0d1a4eac83d:~# python3 -c "
+> import pandas as pd
+> invoices = pd.read_csv('/root/data/carrier_invoices.csv')
+> shipments = pd.read_csv('/root/data/shipment_manifests.csv')
+> shipment_invs = set(shipments['invoice_id'])
+> invoices_no_shipments = invoices[~invoices['invoice_id'].isin(shipment_invs)]
+> print('Number of invoices with no shipments:', len(invoices_no_shipments))
+> print(invoices_no_shipments)
+> "
+

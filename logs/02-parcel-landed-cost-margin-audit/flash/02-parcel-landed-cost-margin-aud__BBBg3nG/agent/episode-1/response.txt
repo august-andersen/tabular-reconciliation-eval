@@ -1,0 +1,10 @@
+{
+  "analysis": "I need to inspect the contents of the CSV files under `/root/data` to understand their exact structure and see what the values look like.",
+  "plan": "I will run head on all these CSV files.",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 /root/data/*.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 10,
+            "passed": 10,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779937517.863586,
+            "stop": 1779937518.4936612
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens",
+                "status": "passed",
+                "duration": 0.018856917000000806,
+                "start": 1779937518.1899567,
+                "stop": 1779937518.2091932,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order",
+                "status": "passed",
+                "duration": 0.0216790429999989,
+                "start": 1779937518.2093916,
+                "stop": 1779937518.2313192,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row",
+                "status": "passed",
+                "duration": 0.018818290999998766,
+                "start": 1779937518.231481,
+                "stop": 1779937518.2505283,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant",
+                "status": "passed",
+                "duration": 0.017412042999998434,
+                "start": 1779937518.2507079,
+                "stop": 1779937518.2683432,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue",
+                "status": "passed",
+                "duration": 0.03891675100000036,
+                "start": 1779937518.268504,
+                "stop": 1779937518.307665,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum",
+                "status": "passed",
+                "duration": 0.03664562500000201,
+                "start": 1779937518.3078318,
+                "stop": 1779937518.3447108,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_pause_applied_set",
+                "status": "passed",
+                "duration": 0.05374599999999852,
+                "start": 1779937518.3448799,
+                "stop": 1779937518.3992476,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_exceptions_set",
+                "status": "passed",
+                "duration": 0.0363622509999999,
+                "start": 1779937518.3994362,
+                "stop": 1779937518.4360535,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line",
+                "status": "passed",
+                "duration": 0.03657079199999913,
+                "start": 1779937518.4362295,
+                "stop": 1779937518.4730482,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps",
+                "status": "passed",
+                "duration": 0.020150167999997137,
+                "start": 1779937518.4732196,
+                "stop": 1779937518.4935958,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

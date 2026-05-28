@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/check_fx_mapping.py
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> parcel_dates = set(parcels['shipment_date'].unique())
+> fx_dates = set(fx['rate_date'].unique())
+> print("Missing parcel dates in FX rates:", parcel_dates - fx_dates)
+> print("Missing FX dates in parcel dates:", fx_dates - parcel_dates)
+> EOF
+root@cb66690a1767:~# python3 /tmp/check_fx_mapping.py
+Missing parcel dates in FX rates: set()
+Missing FX dates in parcel dates: set()
+root@cb66690a1767:~#

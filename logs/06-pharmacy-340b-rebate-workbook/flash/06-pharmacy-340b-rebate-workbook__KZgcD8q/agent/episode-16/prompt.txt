@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# python3 /tmp/test_sum.py
+Total rebate from sheet 2 values: 5896588.9799999995
+root@d91c1d8b6b96:~# ls -l /usr/local/bin
+total 8
+-rwxr-xr-x 1 root root 216 May 27 01:55 f2py
+-rwxr-xr-x 1 root root 216 May 27 01:55 numpy-config
+root@d91c1d8b6b96:~#

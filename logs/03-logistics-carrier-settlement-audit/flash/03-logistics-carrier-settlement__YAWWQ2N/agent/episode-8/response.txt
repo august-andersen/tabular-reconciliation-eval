@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, the output of that command printed nothing or didn't return? Let's check why there was no output. Ah, did the command complete? Let me wait or see what happened. Let me run a simple test or press enter.",
+  "plan": "I will run a command to list all invoices that don't have matching shipments in `shipment_manifests.csv` to see if any exist.",
+  "commands": [
+    {
+      "keystrokes": "\n",
+      "duration": 0.2
+    }
+  ]
+}

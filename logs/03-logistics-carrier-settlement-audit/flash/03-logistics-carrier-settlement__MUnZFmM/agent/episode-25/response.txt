@@ -1,0 +1,6 @@
+{
+  "analysis": "The file /root/carrier_settlement_audit.xlsx is verified and perfectly meets all specified structures and mathematical constraints. I am ready to complete the task.",
+  "plan": "Final completion of the task.",
+  "commands": [],
+  "task_complete": true
+}

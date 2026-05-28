@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs.head(10))"
+  grant_id vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000    2025-02-01            12        2.7778  monthly_pct
+1   G-1001    2022-11-01            12        2.0833  monthly_pct
+2   G-1002    2022-07-01            12        2.0833  monthly_pct
+3   G-1003    2024-04-01             0        2.0833  monthly_pct
+4   G-1004    2024-08-01             0        2.0833  monthly_pct
+5   G-1005    2023-11-01            12        2.0833  monthly_pct
+6   G-1006    2023-09-01            12        1.6667  monthly_pct
+7   G-1007    2025-05-01            12        2.0833  monthly_pct
+8   G-1008    2025-03-01            12        2.7778  monthly_pct
+9   G-1009    2022-03-01            12        2.0833  monthly_pct
+root@9f4ff8d4b796:~#

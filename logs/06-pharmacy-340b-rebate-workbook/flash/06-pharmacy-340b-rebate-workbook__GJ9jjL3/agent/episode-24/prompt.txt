@@ -1,0 +1,39 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> xl = pd.ExcelFile('/root/rebate_reconciliation.xlsx')
+> print('Sheet names:', xl.sheet_names)
+> for sheet in xl.sheet_names:
+>     df = pd.read_excel(xl, sheet_name=sheet)
+>     print(sheet, 'columns:', list(df.columns))
+>     print(sheet, 'shape:', df.shape)
+>     print(df.head(2))
+>     print('---')
+> "
+Sheet names: ['Claim Eligibility', 'NDC Rebate Detail', 'Duplicate Discount Exceptions', 'Wholesaler Reconciliation']
+Claim Eligibility columns: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+Claim Eligibility shape: (1100, 6)
+         claim_id dispense_date        ndc patient_id payer_program_id  eligibility_status
+0  CLM-2026040426    2026-04-21  NDC-10005     P-1163      MED-FFS-501  ineligible_patient
+1  CLM-2026041090    2026-04-01  NDC-10001     P-1231      MED-FFS-501            eligible
+---
+NDC Rebate Detail columns: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+NDC Rebate Detail shape: (18, 4)
+         ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0  NDC-10000                    45                 4246          42927.06
+1  NDC-10001                    43                 4191         437330.85
+---
+Duplicate Discount Exceptions columns: ['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']
+Duplicate Discount Exceptions shape: (20, 5)
+         claim_id patient_id payer_program_id carve_out_program_id                                 plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203               Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201  Statewide Medicaid Managed Care - Inland
+---
+Wholesaler Reconciliation columns: ['metric', 'value']
+Wholesaler Reconciliation shape: (5, 2)
+                   metric   value
+0  Total Claims Processed  1100.0
+1    Eligible Claim Count   819.0
+---
+root@66b764a95aae:~#

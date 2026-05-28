@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 37 (char 38) | Content preview: '{\n  "analysis": "Wow, this is amazing!\nThe ASC 718 accrual is $2,757,907.73, which is well above the'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,140 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 10,
+            "passed": 0,
+            "failed": 10,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779937591.5049121,
+            "stop": 1779937592.2229712
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00477050000000645,
+                "start": 1779937591.9117322,
+                "stop": 1779937592.0452251,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e440ad0>\n\n    def test_workbook_exists_and_opens(self):\n        \"\"\"Workbook must exist and be a valid xlsx.\"\"\"\n>       wb = load_workbook()\n             ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:251: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.011017876000011029,
+                "start": 1779937592.0465386,
+                "stop": 1779937592.08321,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e154aa0>\n\n    def test_sheet_names_and_order(self):\n        \"\"\"Sheet names must be exactly ['Summary', 'RevRecBySubscription', 'DeferredWaterfall', 'Amendments', 'Exceptions'].\"\"\"\n>       wb = load_workbook()\n             ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:256: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0047682489999942845,
+                "start": 1779937592.0841267,
+                "stop": 1779937592.114968,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e34eff0>\n\n    def test_rev_rec_header_row(self):\n        \"\"\"RevRecBySubscription must have the exact required column headers in order.\"\"\"\n>       wb  = load_workbook()\n              ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:265: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0029889170000103604,
+                "start": 1779937592.1162362,
+                "stop": 1779937592.1360636,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e34c230>\n\n    def test_waterfall_invariant(self):\n        \"\"\"DeferredWaterfall: opening + billed - recognized = closing per row (tol 0.01).\"\"\"\n>       wb  = load_workbook()\n              ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:276: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0014848329999921361,
+                "start": 1779937592.1364863,
+                "stop": 1779937592.1571689,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e1651c0>\n\n    def test_summary_total_recognized_revenue(self):\n        \"\"\"Summary B2 must match oracle total recognized revenue (tol 0.01).\"\"\"\n>       wb    = load_workbook()\n                ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:305: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00358483399999443,
+                "start": 1779937592.157704,
+                "stop": 1779937592.1739194,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e165520>\n\n    def test_summary_close_status_enum(self):\n        \"\"\"Summary C2 must be exactly one of Open, Closed, Held and match oracle truth.\"\"\"\n>       wb    = load_workbook()\n                ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:324: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_pause_applied_set",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0013014580000003662,
+                "start": 1779937592.1744103,
+                "stop": 1779937592.1841018,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff972b0770>\n\n    def test_pause_applied_set(self):\n        \"\"\"Set of subscription_ids with pause_applied=True must match oracle truth exactly.\"\"\"\n>       wb    = load_workbook()\n                ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:340: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_exceptions_set",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00120958400000859,
+                "start": 1779937592.1843667,
+                "stop": 1779937592.1951642,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff972bfc20>\n\n    def test_exceptions_set(self):\n        \"\"\"Set of subscription_ids in Exceptions sheet must match oracle truth exactly.\"\"\"\n>       wb    = load_workbook()\n                ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:367: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009527499999961719,
+                "start": 1779937592.195451,
+                "stop": 1779937592.2115324,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e1648c0>\n\n    def test_waterfall_recognized_by_product_line(self):\n        \"\"\"DeferredWaterfall recognized_in_period must match oracle per product line (tol 0.05).\"\"\"\n>       wb    = load_workbook()\n                ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:382: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008760839999979453,
+                "start": 1779937592.2124438,
+                "stop": 1779937592.22272,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff7e34d040>\n\n    def test_amendments_sheet_shape_and_overlaps(self):\n        \"\"\"Amendments sheet: header row, row count = amendments.csv, and overlaps_pause set\n        matches oracle clash-amendment set.\"\"\"\n>       wb = load_workbook()\n             ^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:417: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_workbook():\n>       assert WORKBOOK.exists(), f\"Missing required output: {WORKBOOK}\"\nE       AssertionError: Missing required output: /root/revrec_close_november.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists\n\n/tests/test_outputs.py:232: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

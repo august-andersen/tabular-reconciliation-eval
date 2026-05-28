@@ -1,0 +1,6 @@
+{
+  "analysis": "All validations have passed successfully. No further steps are needed. I will mark the task as complete.",
+  "plan": "No additional commands are required.",
+  "commands": [],
+  "task_complete": true
+}

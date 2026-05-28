@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 199 (char 200) | Content preview: '{\n  "analysis": "No parcels have a total line cost of 0, and no lines have a line sale value of 0. T'...
+
+Please fix these issues and provide a proper JSON response.

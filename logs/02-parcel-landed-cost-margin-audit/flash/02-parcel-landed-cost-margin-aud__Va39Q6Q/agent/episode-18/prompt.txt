@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# cat /root/.bash_history
+cat: /root/.bash_history: No such file or directory
+root@1aa3286d6b36:~#

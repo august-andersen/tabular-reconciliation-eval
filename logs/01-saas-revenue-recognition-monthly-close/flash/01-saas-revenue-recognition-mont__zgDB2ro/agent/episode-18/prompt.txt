@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; rules=pd.read_csv('/root/data/recognition_rules.csv'); print(rules.to_string())"
+  rule_id                rule_name                             condition                           recognition_treatment                                   defer
+red_treatment                                                                                     notes
+0   RR-01     straight_line_active            status=active AND no_pause                    daily_straight_line: arr/365                                 reduce_
+by_recognized                                         Standard ASC-606 straight-line over contract term
+1   RR-02               pause_halt                         status=paused              halt: recognized=0 for paused days                hold: deferred unchanged
+ during pause  Recognition halts on pause_date; deferred balance held; no proration across pause window
+2   RR-03        resume_post_pause    status=active AND prior_pause=True   daily_straight_line: arr/365 from resume_date                reduce_by_recognized fro
+m resume_date                           Contract term does not extend; remaining recognition compressed
+3   RR-04        upgrade_amendment                amendment_type=upgrade    prospective: new_arr/365 from amendment_date  recalculate_deferred at new_arr from a
+mendment_date                                                  Prospective treatment; no catch-up entry
+4   RR-05      downgrade_amendment              amendment_type=downgrade    prospective: new_arr/365 from amendment_date       reduce_deferred to new_arr from a
+mendment_date                                    Prospective treatment; recognize credit memo in period
+5   RR-06  amendment_pause_overlap  amendment_date overlaps pause_window  exception: hold recognition pending CFO review
+         hold                                               Flag to Exceptions sheet; close_status=Held
+root@c8486129ebdd:~#

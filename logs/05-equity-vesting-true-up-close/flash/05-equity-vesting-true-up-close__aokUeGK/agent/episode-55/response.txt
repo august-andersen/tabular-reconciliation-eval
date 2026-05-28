@@ -1,0 +1,6 @@
+{
+  "analysis": "The workbook is generated and verified. All conditions are successfully met.",
+  "plan": "Complete the task.",
+  "commands": [],
+  "task_complete": true
+}

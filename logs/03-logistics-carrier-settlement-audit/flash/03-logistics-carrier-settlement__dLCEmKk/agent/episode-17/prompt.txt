@@ -1,0 +1,16 @@
+New Terminal Output:
+
+Sample of invoice_ids: ['INV-0001', 'INV-0002', 'INV-0003', 'INV-0004', 'INV-0005']
+root@ff997fef558b:~# python3 -c "
+> import pandas as pd
+> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+> duplicates = False
+> for idx, row in inv.iterrows():
+>     codes = str(row['accessorial_codes']).split() if pd.notna(row['accessorial_codes']) else []
+>     if len(codes) != len(set(codes)):
+>         print(f'Row {idx} has duplicate codes: {codes}')
+>         duplicates = True
+> if not duplicates:
+>     print('No duplicate codes on any single line!')
+> "
+

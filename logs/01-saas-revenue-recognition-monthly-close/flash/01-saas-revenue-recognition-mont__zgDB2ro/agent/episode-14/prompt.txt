@@ -1,0 +1,10 @@
+New Terminal Output:
+
+56       SUB-00303     2024-11-16 2024-11-15  2024-11-22
+
+root@c8486129ebdd:~#
+root@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); m=amend
+s.merge(subs, on='subscription_id'); m['amendment_date'] = pd.to_datetime(m['amendment_date']); m['pause_date'] = pd.to_datetime(m['pause_date']); m['resume_dat
+e'] = pd.to_datetime(m['resume_date']); m['overlaps'] = (m['amendment_date'] >= m['pause_date']) & (m['amendment_date'] <= m['resume_date']); print('Non-overlap
+ping paused subscriptions in amendments:', len(m[m.pause_date.notna() & ~m.overlaps]))"
+

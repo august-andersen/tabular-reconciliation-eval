@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "
+> import pandas as pd
+> for fn in ['grant_agreements.csv', 'vesting_schedules.csv', 'event_log.csv', 'grant_date_fair_value.csv', 'withholding_assumptions.csv']:
+>     df = pd.read_csv('/root/data/' + fn)
+>     print(fn, len(df))
+>     print(df.head(2))
+> "
+grant_agreements.csv 380
+  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY
+vesting_schedules.csv 380
+  grant_id vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000    2025-02-01            12        2.7778  monthly_pct
+1   G-1001    2022-11-01            12        2.0833  monthly_pct
+event_log.csv 14
+  event_id employee_id   event_type  event_date
+0  EV-2000      E-0707  termination  2026-01-22
+1  EV-2001      E-1153  termination  2026-02-23
+grant_date_fair_value.csv 380
+  grant_id  fv_per_share
+0   G-1000         21.02
+1   G-1001          7.29
+withholding_assumptions.csv 5
+  jurisdiction  supplemental_rate  social_rate
+0           CA             0.1023       0.0765
+1           NY             0.1090       0.0765
+root@9f4ff8d4b796:~#

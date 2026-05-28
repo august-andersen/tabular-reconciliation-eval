@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "print('Ready')"
+Ready
+root@1c05363d17f7:~#

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1557 (char 1558) | Content preview: '{\n  "analysis": "Wait, let\'s examine the output very closely. In the output, we see: \\n- `Vesting De'...
+
+Please fix these issues and provide a proper JSON response.

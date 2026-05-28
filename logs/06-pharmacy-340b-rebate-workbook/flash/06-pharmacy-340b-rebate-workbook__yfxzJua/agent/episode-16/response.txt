@@ -1,0 +1,10 @@
+{
+  "analysis": "No direct matches. Let's think if there are other places where the checker or tests are defined. Maybe there's a test runner or check script in the parent directory, or in `/opt`?",
+  "plan": "I will check `/opt` and other folders to see if there are test files, or just lists of files.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /opt\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 107 (char 108) | Content preview: '{\n  "analysis": "This is great! The code works, and it prints a total of 2,003,165.64 in recognized '...
+WARNINGS: - Extra text detected after JSON object
+
+Please fix these issues and provide a proper JSON response.

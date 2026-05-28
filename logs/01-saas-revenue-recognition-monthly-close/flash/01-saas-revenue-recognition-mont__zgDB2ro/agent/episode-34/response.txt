@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, let's send a newline to catch the terminal output.",
+  "plan": "I will send a newline and wait 1.0 seconds.",
+  "commands": [
+    {
+      "keystrokes": "\n",
+      "duration": 1.0
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "analysis": "This is extremely clear!
+Let's see:
+1. `G-1236`:
+   - `shares_granted` = 4000
+   - `vesting_start` = 2025-03-01
+   - `cliff_months` = 0
+   - `vesting_rate` = 2000.0000
+   - `rate_basis` = `annual_pct_bps`
+   - So monthly rate is `4000 * (2000 / 10000) / 12 = 4000 * 0.2 / 12 = 800 / 12 = 66.666666...` shares/month.
+   - On 2025-12-31, 9 months have elapsed.
+   - Vested shares prior: `9 * 66.666666... = 600.0` shares. This is exactly correct!
+   - On 2026-03-31, 12 months have elapsed.
+   - Vested shares (hypothetical): `12 * 66.666666... = 800.0` shares. Exactly correct!
+
+Wait! Let's re-read the termination rule:
+\"terminations forfeit any unvested balance as of the termination date and zero out the terminated employee's vesting-this-quarter.\"
+
+Wait! Let's understand:
+Is \"unvested balance as of the termination date\" equal to `shares_granted - cumulative_vested_at_termination`?
+Let's check. If the employee is terminated on `2026-01-22`, what is their cumulative vested count?
+Wait, since their vesting-this-quarter is zeroed out, they didn't vest anything in Q1 2026.
+So their cumulative vested count as of their termination date is their cumulative vested count as of `2025-12-31`.
+So the unvested balance that is forfeited is indeed:
+`shares_forfeited = shares_granted - cumulative_vested_prior` (since `cumulative_vested_prior` is the amount vested before the termination, and they vest nothing in Q1 2026).
+Let's check if there is any other way.
+Wait! What if we computed vesting up to the termination date, say on `2026-01-01` they did vest some shares, and then those were forfeited?
+But wait, \"zero out the terminated employee's vesting-this-quarter\" means that for the entire quarter, their `shares_vested_this_quarter` is 0.
+And they forfeit any unvested balance as of the termination date.
+If `shares_vested_this_quarter` is 0, then the cumulative vested at the end of the quarter is `cumulative_vested_prior`.
+And the total forfeited is `shares_granted - cumulative_vested_prior`.
+This is extremely clean and consistent. Let's make sure if there is any other potential interpretation.
+Wait, let's think: is it possible that their cumulative vested at the end of the quarter is `cumulative_vested_prior` and their forfeited count is `shares_granted - cumulative_vested_prior`? Yes!
+Wait, let's check if we can verify the other sheets' column layout and requirements.
+
+Let's look at the sheet named `Vesting Detail`:
+- `Vesting Detail,grant_id|employee_id|rate_basis|shares_vested_this_quarter|cumulative_vested`
+Let's see:
+- For a non-terminated grant:
+  - `shares_vested_this_quarter = cumulative_vested_end - cumulative_vested_prior`
+  - `cumulative_vested = cumulative_vested_end`
+- For a terminated grant:
+  - `shares_vested_this_quarter = 0`
+  - `cumulative_vested = cumulative_vested_prior`
+Is that right?
+Let's check: if we zero out the terminated employee's vesting-this-quarter, then indeed `shares_vested_this_quarter` is 0.
+And `cumulative_vested` is `cumulative_vested_prior`.
+Wait, let's check: does the forfeiture sheet list each terminated employee's grants with the unvested share count being forfeited?
+Yes!
+- `Forfeiture Roster,grant_id|employee_id|event_type|event_date|shares_forfeited`
+- Row per terminated grant:
+  - `grant_id`: G-XXXX
+  - `employee_id`: E-XXXX
+  - `event_type`: `termination`
+  - `event_date`: the employee's termination date (e.g., `2026-01-22`)
+  - `shares_forfeited`: `shares_granted - cumulative_vested_prior`
+
+Wait! Is there any other event type?
+Let's check:
+\"For event handling: terminations forfeit any unvested balance as of the termination date and zero out the terminated employee's vesting-this-quarter. The forfeiture sheet lists each terminated employee's grants with the unvested share count being forfeited. Leaves of absence and milestone accelerations go on the 409A register for legal but do not change vesting math for this close; the register mirrors the event log one-for-one.\"
+Ah!
+The `409A Event Register` has columns:
+`event_id|employee_id|event_type|event_date`
+And:
+\"Leaves of absence and milestone accelerations go on the 409A register for legal but do not change vesting math for this close; the register mirrors the event log one-for-one.\"
+Wait! \"the register mirrors the event log one-for-one\"? Or is it that only LOAs and milestone accelerations go on it?
+Let's re-read:
+- \"Leaves of absence and milestone accelerations go on the 409A register for legal but do not change vesting math for this close; the register mirrors the event log one-for-one.\"
+Wait! \"the register mirrors the event log one-for-one\" means that ALL events from the event log (including terminations, LOAs, milestone accelerations) go on the 409A register!
+Let's check:
+Does the event log have columns: `event_id,employee_id,event_type,event_date`?
+Yes!
+And the `409A Event Register` has columns: `event_id|employee_id|event_type|event_date`.
+So yes, it is exactly a one-for-one mirror of the event log!
+Let's make sure: \"the register mirrors the event log one-for-one.\" This means we literally copy the event log rows into the 409A Event Register sheet, in the same columns and order, or maybe sorted by the natural key (which would be `event_id` or `event_date`).
+Wait! \"sheets sorted by natural key.\"
+Let's check what the natural keys are for each sheet:
+1. `Vesting Detail`: sorted by `grant_id`.
+2. `Forfeiture Roster`: sorted by `grant_id`? Or `employee_id`? Wait, is the natural key for the forfeiture roster `grant_id` or `employee_id`? Let's check. Since each terminated employee has exactly one grant in this case, both would yield the same order, but let's sort by `grant_id` to be safe, or check if there is a natural key. Wait, \"sheets sorted by natural key.\" Usually, natural key for grants is `grant_id`.
+3. `Cap Table Delta`: sorted by `employee_id`.
+4. `409A Event Register`: sorted by `event_id`.
+5. `RSU Withholding`: sorted by `grant_id`.
+6. `Summary`: No sorting needed, as it is just specific rows.
+
+Let's double check the Cap Table Delta:
+- Columns: `employee_id|net_shares_vested_this_quarter`
+- \"For the cap-table delta sheet: roll up net shares vested this quarter by employee_id, post-forfeiture. Only include employees with a positive net delta.\"
+Wait, what is the net shares vested this quarter for an employee?
+It is the sum of `shares_vested_this_quarter` across all of their grants.
+Since terminated employees have their `shares_vested_this_quarter` set to 0, they will have a 0 delta and thus they will NOT be included in this sheet (since we \"Only include employees with a positive net delta\").
+For other employees, their net shares vested this quarter is the sum of `shares_vested_this_quarter` for all their active grants. If this sum is positive (> 0), they are included.
+
+Let's check the RSU Withholding sheet:
+- Columns: `grant_id|employee_id|jurisdiction|shares_vested|fv_per_share|taxable_amount|tax_due`
+- \"For RSU withholding: only RSU grants are net-settled, and only for grants that vested this quarter. The taxable amount is the vested shares times the grant-date fair value. Tax due combines the supplemental rate and the social rate for the employee's jurisdiction. List every RSU grant that vested — payroll wants the full schedule.\"
+Wait, let's verify:
+- \"only RSU grants are net-settled, and only for grants that vested this quarter.\"
+  This means `grant_type == 'RSU'` and `shares_vested_this_quarter > 0`.
+  Wait, what about terminated employees? Their `shares_vested_this_quarter` is 0, so their RSU grants did not vest this quarter, hence they are not included. This is correct!
+- `shares_vested` in this sheet means `shares_vested_this_quarter`.
+- `fv_per_share` is the grant-date fair value of the grant from `grant_date_fair_value.csv`.
+- `taxable_amount = shares_vested_this_quarter * fv_per_share`
+- `tax_due = taxable_amount * (supplemental_rate + social_rate)` for the grant's jurisdiction.
+- List every RSU grant that vested.
+- Let's sort this sheet by `grant_id` (the natural key).
+
+Let's check the Summary sheet:
+- \"For the Summary sheet: column A holds the label, column B holds the value, one per row. Include the total shares vested this quarter (integer), the ASC 718 stock-compensation accrual in USD (vested shares this quarter times grant-date fair value, summed across all grants), the total withholding due in USD, and the overall close status token in B1. The materiality threshold for the status token is documented in the template file.\"
+Wait, let's check the template file again:
+`Summary` description:
+`A column holds labels (overall_status, total_shares_vested, asc718_accrual_usd, withholding_total_usd); B column holds values. A1=overall_status, B1=close_status_token. Materiality threshold for status token: if asc718_accrual_usd >= 250000 then HIGH else NORMAL.`
+Let's see:
+Row 1: Label = `overall_status`, Value = `HIGH` or `NORMAL` (close_status_token).
+Wait, what is the token value? If `asc718_accrual_usd >= 250000` then `HIGH` else `NORMAL`.
+Row 2: Label = `total_shares_vested`, Value = total shares vested this quarter across all grants (integer).
+Wait! Should this be an integer?
+\"Include the total shares vested this quarter (integer)\"
+Yes, the value in B2 should be an integer (e.g., using `round()` or `int()`?).
+Wait! Let's check: \"Include the total shares vested this quarter (integer), the ASC 718 stock-compensation accrual in USD (vested shares this quarter times grant-date fair value, summed across all grants), the total withholding due in USD, and the overall close status token in B1.\"
+Let's make sure if we round individual grant vesting this quarter, or only the total.
+\"numeric cells as real numbers (not strings)\"
+Wait, if `shares_vested_this_quarter` in the Vesting Detail sheet can be real numbers (floats), then the sum of `shares_vested_this_quarter` can also be a float. But for the Summary sheet, it says \"total shares vested this quarter (integer)\". We can round or convert the final sum to an integer (e.g. `int(round(total_shares_vested_this_quarter))`).
+What about `asc718_accrual_usd`? It's the sum of `shares_vested_this_quarter * fv_per_share` across all grants. This is a real number (float).
+What about `withholding_total_usd`? It is the sum of `tax_due` across all RSU grants that vested. This is also a real number (float).
+Wait, are there any other rows in the Summary sheet?
+No, the labels are exactly:
+- `overall_status` (value is `HIGH` or `NORMAL`)
+- `total_shares_vested` (value is integer)
+- `asc718_accrual_usd` (value is real number)
+- `withholding_total_usd` (value is real number)
+
+Let's double-check the exact labels and rows.
+The template description:
+`Summary,A column holds labels (overall_status, total_shares_vested, asc718_accrual_usd, withholding_total_usd); B column holds values. A1=overall_status, B1=close_status_token. Materiality threshold for status token: if asc718_accrual_usd >= 250000 then HIGH else NORMAL.`
+So we should write exactly these 4 rows.
+
+Wait! Let's check if the columns in the sheet must have headers or not.
+Does the `Summary` sheet have headers, or is it just the labels and values?
+The description says:
+\"A column holds labels (overall_status, total_shares_vested, asc718_accrual_usd, withholding_total_usd); B column holds values. A1=overall_status, B1=close_status_token.\"
+Wait! A1 is `overall_status`, and B1 is the token. This means there are NO headers for the Summary sheet! Row 1 is literally `overall_status` and the status token, Row 2 is `total_shares_vested` and the integer value, Row 3 is `asc718_accrual_usd` and the float value, Row 4 is `withholding_total_usd` and the float value.
+This is exactly 4 rows, with no headers!
+Let's make sure. If A1 = `overall_status`, then there is no header row. It starts right away on Row 1.
+Let's re-read the template description of other sheets:
+`Vesting Detail,grant_id|employee_id|rate_basis|shares_vested_this_quarter|cumulative_vested`
+Yes, these have headers!
+Let's double check all sheets in `equity_close_template.csv`:
+1. `Vesting Detail` (columns: `grant_id`, `employee_id`, `rate_basis`, `shares_vested_this_quarter`, `cumulative_vested`)
+2. `Forfeiture Roster` (columns: `grant_id`, `employee_id`, `event_type`, `event_date`, `shares_forfeited`)
+3. `Cap Table Delta` (columns: `employee_id`, `net_shares_vested_this_quarter`)
+4. `409A Event Register` (columns: `event_id`, `employee_id`, `event_type`, `event_date`)
+5. `RSU Withholding` (columns: `grant_id`, `employee_id`, `jurisdiction`, `shares_vested`, `fv_per_share`, `taxable_amount`, `tax_due`)
+6. `Summary` (Row 1: `overall_status` and close status token; Row 2: `total_shares_vested` and value; Row 3: `asc718_accrual_usd` and value; Row 4: `withholding_total_usd` and value).
+
+Let's check if we should write a python script to generate all sheets as pandas DataFrames, and then write them to an Excel file using `openpyxl` or `pandas.ExcelWriter`.",
+  "plan": "Write a python script to generate the sheets and inspect the results before final output.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > test9.py\nimport pandas as pd\nimport numpy as np\n\ngrants = pd.read_csv('data/grant_agreements.csv')\nschedules = pd.read_csv('data/vesting_schedules.csv')\nevents = pd.read_csv('data/event_log.csv')\nfv = pd.read_csv('data/grant_date_fair_value.csv')\nwithholding = pd.read_csv('data/withholding_assumptions.csv')\n\n# We will do a full calculation script and print some summary numbers\nEOF\npython3 test9.py\n",
+      "duration": 0.5
+    }
+  ]
+}

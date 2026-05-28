@@ -1,0 +1,41 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/process2.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+>
+> # Convert dates
+> claims['dispense_date_dt'] = pd.to_datetime(claims['dispense_date'])
+> register['eligibility_start_date_dt'] = pd.to_datetime(register['eligibility_start_date'])
+> register['eligibility_end_date_dt'] = pd.to_datetime(register['eligibility_end_date'])
+>
+> # Merge with register on patient_id
+> merged = claims.merge(register, on='patient_id', how='left')
+>
+> # Carve out set
+> carve_out_ids = set(carve_out['carve_out_program_id'])
+>
+> def get_status(row):
+>     if row['payer_program_id'] in carve_out_ids:
+>         return 'carve_out_excluded'
+>
+>     # check if patient register matches and date is in window
+>     if pd.notnull(row['eligibility_start_date_dt']):
+>         if row['dispense_date_dt'] >= row['eligibility_start_date_dt'] and row['dispense_date_dt'] <= row['eligibility_end_date_dt']:
+>             return 'eligible'
+>     return 'ineligible_patient'
+>
+> merged['eligibility_status'] = merged.apply(get_status, axis=1)
+>
+> print(merged['eligibility_status'].value_counts())
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/process2.py
+eligibility_status
+eligible              819
+ineligible_patient    261
+carve_out_excluded     20
+Name: count, dtype: int64
+root@96bb2ef8b6cf:~#

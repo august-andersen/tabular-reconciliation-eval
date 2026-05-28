@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait for standard output to display the content.",
+  "plan": "Wait 0.5s or press Enter to receive output.",
+  "commands": [
+    {
+      "keystrokes": "\n",
+      "duration": 0.5
+    }
+  ]
+}

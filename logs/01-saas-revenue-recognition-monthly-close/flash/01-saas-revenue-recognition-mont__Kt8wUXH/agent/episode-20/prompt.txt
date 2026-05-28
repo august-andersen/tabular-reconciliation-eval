@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; pd.set_option('display.max_colwidth', None); print(pd.read_csv('/root/data/recognition_rules.csv'))"
+  rule_id  ...                                                                                     notes
+0   RR-01  ...                                         Standard ASC-606 straight-line over contract term
+1   RR-02  ...  Recognition halts on pause_date; deferred balance held; no proration across pause window
+2   RR-03  ...                           Contract term does not extend; remaining recognition compressed
+3   RR-04  ...                                                  Prospective treatment; no catch-up entry
+4   RR-05  ...                                    Prospective treatment; recognize credit memo in period
+5   RR-06  ...                                               Flag to Exceptions sheet; close_status=Held
+
+[6 rows x 6 columns]
+root@38116bf68749:~#
+root@38116bf68749:~#

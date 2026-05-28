@@ -1,0 +1,47 @@
+{
+  "analysis": "This is extremely clear and helpful! Let's examine:
+For the terminated employees:
+- `G-1048` start=2024-05-01, cliff=12, shares=2000, term=2026-01-19.
+  - Prior vested (up to 2025-12-31): 791.654
+  - Hypothetical vested end (up to 2026-03-31): 916.652
+- `G-1126` start=2024-03-01, cliff=12, shares=20000, term=2026-01-22.
+  - Prior vested: 8749.8600
+  - Hypothetical vested end: 9999.8400
+- `G-1208` start=2024-09-01, cliff=12, shares=2000, term=2026-03-16.
+  - Prior vested: 833.3400
+  - Hypothetical vested end: 1000.0080
+- `G-1236` start=2025-03-01, cliff=0, shares=4000, term=2026-02-23.
+  - Prior vested: 600.0000 (wait, let's verify if `cliff_months=0` with `2025-03-01` start, rate_basis and rate. Let's see how much vests per month.)
+    Wait, `G-1236` is RSU, monthly_pct. Let's check G-1236's schedule.
+    In G-1236, let's check what the rate and basis are. It's RSU.
+    If `cliff_months=0`, does it start vesting immediately?
+    Month 1: 2025-04-01
+    Month 2: 2025-05-01
+    ...
+    Month 10: 2026-01-01 (Wait, is this prior to the quarter?)
+    Let's check `calculate_vesting` up to `2025-12-31` (which is Month 9 or Month 10?).
+    Let's check how many months have elapsed:
+    From `2025-03-01` to `2025-12-31`:
+    - 2025-04-01 (elapsed 1)
+    - 2025-05-01 (elapsed 2)
+    - 2025-06-01 (elapsed 3)
+    - 2025-07-01 (elapsed 4)
+    - 2025-08-01 (elapsed 5)
+    - 2025-09-01 (elapsed 6)
+    - 2025-10-01 (elapsed 7)
+    - 2025-11-01 (elapsed 8)
+    - 2025-12-01 (elapsed 9)
+    - 2026-01-01 is in the quarter.
+    So yes, up to `2025-12-31`, 9 months have elapsed.
+    Wait, let's check: if `cliff_months=0` and 9 months have elapsed, does 9 months of vesting occur?
+    Yes, 9 * monthly_rate.
+    For G-1236, `shares_granted` is 4000, and rate is 1.6667? Let's verify what the rate is.
+    `4000 * 1.6667 / 100 * 9 = 4000 * 0.016667 * 9 = 600.012`? Wait, let's print the actual row of `G-1236` to verify.",
+  "plan": "Write a python script to verify details of the 6 terminated employee grants.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"from test7 import df; print(df[df['grant_id'].isin(['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300'])])\"\n",
+      "duration": 0.5
+    }
+  ]
+}

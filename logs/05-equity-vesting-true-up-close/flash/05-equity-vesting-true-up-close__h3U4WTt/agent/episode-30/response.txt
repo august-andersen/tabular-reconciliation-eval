@@ -1,0 +1,10 @@
+{
+  "analysis": "I need to ensure no raw line break control characters are in the JSON fields.",
+  "plan": "Create check_summary.py to compute and print the Summary sheet values.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > check_summary.py\nimport pandas as pd\nfrom check_details import res_df, rsu_sheet\nfv = pd.read_csv('data/grant_date_fair_value.csv')\nmerged = pd.merge(res_df, fv, on='grant_id')\nmerged['accrual'] = merged['shares_vested_this_quarter'] * merged['fv_per_share']\nasc718_accrual_usd = merged['accrual'].sum()\ntotal_shares_vested = int(round(res_df['shares_vested_this_quarter'].sum()))\nwithholding_total_usd = rsu_sheet['tax_due'].sum()\nstatus_token = 'HIGH' if asc718_accrual_usd >= 250000.0 else 'NORMAL'\nprint('overall_status:', status_token)\nprint('total_shares_vested:', total_shares_vested)\nprint('asc718_accrual_usd:', asc718_accrual_usd)\nprint('withholding_total_usd:', withholding_total_usd)\nEOF\npython3 check_summary.py\n",
+      "duration": 1.0
+    }
+  ]
+}

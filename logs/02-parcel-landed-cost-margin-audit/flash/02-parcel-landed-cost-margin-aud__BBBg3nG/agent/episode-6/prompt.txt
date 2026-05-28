@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@cb66690a1767:~# python3 /tmp/inspect_data.py
+Unique countries: ['GB' 'AU' 'JP' 'DE' 'US' 'CA']
+Unique currencies: ['GBP' 'EUR' 'CAD']
+FX sample:
+    rate_date currency_code  usd_per_unit
+0  2025-04-01           GBP      1.276971
+1  2025-04-01           EUR      1.066251
+2  2025-04-01           CAD      0.728751
+3  2025-04-02           GBP      1.256161
+4  2025-04-02           EUR      1.101824
+root@cb66690a1767:~#
+root@cb66690a1767:~#

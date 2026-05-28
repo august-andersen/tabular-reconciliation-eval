@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; amends = pd.read_csv('/root/data/amendments.csv'); print(amends.groupby(['subscription_id', 'amendment_dat
+e']).filter(lambda x: len(x) > 1))"
+   amendment_id subscription_id amendment_type   old_arr    new_arr amendment_date
+2      AMD-0003       SUB-00366      downgrade  48055.87   38336.61     2024-11-23
+3      AMD-0004       SUB-00347        upgrade  81344.79   93952.51     2024-11-16
+7      AMD-0008       SUB-00303      downgrade  73834.70   66145.96     2024-11-17
+14     AMD-0015       SUB-00366        upgrade  48055.87   63111.25     2024-11-23
+37     AMD-0038       SUB-00303      downgrade  73834.70   58623.05     2024-11-17
+57     AMD-0058       SUB-00347        upgrade  81344.79  104820.85     2024-11-16
+root@38116bf68749:~#

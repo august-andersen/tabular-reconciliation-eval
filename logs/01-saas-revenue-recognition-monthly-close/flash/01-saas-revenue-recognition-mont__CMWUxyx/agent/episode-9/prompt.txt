@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > inspect_amendments.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> merged = amend.merge(sub, on='subscription_id', suffixes=('_amend', '_sub'))
+> paused_amends = merged[merged['pause_date'].notna()]
+> print(paused_amends[['subscription_id', 'amendment_id', 'amendment_type', 'amendment_date', 'pause_date', 'resume_date']])
+> EOF
+root@f575f3076f3e:~# python3 inspect_amendments.py
+   subscription_id amendment_id amendment_type amendment_date  pause_date resume_date
+3        SUB-00347     AMD-0004        upgrade     2024-11-16  2024-11-16  2024-11-19
+4        SUB-00380     AMD-0005        upgrade     2024-11-21  2024-11-18  2024-11-23
+7        SUB-00303     AMD-0008      downgrade     2024-11-17  2024-11-15  2024-11-22
+9        SUB-00017     AMD-0010        upgrade     2024-11-19  2024-11-16  2024-11-22
+37       SUB-00303     AMD-0038      downgrade     2024-11-17  2024-11-15  2024-11-22
+43       SUB-00058     AMD-0044        upgrade     2024-11-07  2024-11-06  2024-11-08
+46       SUB-00045     AMD-0047      downgrade     2024-11-06  2024-11-06  2024-11-08
+47       SUB-00380     AMD-0048      downgrade     2024-11-20  2024-11-18  2024-11-23
+49       SUB-00141     AMD-0050      downgrade     2024-11-15  2024-11-13  2024-11-17
+52       SUB-00378     AMD-0053        upgrade     2024-11-13  2024-11-12  2024-11-19
+56       SUB-00303     AMD-0057      downgrade     2024-11-16  2024-11-15  2024-11-22
+57       SUB-00347     AMD-0058        upgrade     2024-11-16  2024-11-16  2024-11-19
+

@@ -1,0 +1,14 @@
+{
+  "analysis": "Wait, it looks like the prompt didn't execute `ls -la /opt` yet, or the prompt didn't return. Let me hit `C-c` to clear the current line and execute a fresh command.",
+  "plan": "I will send a `C-c` to abort any stuck command and then run `ls -la` to check the root directory or run `ls -la /opt`.",
+  "commands": [
+    {
+      "keystrokes": "C-c",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /opt\n",
+      "duration": 0.5
+    }
+  ]
+}

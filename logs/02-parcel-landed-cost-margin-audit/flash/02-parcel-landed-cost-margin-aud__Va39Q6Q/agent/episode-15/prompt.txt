@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 3019 (char 3020) | Content preview: '{\n  "analysis": "The thresholds and duty rate are correctly loaded.\\nLet\'s check if the de-minimis t'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@66b764a95aae:~# ls -l /root/rebate_reconciliation.xlsx
+-rw-r--r-- 1 root root 41795 May 28 04:06 /root/rebate_reconciliation.xlsx
+root@66b764a95aae:~#

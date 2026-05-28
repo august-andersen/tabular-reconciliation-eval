@@ -1,0 +1,10 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected after JSON object
+
+New Terminal Output:
+
+root@71679224fdc5:~# python3 test5.py
+Number of unique grants: 380
+Number of unique employees in grants: 321
+root@71679224fdc5:~# python3 test5.py
+

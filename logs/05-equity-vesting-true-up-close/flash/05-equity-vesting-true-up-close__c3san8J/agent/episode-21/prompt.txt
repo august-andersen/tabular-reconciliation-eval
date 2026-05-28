@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# find / -name '*equity*' -o -name '*close*' -o -name '*workbook*' -o -name '*vesting*' 2>/dev/null | grep -v '/proc/' | grep -v '/sys/'
+/root/data/vesting_schedules.csv
+/root/data/reference/vesting_basis_codes.csv
+/root/data/reference/equity_close_template.csv
+/usr/local/lib/python3.12/dist-packages/openpyxl/packaging/__pycache__/workbook.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/openpyxl/packaging/workbook.py
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/__pycache__/workbook.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/workbook.py
+/usr/local/lib/python3.12/dist-packages/openpyxl/workbook
+/usr/local/lib/python3.12/dist-packages/openpyxl/workbook/__pycache__/workbook.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/openpyxl/workbook/workbook.py
+/usr/include/linux/close_range.h
+root@9f4ff8d4b796:~#

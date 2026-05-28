@@ -1,0 +1,113 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# cat << 'EOF' > /tmp/generate_sheets.py
+> import pandas as pd
+> import numpy as np
+>
+> # Load files
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+ > config = pd.read_csv('/root/data/landed_cost_config.csv')
+sheet2.to_excel(writer, sheet_name='SKUMargin', index=Fals> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+>
+in> # Map thresholds
+> thresholds = {}
+> for idx, row in config.iterrows():
+>     key = row['config_key']
+>     val = row['config_value']
+>     if key.startswith('deminimis_'):
+>         country = key.split('_')[1]
+>         thresholds[country] = float(val)
+>
+> duty_rate = float(config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0])
+>
+> # Sheet 1: ParcelLanded
+> parcel_df = parcels.copy()
+> parcel_df['billable_weight_kg'] = np.maximum(parcel_df['actual_weight_kg'], parcel_df['dim_weight_kg'])
+> parcel_df['deminimis_threshold_usd'] = parcel_df['destination_country'].map(thresholds)
+> parcel_df['is_deminimis_exempt'] = parcel_df['declared_value_usd'] < parcel_df['deminimis_threshold_usd']
+> parcel_df['duty_usd'] = np.where(parcel_df['is_deminimis_exempt'], 0.0, parcel_df['declared_value_usd'] * duty_rate)
+>
+> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum()
+> parcel_df['surcharge_usd'] = parcel_df['parcel_id'].map(surcharge_sum).fillna(0.0)
+> parcel_df['total_landed_cost_usd'] = parcel_df['declared_value_usd'] + parcel_df['duty_usd'] + parcel_df['surcharge_usd']
+>
+> sheet1_cols = [
+>     'parcel_id', 'shipment_date', 'destination_country', 'carrier', 'declared_value_usd',
+>     'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_landed_cost_usd', 'is_deminimis_exempt'
+> ]
+> sheet1 = parcel_df[sheet1_cols].copy()
+>
+> # Sheet 2: SKUMargin
+> line_df = lines.copy()
+> line_df['line_value'] = line_df['quantity'] * line_df['unit_cost_usd']
+> parcel_total_val = line_df.groupby('parcel_id')['line_value'].sum().reset_index(name='parcel_total_value')
+> line_df = line_df.merge(parcel_total_val, on='parcel_id', how='left')
+> line_df = line_df.merge(parcel_df[['parcel_id', 'total_landed_cost_usd']], on='parcel_id', how='left')
+>
+> num_lines = line_df.groupby('parcel_id')['line_id'].transform('count')
+> line_df['allocated_landed_cost_usd'] = np.where(
+>     line_df['parcel_total_value'] == 0,
+>     line_df['total_landed_cost_usd'] / num_lines,
+>     line_df['total_landed_cost_usd'] * (line_df['line_value'] / line_df['parcel_total_value'])
+> )
+>
+> line_df['net_margin_usd'] = (line_df['sale_price_usd'] - line_df['unit_cost_usd']) * line_df['quantity'] - line_df['allocated_landed_cost_usd']
+> line_df['margin_pct'] = np.where(
+>     line_df['sale_price_usd'] * line_df['quantity'] == 0,
+>     0.0,
+>     line_df['net_margin_usd'] / (line_df['sale_price_usd'] * line_df['quantity'])
+> )
+>
+> sheet2_cols = [
+>     'line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd',
+>     'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct'
+> ]
+> sheet2 = line_df[sheet2_cols].copy()
+>
+> # Sheet 3: DeMinimisExempt
+> sheet3 = parcel_df[parcel_df['is_deminimis_exempt'] == True][[
+>     'parcel_id', 'destination_country', 'declared_value_usd', 'deminimis_threshold_usd'
+> ]].copy()
+>
+> # Sheet 4: Summary
+> total_parcels = len(sheet1)
+> total_sku_lines = len(sheet2)
+> exempt_parcel_count = len(sheet3)
+> total_duty_usd = sheet1['duty_usd'].sum()
+> total_surcharge_usd = sheet1['surcharge_usd'].sum()
+> total_landed_cost_usd = sheet1['total_landed_cost_usd'].sum()
+> total_net_margin_usd = sheet2['net_margin_usd'].sum()
+> sum_sale_value = (sheet2['sale_price_usd'] * sheet2['quantity']).sum()
+> overall_margin_pct = total_net_margin_usd / sum_sale_value if sum_sale_value != 0 else 0.0
+>
+> summary_data = {
+>     'metric': [
+>         'total_parcels', 'total_sku_lines', 'exempt_parcel_count', 'total_duty_usd',
+>         'total_surcharge_usd', 'total_landed_cost_usd', 'total_net_margin_usd', 'overall_margin_pct'
+>     ],
+>     'value': [
+>         float(total_parcels),
+>         float(total_sku_lines),
+>         float(exempt_parcel_count),
+>         float(total_duty_usd),
+>         float(total_surcharge_usd),
+>         float(total_landed_cost_usd),
+>         float(total_net_margin_usd),
+>         float(overall_margin_pct)
+>     ]
+> }
+> sheet4 = pd.DataFrame(summary_data)
+>
+> # Write to Excel
+> with pd.ExcelWriter('/root/landed_cost_audit.xlsx', engine='openpyxl') as writer:
+>     sheet1.to_excel(writer, sheet_name='ParcelLanded', index=False)
+>     sheet2.to_excel(writer, sheet_name='SKUMargin', index=False)
+>     sheet3.to_excel(writer, sheet_name='DeMinimisExempt', index=False)
+>     sheet4.to_excel(writer, sheet_name='Summary', index=False)
+>
+> print("Workbook generated successfully!")
+> EOF
+root@1aa3286d6b36:~# python3 /tmp/generate_sheets.py
+Workbook generated successfully!
+root@1aa3286d6b36:~#

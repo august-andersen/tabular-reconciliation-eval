@@ -1,0 +1,10 @@
+{
+  "analysis": "My previous JSON had newline characters in the analysis again. I am keeping it strictly on one line. Let's run the query to see multi-amended subscriptions.",
+  "plan": "Print multi-amended subscriptions.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; amends = pd.read_csv('/root/data/amendments.csv'); vc = amends['subscription_id'].value_counts(); print(amends[amends['subscription_id'].isin(vc[vc > 1].index)].sort_values(['subscription_id', 'amendment_date']))\"\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# rm explore.py inspect_data.py test_parcel_landed.py test_sku_margin.py test_summary.py verify_workbook.py generate_workbook.py
+root@f5eb24cbe8aa:~#

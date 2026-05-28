@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 6 column 1366 (char 5473) | Content preview: '{\n  "analysis": "No test script is on the machine. This confirms the grading is completely external,'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,302 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 28,
+            "passed": 0,
+            "failed": 28,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779937592.21456,
+            "stop": 1779937593.1430814
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestWorkbookStructure::test_workbook_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0028680010000101674,
+                "start": 1779937592.699706,
+                "stop": 1779937592.769706,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestWorkbookStructure object at 0xffff80eb7e60>\n\n    def test_workbook_exists(self):\n>       assert WORKBOOK.exists(), f\"Output file not found: {WORKBOOK}\"\nE       AssertionError: Output file not found: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:120: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestWorkbookStructure::test_sheet_names_ordered",
+                "status": "failed",
+                "duration": 0.0009123740000092084,
+                "start": 1779937592.7700598,
+                "stop": 1779937592.7870562,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_required_columns",
+                "status": "failed",
+                "duration": 0.0006399990000005573,
+                "start": 1779937592.7874699,
+                "stop": 1779937592.8020203,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_row_count",
+                "status": "failed",
+                "duration": 0.0007799580000096284,
+                "start": 1779937592.8030322,
+                "stop": 1779937592.8130176,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_total_landed_cost_per_parcel",
+                "status": "failed",
+                "duration": 0.0011905420000033473,
+                "start": 1779937592.8135896,
+                "stop": 1779937592.820006,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_sum_total_landed_cost",
+                "status": "failed",
+                "duration": 0.0006806669999974702,
+                "start": 1779937592.8209708,
+                "stop": 1779937592.8282197,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_sum_duty_usd",
+                "status": "failed",
+                "duration": 0.0016557500000118353,
+                "start": 1779937592.829025,
+                "stop": 1779937592.8415506,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_sum_surcharge_usd",
+                "status": "failed",
+                "duration": 0.0019300000000015416,
+                "start": 1779937592.8418927,
+                "stop": 1779937592.853935,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_per_row_billable_weight",
+                "status": "failed",
+                "duration": 0.0011390420000054746,
+                "start": 1779937592.8549368,
+                "stop": 1779937592.8670394,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_per_row_is_deminimis_exempt",
+                "status": "failed",
+                "duration": 0.0007248750000030668,
+                "start": 1779937592.867777,
+                "stop": 1779937592.880825,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_per_row_duty_usd",
+                "status": "failed",
+                "duration": 0.0009170409999796902,
+                "start": 1779937592.8812912,
+                "stop": 1779937592.8929067,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_required_columns",
+                "status": "failed",
+                "duration": 0.0004915840000023763,
+                "start": 1779937592.893711,
+                "stop": 1779937592.9035013,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_row_count",
+                "status": "failed",
+                "duration": 0.0005275000000040109,
+                "start": 1779937592.9045238,
+                "stop": 1779937592.9105375,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_total_net_margin",
+                "status": "failed",
+                "duration": 0.007022666000011668,
+                "start": 1779937592.9108193,
+                "stop": 1779937592.9256678,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_per_line_net_margin",
+                "status": "failed",
+                "duration": 0.0006153750000095215,
+                "start": 1779937592.9259999,
+                "stop": 1779937592.9366982,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_per_line_allocated_landed_cost",
+                "status": "failed",
+                "duration": 0.0010720419999898922,
+                "start": 1779937592.9370537,
+                "stop": 1779937592.9515972,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_per_line_margin_pct",
+                "status": "failed",
+                "duration": 0.0005465840000056232,
+                "start": 1779937592.9518678,
+                "stop": 1779937592.964753,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestDeMinimisExempt::test_required_columns",
+                "status": "failed",
+                "duration": 0.001195249999994985,
+                "start": 1779937592.9659154,
+                "stop": 1779937592.9822438,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestDeMinimisExempt::test_exempt_parcel_set",
+                "status": "failed",
+                "duration": 0.001526499000007675,
+                "start": 1779937592.9828746,
+                "stop": 1779937592.9946039,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestDeMinimisExempt::test_deminimis_threshold_value",
+                "status": "failed",
+                "duration": 0.0008679999999969823,
+                "start": 1779937592.99533,
+                "stop": 1779937593.0124106,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_required_columns",
+                "status": "failed",
+                "duration": 0.0006012079999919706,
+                "start": 1779937593.0131202,
+                "stop": 1779937593.019288,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_required_metrics_present",
+                "status": "failed",
+                "duration": 0.0007703750000018772,
+                "start": 1779937593.0195456,
+                "stop": 1779937593.0288382,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_total_parcels",
+                "status": "failed",
+                "duration": 0.007601624999992396,
+                "start": 1779937593.0315814,
+                "stop": 1779937593.0591125,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_exempt_parcel_count",
+                "status": "failed",
+                "duration": 0.001758332999997947,
+                "start": 1779937593.0597303,
+                "stop": 1779937593.074768,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_total_landed_cost_usd",
+                "status": "failed",
+                "duration": 0.0023808759999894846,
+                "start": 1779937593.0756629,
+                "stop": 1779937593.08736,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_total_net_margin_usd",
+                "status": "failed",
+                "duration": 0.0012868749999910278,
+                "start": 1779937593.088573,
+                "stop": 1779937593.1023526,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_overall_margin_pct",
+                "status": "failed",
+                "duration": 0.0011986670000112554,
+                "start": 1779937593.1028252,
+                "stop": 1779937593.1157472,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_metric_row_order",
+                "status": "failed",
+                "duration": 0.0017331250000012233,
+                "start": 1779937593.1165254,
+                "stop": 1779937593.1429713,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def workbook_sheets():\n>       assert WORKBOOK.exists(), f\"Missing output workbook: {WORKBOOK}\"\nE       AssertionError: Missing output workbook: /root/landed_cost_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/landed_cost_audit.xlsx').exists\n\n/tests/test_outputs.py:107: AssertionError"
+            }
+        ]
+    }
+}

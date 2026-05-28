@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; bill = pd.read_csv('/root/data/billing_events.csv'); print(bill[bill['subscription_id'] == 'SUB-00366'])"
+

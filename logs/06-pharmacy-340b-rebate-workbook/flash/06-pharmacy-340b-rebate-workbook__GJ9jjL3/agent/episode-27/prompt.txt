@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import openpyxl
+> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+> ws = wb['NDC Rebate Detail']
+> print('Headers:', [cell.value for cell in ws[1]])
+> print('Row 2:', [cell.value for cell in ws[2]], [type(cell.value) for cell in ws[2]])
+> "
+Headers: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+Row 2: ['NDC-10000', 45, 4246, 42927.06] [<class 'str'>, <class 'int'>, <class 'int'>, <class 'float'>]
+root@66b764a95aae:~#

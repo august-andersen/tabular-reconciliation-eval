@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "
+> import pandas as pd
+> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+> man = pd.read_csv('/root/data/shipment_manifests.csv')
+> print('inv service codes:', inv['service_code'].unique())
+> print('man service codes:', man['service_code'].unique())
+> "
+inv service codes: ['EXPRESS' 'OVERNIGHT' 'LTL' 'FREIGHT' 'GROUND']
+man service codes: ['EXPRESS' 'OVERNIGHT' 'LTL' 'FREIGHT' 'GROUND']
+root@ff997fef558b:~#

@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# python3 -c "import openpyxl; print('openpyxl installed')"
+openpyxl installed
+root@96bb2ef8b6cf:~#

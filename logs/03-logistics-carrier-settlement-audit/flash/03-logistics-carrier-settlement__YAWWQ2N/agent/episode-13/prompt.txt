@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 6 column 2500 (char 8846) | Content preview: '{\n  "analysis": "The accessorial catalog is mapped correctly.\\nLet\'s write a python function to comp'...
+
+Please fix these issues and provide a proper JSON response.

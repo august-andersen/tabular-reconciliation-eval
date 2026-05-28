@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cut -d',' -f2 /root/data/fx_rates.csv | sort | uniq
+CAD
+EUR
+GBP
+currency_code
+root@cb66690a1767:~#

@@ -1,0 +1,14 @@
+{
+  "analysis": "I need to read the contents of `/root/data/reference/vesting_basis_codes.csv` and `/root/data/reference/equity_close_template.csv` to understand the basis codes and the required output sheet structure.",
+  "plan": "I will display the reference CSV files using cat.",
+  "commands": [
+    {
+      "keystrokes": "cat /root/data/reference/vesting_basis_codes.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /root/data/reference/equity_close_template.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

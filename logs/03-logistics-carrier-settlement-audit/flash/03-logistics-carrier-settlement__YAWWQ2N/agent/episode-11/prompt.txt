@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# python3 -c "
+> import pandas as pd
+> shipments = pd.read_csv('/root/data/shipment_manifests.csv')
+> print(shipments['base_charge'].apply(lambda x: len(str(x).split('.')[1]) if '.' in str(x) else 0).max())
+> "
+2
+root@d0d1a4eac83d:~#

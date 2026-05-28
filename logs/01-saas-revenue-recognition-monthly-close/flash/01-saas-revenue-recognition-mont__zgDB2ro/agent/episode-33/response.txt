@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, let's wait a second to make sure the script runs and output is complete.",
+  "plan": "I will send a newline to catch the terminal output.",
+  "commands": [
+    {
+      "keystrokes": "\n",
+      "duration": 1.0
+    }
+  ]
+}

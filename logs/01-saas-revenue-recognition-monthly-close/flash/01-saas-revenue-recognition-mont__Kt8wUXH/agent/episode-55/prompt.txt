@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 37 (char 38) | Content preview: '{\n  "analysis": "This is very helpful!\nThe sum of credits is -283,345.42. The sum of refunds is -79,'...
+
+Please fix these issues and provide a proper JSON response.

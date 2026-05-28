@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 68 (char 69) | Content preview: '{\n  "analysis": "Excellent! The countries are GB, AU, JP, DE, US, CA.\nThe currencies in fx_rates are'...
+
+Please fix these issues and provide a proper JSON response.

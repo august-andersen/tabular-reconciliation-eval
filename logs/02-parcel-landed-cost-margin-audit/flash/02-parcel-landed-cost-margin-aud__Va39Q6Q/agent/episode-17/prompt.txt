@@ -1,0 +1,82 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# cat << 'EOF' > /tmp/check_exempt.py
+> import pandas as pd
+>
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> fx_rates = pd.read_csv('/root/data/fx_rates.csv')
+>
+> # Method 1: Direct comparison
+> thresholds = {}
+> for idx, row in config.iterrows():
+>     key = row['config_key']
+>     val = row['config_value']
+>     if key.startswith('deminimis_'):
+>         country = key.split('_')[1]
+>         thresholds[country] = float(val)
+>
+> parcels['threshold_direct'] = parcels['destination_country'].map(thresholds)
+> parcels['exempt_direct'] = parcels['declared_value_usd'] < parcels['threshold_direct']
+>
+> # Method 2: Convert using FX rates for GB, DE, CA
+> country_to_currency = {
+>     'US': 'USD',
+>     'GB': 'GBP',
+>     'DE': 'EUR',
+>     'CA': 'CAD',
+>     'AU': 'AUD',
+>     'JP': 'JPY'
+> }
+>
+> fx_dict = {}
+> for idx, row in fx_rates.iterrows():
+>     fx_dict[(row['rate_date'], row['currency_code'])] = row['usd_per_unit']
+>
+> def get_threshold_converted(row):
+>     country = row['destination_country']
+>     date = row['shipment_date']
+>     local_thresh = thresholds.get(country, 0.0)
+>     currency = country_to_currency.get(country)
+>     if currency == 'USD':
+>         return local_thresh
+>     elif (date, currency) in fx_dict:
+>         rate = fx_dict[(date, currency)]
+>         return local_thresh * rate
+>     else:
+>         return local_thresh
+>
+> parcels['threshold_converted'] = parcels.apply(get_threshold_converted, axis=1)
+> parcels['exempt_converted'] = parcels['declared_value_usd'] < parcels['threshold_converted']
+>
+> print("Direct comparison exempt counts by country:")
+> print(parcels.groupby('destination_country')['exempt_direct'].sum())
+> print("Total direct exempt:", parcels['exempt_direct'].sum())
+>
+> print("\nConverted comparison exempt counts by country:")
+> print(parcels.groupby('destination_country')['exempt_converted'].sum())
+> print("Total converted exempt:", parcels['exempt_converted'].sum())
+> EOF
+root@1aa3286d6b36:~# python3 /tmp/check_exempt.py
+Direct comparison exempt counts by country:
+destination_country
+AU     94
+CA      1
+DE     13
+GB      9
+JP    127
+US     83
+Name: exempt_direct, dtype: int64
+Total direct exempt: 327
+
+Converted comparison exempt counts by country:
+destination_country
+AU     94
+CA      0
+DE     13
+GB     13
+JP    127
+US     83
+Name: exempt_converted, dtype: int64
+Total converted exempt: 330
+root@1aa3286d6b36:~#

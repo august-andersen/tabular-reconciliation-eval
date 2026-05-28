@@ -1,0 +1,41 @@
+New Terminal Output:
+root@38116bf68749:~# ls -la /root
+total 60
+drwx------ 1 root root 4096 May 28 03:08 .
+drwxr-xr-x 1 root root 4096 May 28 03:08 ..
+drwxr-xr-x 3 root root 4096 May 27 13:09 .agents
+-rw-r--r-- 1 root root 3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root 4096 May 27 00:04 .cache
+drwxr-xr-x 3 root root 4096 May 27 13:09 .claude
+drwxr-xr-x 3 root root 4096 May 27 13:09 .codex
+drwxr-xr-x 3 root root 4096 May 28 03:08 .config
+drwxr-xr-x 3 root root 4096 May 27 13:09 .factory
+drwxr-xr-x 3 root root 4096 May 27 13:09 .gemini
+drwxr-xr-x 3 root root 4096 May 27 13:09 .github
+drwxr-xr-x 3 root root 4096 May 27 13:09 .goose
+drwxr-xr-x 3 root root 4096 May 27 13:09 .opencode
+-rw-r--r-- 1 root root  161 Apr 22  2024 .profile
+drwxr-xr-x 2 root root 4096 May 27 13:09 data
+root@38116bf68749:~# ls -la /root/data
+total 116
+drwxr-xr-x 2 root root  4096 May 27 13:09 .
+drwx------ 1 root root  4096 May 28 03:08 ..
+-rw-r--r-- 1 root root  3568 May 27 13:09 amendments.csv
+-rw-r--r-- 1 root root 58516 May 27 13:09 billing_events.csv
+-rw-r--r-- 1 root root   115 May 27 13:09 chart_of_accounts.csv
+-rw-r--r-- 1 root root  7900 May 27 13:09 deferred_balance_opening.csv
+-rw-r--r-- 1 root root  1182 May 27 13:09 recognition_rules.csv
+-rw-r--r-- 1 root root 27244 May 27 13:09 subscriptions.csv
+root@38116bf68749:~#
+
+
+
+
+
+
+
+
+
+
+
+

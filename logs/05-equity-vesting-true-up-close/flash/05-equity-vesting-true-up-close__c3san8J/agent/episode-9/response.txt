@@ -1,0 +1,10 @@
+{
+  "analysis": "This is extremely helpful and simplifies things! Every single vesting_start date is on the 1st of the month. Since they are all on the 1st of the month, the vesting dates (or monthly anniversaries) are also always on the 1st of each month. Let's verify if that is true and how it affects the math.",
+  "plan": "Now, let's understand how vesting accrues. Let's see how much vests each month.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs.head(10))\"\n",
+      "duration": 0.5
+    }
+  ]
+}

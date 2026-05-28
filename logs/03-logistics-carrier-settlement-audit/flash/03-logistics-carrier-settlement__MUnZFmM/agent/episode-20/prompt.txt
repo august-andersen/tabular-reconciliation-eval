@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@619b2352883f:~# cat << 'EOF' > verify_output.py
+> import openpyxl
+>
+> wb = openpyxl.load_workbook('/root/carrier_settlement_audit.xlsx')
+> print('Sheets:', wb.sheetnames)
+>
+> for sname in wb.sheetnames:
+>     ws = wb[sname]
+>     headers = [cell.value for cell in ws[1]]
+>     row_count = ws.max_row
+>     col_count = ws.max_column
+>     print(f'Sheet {sname}: {row_count} rows, {col_count} cols. Headers: {headers}')
+>     # print first data row
+>     if row_count > 1:
+>         first_row = [cell.value for cell in ws[2]]
+>         print(f'  First data row: {first_row}')
+>
+> EOF
+root@619b2352883f:~# python3 verify_output.py
+Sheets: ['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown']
+Sheet CarrierSummary: 11 rows, 6 cols. Headers: ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']
+  First data row: ['C001', 'Apex Freight', 51, 95365.59, 95366.27, -0.68]
+Sheet InvoiceDetail: 501 rows, 10 cols. Headers: ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_
+total', 'total_payable', 'variance', 'status']
+  First data row: ['INV-0001', 'C001', 'EXPRESS', 1085.79, 969.46, 116.3352, 0, 1085.8, -0.01, 'SETTLED']
+Sheet Variances: 126 rows, 5 cols. Headers: ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+  First data row: ['INV-0003', 'C007', 2563.96, 2563.71, 0.25]
+Sheet AccessorialBreakdown: 9 rows, 4 cols. Headers: ['accessorial_code', 'description', 'line_count', 'total_charged']
+  First data row: ['AC-01', 'Residential Delivery', 40, 170.4]
+root@619b2352883f:~#

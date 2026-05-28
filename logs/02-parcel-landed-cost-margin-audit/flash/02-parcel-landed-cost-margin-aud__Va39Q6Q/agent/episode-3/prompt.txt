@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 -c "import pandas; import openpyxl; print('Pandas and Openpyxl are installed')"
+Pandas and Openpyxl are installed
+root@1aa3286d6b36:~# cat /root/data/landed_cost_config.csv
+config_key,config_value
+deminimis_US,800.0
+deminimis_GB,135.0
+deminimis_DE,150.0
+deminimis_CA,20.0
+deminimis_AU,1000.0
+deminimis_JP,10000.0
+dimfactor_DHL,5000.0
+dimfactor_FedEx,5000.0
+dimfactor_UPS,6000.0
+dimfactor_PostNL,4000.0
+duty_rate_default,0.08
+root@1aa3286d6b36:~#

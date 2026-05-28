@@ -1,0 +1,50 @@
+New Terminal Output:
+
+root@ff997fef558b:~# cat << 'EOF' > /root/verify_sheets.py
+> import openpyxl
+> import pandas as pd
+>
+> wb = openpyxl.load_workbook('/root/carrier_settlement_audit.xlsx')
+> sheet_names = wb.sheetnames
+> print("Sheet Names:", sheet_names)
+> assert sheet_names == ['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown'], "Sheet names or order are incorrect!"
+>
+> # Helper to verify column types and print some info
+> def verify_sheet(sheet_name, expected_cols):
+>     print(f"\n--- Checking Sheet: {sheet_name} ---")
+>     df = pd.read_excel('/root/carrier_settlement_audit.xlsx', sheet_name=sheet_name)
+>     print("Columns:", list(df.columns))
+>     assert list(df.columns) == expected_cols, f"Columns do not match expected: {expected_cols}"
+>
+>     # Check row 1 starts with headers (pandas read_excel does this by default if headers are in row 1)
+>     # Check numerical columns are indeed numerical
+>     # Load sheet cells directly to verify cell value types
+>     ws = wb[sheet_name]
+>     # Verify row 1 contains expected column names
+>     row1_vals = [cell.value for cell in ws[1]]
+>     print("Row 1 cells:", row1_vals)
+>     assert row1_vals == expected_cols, f"Row 1 cells do not match expected columns!"
+>
+>     # Check data cell types for some rows
+>     numeric_types = (int, float)
+>     for row_idx in range(2, min(5, ws.max_row + 1)):
+>         row_vals = [cell.value for cell in ws[row_idx]]
+>         print(f"Row {row_idx} cell values:", row_vals)
+>         # Let's check cell types
+>         types = [type(cell.value) for cell in ws[row_idx]]
+>         print(f"Row {row_idx} cell types: ", types)
+>
+>     print("Data shape:", df.shape)
+>     print(df.head(3))
+>     print(df.tail(3))
+>
+> verify_sheet('CarrierSummary', ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance'])
+> verify_sheet('InvoiceDetail', ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_pa
+yable', 'variance', 'status'])
+> verify_sheet('Variances', ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance'])
+> verify_sheet('AccessorialBreakdown', ['accessorial_code', 'description', 'line_count', 'total_charged'])
+>
+> print("\nAll sheets verified successfully! No issues found.")
+> EOF
+root@ff997fef558b:~# python3 /root/verify_sheets.py
+

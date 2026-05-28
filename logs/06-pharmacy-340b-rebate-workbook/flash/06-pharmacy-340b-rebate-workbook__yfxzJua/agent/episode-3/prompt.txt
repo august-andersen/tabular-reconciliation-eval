@@ -1,0 +1,27 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat /root/data/reference/disposition_codes.csv
+eligibility_status_token,definition
+eligible,"Patient on register within window, payer not in carve-out scope."
+ineligible_patient,Patient not on register or dispense_date outside patient window.
+carve_out_excluded,Payer program id falls inside the carve-out list scope.
+root@96bb2ef8b6cf:~# cat /root/data/reference/output_layout_hint.csv
+sheet_order,sheet_name,header_row_sample
+1,Claim Eligibility,"claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status"
+2,NDC Rebate Detail,"ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd"
+3,Duplicate Discount Exceptions,"claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name"
+4,Wholesaler Reconciliation,"metric,value"
+root@96bb2ef8b6cf:~# cat /root/data/medicaid_carve_out_list.csv
+carve_out_program_id,plan_name,applies_when
+MED-MC-200,Statewide Medicaid Managed Care - Coastal,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer p
+rograms.
+MED-MC-201,Statewide Medicaid Managed Care - Inland,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer pr
+ograms.
+MED-MC-202,Northern Region Medicaid HMO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-203,Eastern Region Medicaid HMO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-204,Pediatric Medicaid Plus,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-205,Dual Eligible Medicaid MCO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+root@96bb2ef8b6cf:~#
+
+
+

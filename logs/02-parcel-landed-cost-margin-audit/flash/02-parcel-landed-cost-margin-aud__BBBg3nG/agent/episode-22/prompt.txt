@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/calculate_all.py
+> import pandas as pd
+> import numpy as np
+>
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+>
+> print("Loaded files successfully.")
+> EOF
+root@cb66690a1767:~# python3 /tmp/calculate_all.py
+Loaded files successfully.
+root@cb66690a1767:~#

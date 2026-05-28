@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 102 (char 103) | Content preview: '{\n  "analysis": "Let\'s read the task description again to make sure we understand all rules complete'...
+
+Please fix these issues and provide a proper JSON response.

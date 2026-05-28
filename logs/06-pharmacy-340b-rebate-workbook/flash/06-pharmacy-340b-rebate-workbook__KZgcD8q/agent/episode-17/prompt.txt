@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# find / -type f -name "*.py" -not -path "/tmp/*" -not -path "/usr/*" 2>/dev/null || true
+/etc/python3.12/sitecustomize.py
+root@d91c1d8b6b96:~#

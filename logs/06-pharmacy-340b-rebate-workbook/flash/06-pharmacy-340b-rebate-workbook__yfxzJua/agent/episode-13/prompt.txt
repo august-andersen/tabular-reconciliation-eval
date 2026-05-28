@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/process4.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+>
+> # Join exceptions
+> exceptions = claims[claims['payer_program_id'].isin(carve_out['carve_out_program_id'])]
+> print("Exception claims count:", len(exceptions))
+> print("Exception columns before merge:", exceptions.columns.tolist())
+>
+> # Merge with carve_out
+> exceptions_merged = exceptions.merge(carve_out, left_on='payer_program_id', right_on='carve_out_program_id', how='left')
+> print("Merged exceptions shape:", exceptions_merged.shape)
+> print(exceptions_merged[['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']].head())
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/process4.py
+Exception claims count: 20
+Exception columns before merge: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'prescriber_id', 'payer_program_id', 'contract_pharmacy_flag', 'dispensed_qty
+', 'ingredient_cost_usd']
+Merged exceptions shape: (20, 12)
+         claim_id patient_id payer_program_id carve_out_program_id                                  plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+2  CLM-2026040019     P-1151       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+3  CLM-2026040017     P-1100       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+4  CLM-2026040002     P-1004       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+

@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# python3 sim_revrec.py
+Total recognized: 2003165.593369863
+Exceptions count: 8
+root@f575f3076f3e:~# python3 sim_revrec.py
+

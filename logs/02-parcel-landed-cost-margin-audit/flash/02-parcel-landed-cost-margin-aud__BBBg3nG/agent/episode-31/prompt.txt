@@ -1,0 +1,135 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/generate_audit.py
+> import pandas as pd
+> import numpy as np
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> cfg_dict = dict(zip(config['config_key'], config['config_value']))
+> fx_lookup = {}
+> for idx, row in fx.iterrows():
+>     fx_lookup[(row['rate_date'], row['currency_code'])] = row['usd_per_unit']
+> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum().to_dict()
+> country_currency = {'US': 'USD', 'GB': 'GBP', 'DE': 'EUR', 'CA': 'CAD', 'AU': 'AUD', 'JP': 'JPY'}
+> parcel_landed_rows = []
+> deminimis_exempt_rows = []
+   ('total_surcharge_usd', total_surcharge_usd),
+    ('total_landed_cost_usd', total_landed_cost_usd),
+    ('total_net_margin_usd', total_net_margin_usd),
+    ('overall_margin_pct', overall_margin_pct)
+]
+summary_df = pd.DataFrame(summary_data, columns=['metric', 'value'])
+with pd.ExcelWriter('/root/landed_cost_audit.xlsx', engine='openpyxl') as writer:
+    parcel_landed_df.to_excel(writer, sheet_name='ParcelLanded', index=False)
+    sku_margin_df.to_excel(writer, sheet_name='SKUMargin', index=False)
+    deminimis_exempt_df.to_excel(writer, sheet_name='DeMinimisExempt', index=False)
+    summary_df.to_excel(writer, sheet_name='Summary', index=False)
+print("Generated landed_cost_audit.xlsx successfully.")
+EOF
+pyth> for idx, row in parcels.iterrows():
+>     pid = row['parcel_id']
+>     date = row['shipment_date']
+>     cty = row['destination_country']
+>     carrier = row['carrier']
+>     declared_val = row['declared_value_usd']
+>     act_wt = row['actual_weight_kg']
+>     dim_wt = row['dim_weight_kg']
+>     billable_wt = max(act_wt, dim_wt)
+>     surcharge = surcharge_sum.get(pid, 0.0)
+>     key = f"deminimis_{cty}"
+>     threshold_local = cfg_dict[key]
+>     curr = country_currency[cty]
+>     if curr in ['GBP', 'EUR', 'CAD']:
+>         rate = fx_lookup[(date, curr)]
+>         threshold_usd = threshold_local * rate
+>     else:
+>         threshold_usd = threshold_local
+>     is_exempt = declared_val < threshold_usd
+>     if is_exempt:
+>         duty = 0.0
+>     else:
+>         duty = declared_val * cfg_dict['duty_rate_default']
+>     total_landed = declared_val + duty + surcharge
+>     parcel_landed_rows.append({
+>         'parcel_id': pid,
+>         'shipment_date': date,
+>         'destination_country': cty,
+>         'carrier': carrier,
+>         'declared_value_usd': declared_val,
+>         'billable_weight_kg': billable_wt,
+>         'duty_usd': duty,
+>         'surcharge_usd': surcharge,
+>         'total_landed_cost_usd': total_landed,
+>         'is_deminimis_exempt': is_exempt
+>     })
+>     if is_exempt:
+>         deminimis_exempt_rows.append({
+>             'parcel_id': pid,
+>             'destination_country': cty,
+>             'declared_value_usd': declared_val,
+>             'deminimis_threshold_usd': threshold_usd
+>         })
+> parcel_landed_df = pd.DataFrame(parcel_landed_rows)
+> deminimis_exempt_df = pd.DataFrame(deminimis_exempt_rows)
+> lines['line_cost'] = lines['unit_cost_usd'] * lines['quantity']
+> parcel_total_costs = lines.groupby('parcel_id')['line_cost'].sum().to_dict()
+> parcel_landed_lookup = dict(zip(parcel_landed_df['parcel_id'], parcel_landed_df['total_landed_cost_usd']))
+> sku_margin_rows = []
+> for idx, row in lines.iterrows():
+>     lid = row['line_id']
+>     pid = row['parcel_id']
+>     sku = row['sku']
+>     qty = row['quantity']
+>     uc = row['unit_cost_usd']
+>     sp = row['sale_price_usd']
+>     lc = row['line_cost']
+>     parcel_total_cost = parcel_total_costs[pid]
+>     total_landed = parcel_landed_lookup[pid]
+>     allocated_landed = total_landed * (lc / parcel_total_cost)
+>     net_margin = (sp - uc) * qty - allocated_landed
+>     margin_pct = net_margin / (sp * qty)
+>     sku_margin_rows.append({
+>         'line_id': lid,
+>         'parcel_id': pid,
+>         'sku': sku,
+>         'quantity': qty,
+>         'unit_cost_usd': uc,
+>         'sale_price_usd': sp,
+>         'allocated_landed_cost_usd': allocated_landed,
+>         'net_margin_usd': net_margin,
+>         'margin_pct': margin_pct
+>     })
+> sku_margin_df = pd.DataFrame(sku_margin_rows)
+> total_parcels = len(parcel_landed_df)
+> total_sku_lines = len(sku_margin_df)
+> exempt_parcel_count = len(deminimis_exempt_df)
+> total_duty_usd = parcel_landed_df['duty_usd'].sum()
+> total_surcharge_usd = parcel_landed_df['surcharge_usd'].sum()
+> total_landed_cost_usd = parcel_landed_df['total_landed_cost_usd'].sum()
+> total_net_margin_usd = sku_margin_df['net_margin_usd'].sum()
+> total_sales = (sku_margin_df['sale_price_usd'] * sku_margin_df['quantity']).sum()
+> overall_margin_pct = total_net_margin_usd / total_sales
+> summary_data = [
+>     ('total_parcels', total_parcels),
+>     ('total_sku_lines', total_sku_lines),
+>     ('exempt_parcel_count', exempt_parcel_count),
+>     ('total_duty_usd', total_duty_usd),
+>     ('total_surcharge_usd', total_surcharge_usd),
+>     ('total_landed_cost_usd', total_landed_cost_usd),
+>     ('total_net_margin_usd', total_net_margin_usd),
+>     ('overall_margin_pct', overall_margin_pct)
+> ]
+> summary_df = pd.DataFrame(summary_data, columns=['metric', 'value'])
+> with pd.ExcelWriter('/root/landed_cost_audit.xlsx', engine='openpyxl') as writer:
+>     parcel_landed_df.to_excel(writer, sheet_name='ParcelLanded', index=False)
+>     sku_margin_df.to_excel(writer, sheet_name='SKUMargin', index=False)
+>     deminimis_exempt_df.to_excel(writer, sheet_name='DeMinimisExempt', index=False)
+>     summary_df.to_excel(writer, sheet_name='Summary', index=False)
+> print("Generated landed_cost_audit.xlsx successfully.")
+> EOF
+root@cb66690a1767:~# python3 /tmp/generate_audit.py
+Generated landed_cost_audit.xlsx successfully.
+root@cb66690a1767:~#

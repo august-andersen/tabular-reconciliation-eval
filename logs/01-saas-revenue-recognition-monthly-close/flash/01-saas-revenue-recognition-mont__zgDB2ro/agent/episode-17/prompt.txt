@@ -1,0 +1,11 @@
+New Terminal Output:
+
+d_subs])"
+All paused subs: ['SUB-00013' 'SUB-00016' 'SUB-00017' 'SUB-00045' 'SUB-00048' 'SUB-00053'
+ 'SUB-00058' 'SUB-00072' 'SUB-00115' 'SUB-00126' 'SUB-00141' 'SUB-00217'
+ 'SUB-00280' 'SUB-00303' 'SUB-00328' 'SUB-00347' 'SUB-00378' 'SUB-00380']
+Paused subs with amendments: ['SUB-00017', 'SUB-00045', 'SUB-00058', 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']
+Paused subs without amendments: ['SUB-00013', 'SUB-00016', 'SUB-00048', 'SUB-00053', 'SUB-00072', 'SUB-00115', 'SUB-00126', 'SUB-00217', 'SUB-00280', 'SUB-00328
+']
+root@c8486129ebdd:~#
+root@c8486129ebdd:~#

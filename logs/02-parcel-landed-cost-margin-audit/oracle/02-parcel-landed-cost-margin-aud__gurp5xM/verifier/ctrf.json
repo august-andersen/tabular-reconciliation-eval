@@ -1,0 +1,272 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 28,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779937542.4205196,
+            "stop": 1779937543.2797267
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestWorkbookStructure::test_workbook_exists",
+                "status": "passed",
+                "duration": 0.0032344590000050744,
+                "start": 1779937542.7897859,
+                "stop": 1779937542.794035,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestWorkbookStructure::test_sheet_names_ordered",
+                "status": "passed",
+                "duration": 0.4105904580000015,
+                "start": 1779937542.794419,
+                "stop": 1779937543.2055976,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_required_columns",
+                "status": "passed",
+                "duration": 0.0009375819999988266,
+                "start": 1779937543.2060335,
+                "stop": 1779937543.207341,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_row_count",
+                "status": "passed",
+                "duration": 0.019345958000002383,
+                "start": 1779937543.2076864,
+                "stop": 1779937543.227431,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_total_landed_cost_per_parcel",
+                "status": "passed",
+                "duration": 0.001833916999999019,
+                "start": 1779937543.2277656,
+                "stop": 1779937543.2299201,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_sum_total_landed_cost",
+                "status": "passed",
+                "duration": 0.0007652079999971306,
+                "start": 1779937543.2302268,
+                "stop": 1779937543.2311826,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_sum_duty_usd",
+                "status": "passed",
+                "duration": 0.0008647490000015523,
+                "start": 1779937543.2313492,
+                "stop": 1779937543.2324572,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_sum_surcharge_usd",
+                "status": "passed",
+                "duration": 0.00033799899999564786,
+                "start": 1779937543.2326117,
+                "stop": 1779937543.2332249,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_per_row_billable_weight",
+                "status": "passed",
+                "duration": 0.002156958000000486,
+                "start": 1779937543.233449,
+                "stop": 1779937543.2358718,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_per_row_is_deminimis_exempt",
+                "status": "passed",
+                "duration": 0.002265332000000342,
+                "start": 1779937543.236257,
+                "stop": 1779937543.2389767,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestParcelLanded::test_per_row_duty_usd",
+                "status": "passed",
+                "duration": 0.0028480000000001837,
+                "start": 1779937543.2393453,
+                "stop": 1779937543.2427783,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_required_columns",
+                "status": "passed",
+                "duration": 0.0009431679999991616,
+                "start": 1779937543.243337,
+                "stop": 1779937543.2446604,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_row_count",
+                "status": "passed",
+                "duration": 0.0005514159999862045,
+                "start": 1779937543.2449417,
+                "stop": 1779937543.2459698,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_total_net_margin",
+                "status": "passed",
+                "duration": 0.0014835419999954524,
+                "start": 1779937543.2464545,
+                "stop": 1779937543.2482262,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_per_line_net_margin",
+                "status": "passed",
+                "duration": 0.004066958999999315,
+                "start": 1779937543.2484796,
+                "stop": 1779937543.2530766,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_per_line_allocated_landed_cost",
+                "status": "passed",
+                "duration": 0.0032197499999995216,
+                "start": 1779937543.2535663,
+                "stop": 1779937543.2571673,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSKUMargin::test_per_line_margin_pct",
+                "status": "passed",
+                "duration": 0.002060124999999857,
+                "start": 1779937543.257378,
+                "stop": 1779937543.259643,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestDeMinimisExempt::test_required_columns",
+                "status": "passed",
+                "duration": 0.0005682479999933321,
+                "start": 1779937543.2600734,
+                "stop": 1779937543.2612135,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestDeMinimisExempt::test_exempt_parcel_set",
+                "status": "passed",
+                "duration": 0.0010680830000069363,
+                "start": 1779937543.261384,
+                "stop": 1779937543.262701,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestDeMinimisExempt::test_deminimis_threshold_value",
+                "status": "passed",
+                "duration": 0.0017722919999911824,
+                "start": 1779937543.262894,
+                "stop": 1779937543.2649388,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_required_columns",
+                "status": "passed",
+                "duration": 0.0010045410000003585,
+                "start": 1779937543.2651892,
+                "stop": 1779937543.2665734,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_required_metrics_present",
+                "status": "passed",
+                "duration": 0.0005311239999983286,
+                "start": 1779937543.2668848,
+                "stop": 1779937543.2677548,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_total_parcels",
+                "status": "passed",
+                "duration": 0.0007120419999893102,
+                "start": 1779937543.2680397,
+                "stop": 1779937543.2696614,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_exempt_parcel_count",
+                "status": "passed",
+                "duration": 0.0013728740000047424,
+                "start": 1779937543.269904,
+                "stop": 1779937543.2714956,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_total_landed_cost_usd",
+                "status": "passed",
+                "duration": 0.0017169990000027724,
+                "start": 1779937543.2716725,
+                "stop": 1779937543.2738307,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_total_net_margin_usd",
+                "status": "passed",
+                "duration": 0.0011281680000010397,
+                "start": 1779937543.2742538,
+                "stop": 1779937543.2756693,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_overall_margin_pct",
+                "status": "passed",
+                "duration": 0.0009930829999973412,
+                "start": 1779937543.2764232,
+                "stop": 1779937543.2776566,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestSummary::test_metric_row_order",
+                "status": "passed",
+                "duration": 0.00128974999999798,
+                "start": 1779937543.2779057,
+                "stop": 1779937543.2795029,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid \escape: line 6 column 1262 (char 1612) | Content preview: '{\n  "analysis": "I need to ensure my JSON responses are extremely clean, with no raw newlines in ana'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/test_sum.py
+> import pandas as pd
+> sheet2_rebates = [42927.06, 437330.85, 692626.23, 109338.85, 256652.73, 658239.15, 140176.22, 385705.92, 341108.14, 287051.04, 213043.20, 193562.18, 413517.87
+, 30113.15, 155523.27, 1006439.60, 96072.64, 437160.88]
+> print("Total rebate from sheet 2 values:", sum(sheet2_rebates))
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/test_sum.py
+

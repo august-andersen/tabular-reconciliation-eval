@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# cat << 'EOF' > /tmp/test_audit.py
+> import pandas as pd
+> import numpy as np
+>
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+>
+> # Map config thresholds
+> thresholds = {}
+> for idx, row in config.iterrows():
+>     key = row['config_key']
+>     val = row['config_value']
+>     if key.startswith('deminimis_'):
+>         country = key.split('_')[1]
+>         thresholds[country] = float(val)
+>
+> duty_rate = float(config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0])
+>
+> print("Thresholds:", thresholds)
+> print("Duty Rate:", duty_rate)
+> EOF
+root@1aa3286d6b36:~# python3 /tmp/test_audit.py
+Thresholds: {'US': 800.0, 'GB': 135.0, 'DE': 150.0, 'CA': 20.0, 'AU': 1000.0, 'JP': 10000.0}
+Duty Rate: 0.08
+root@1aa3286d6b36:~#

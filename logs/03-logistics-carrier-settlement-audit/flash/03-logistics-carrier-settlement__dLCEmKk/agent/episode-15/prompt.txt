@@ -1,0 +1,126 @@
+New Terminal Output:
+
+Catalog accessorials: ['AC-01', 'AC-02', 'AC-03', 'AC-04', 'AC-05', 'AC-06', 'AC-07', 'AC-08']
+root@ff997fef558b:~# cat << 'EOF' > /root/process_audit.py
+ sorted(details_df['c> import pandas as pd
+> import numpy as np
+> from decimal import Decimal, ROUND_HALF_EVEN
+>
+> def b_round(val, places=2):
+>     if pd.isna(val):
+>         return Decimal('0.00')
+>     s = f"{float(val):.12f}"
+>     d = Decimal(s)
+>     return d.quantize(Decimal('1.' + '0'*places), rounding=ROUND_HALF_EVEN)
+>
+> # Load files
+> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+> man = pd.read_csv('/root/data/shipment_manifests.csv')
+> sched = pd.read_csv('/root/data/fuel_schedule.csv')
+> acc = pd.read_csv('/root/data/accessorials.csv')
+> cars = pd.read_csv('/root/data/carriers.csv')
+>
+> # Build dictionary for accessorials
+> acc_dict = {}
+> for _, row in acc.iterrows():
+>     acc_dict[row['accessorial_code']] = {
+>         'description': row['description'],
+>         'charge': float(row['charge']),
+>         'rounding_method': row['rounding_method']
+>     }
+>
+> # Group manifests by invoice_id
+> man_grouped = {}
+> for inv_id, group in man.groupby('invoice_id'):
+>     base_sum = 0.0
+>     fuel_sum = 0.0
+>     for _, row in group.iterrows():
+>         bc = float(row['base_charge'])
+>         ff = float(row['fuel_factor_pct'])
+>         base_sum += bc
+>         fuel_sum += bc * ff / 100.0
+>     man_grouped[inv_id] = {
+>         'computed_base': base_sum,
+>         'fuel_surcharge': fuel_sum
+>     }
+>
+> # Process invoices
+> details = []
+> accessorial_counts = {code: {'line_count': 0, 'total_charged': Decimal('0.00')} for code in acc_dict}
+>
+> for _, row in inv.iterrows():
+>     inv_id = row['invoice_id']
+>     carrier_id = row['carrier_id']
+>     service_code = row['service_code']
+>     claimed_amount = float(row['claimed_amount'])
+>
+>     # Check if we have matching shipments
+>     if inv_id in man_grouped:
+>         has_manifest = True
+>         comp_base_raw = man_grouped[inv_id]['computed_base']
+>         fuel_sur_raw = man_grouped[inv_id]['fuel_surcharge']
+>     else:
+>         has_manifest = False
+>         comp_base_raw = 0.0
+>         fuel_sur_raw = 0.0
+>
+>     comp_base = b_round(comp_base_raw)
+>     fuel_sur = b_round(fuel_sur_raw)
+>
+>     # Process accessorials
+>     acc_codes_str = row['accessorial_codes']
+>     acc_total = Decimal('0.00')
+>     row_codes = []
+>     if pd.notna(acc_codes_str) and str(acc_codes_str).strip() != '':
+>         row_codes = str(acc_codes_str).split()
+>
+>     for code in row_codes:
+>         if code in acc_dict:
+>             # If there's no manifest, accessorial_total is zero, so charge is zero
+>             charge_val = acc_dict[code]['charge'] if has_manifest else 0.0
+>             rounded_charge = b_round(charge_val)
+>             acc_total += rounded_charge
+>
+>             # Update breakdown
+>             accessorial_counts[code]['line_count'] += 1
+>             accessorial_counts[code]['total_charged'] += rounded_charge
+>
+>     # Round everything
+>     acc_total = b_round(acc_total)
+>
+>     # Calculate total payable
+>     # "Total payable = computed_base + fuel_surcharge + accessorial_total, rounded to two decimal places..."
+>     # Let's see if we sum the unrounded or rounded values. Let's do rounded since we rounded each component first
+>     # and carry them as separate columns in the spreadsheet.
+>     tot_payable = b_round(comp_base + fuel_sur + acc_total)
+>
+>     # Variance: "claimed_amount minus total_payable"
+>     variance = b_round(Decimal(f'{claimed_amount:.12f}') - tot_payable)
+>
+>     status = 'DISPUTE' if abs(variance) > Decimal('0.02') else 'SETTLED'
+>
+>     details.append({
+>         'invoice_id': inv_id,
+>         'carrier_id': carrier_id,
+>         'service_code': service_code,
+>         'claimed_amount': float(claimed_amount),
+>         'computed_base': float(comp_base),
+>         'fuel_surcharge': float(fuel_sur),
+>         'accessorial_total': float(acc_total),
+>         'total_payable': float(tot_payable),
+>         'variance': float(variance),
+>         'status': status
+>     })
+>
+> details_df = pd.DataFrame(details)
+> details_df = details_df.sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+>
+> print('Total disputes:', (details_df['status'] == 'DISPUTE').sum())
+> print('Total settled:', (details_df['status'] == 'SETTLED').sum())
+> print('Unique carriers in results:', sorted(details_df['carrier_id'].unique()))
+> EOF
+root@ff997fef558b:~# python3 /root/process_audit.py
+Total disputes: 125
+Total settled: 375
+Unique carriers in results: ['C001', 'C002', 'C003', 'C004', 'C005', 'C006', 'C007', 'C008', 'C009', 'C010']
+root@ff997fef558b:~#

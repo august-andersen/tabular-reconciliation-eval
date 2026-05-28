@@ -1,0 +1,5 @@
+Wrote /root/revrec_close_november.xlsx
+  total_recognized = 2001368.84
+  overall_close_status = Open
+  pause_applied subs = 10
+  exception subs (Held) = 8

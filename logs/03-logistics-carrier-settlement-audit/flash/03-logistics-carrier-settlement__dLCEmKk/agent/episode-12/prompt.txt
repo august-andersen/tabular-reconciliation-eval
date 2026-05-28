@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "
+> import pandas as pd
+> man = pd.read_csv('/root/data/shipment_manifests.csv')
+> sched = pd.read_csv('/root/data/fuel_schedule.csv')
+> sched_dict = dict(zip(sched['service_code'], sched['factor_pct']))
+> print('Schedule:', sched_dict)
+> for sc, group in man.groupby('service_code'):
+>     unq = group['fuel_factor_pct'].unique()
+>     print(f'Service {sc}: unique fuel factor in manifests: {unq}, schedule factor: {sched_dict.get(sc)}')
+> "
+Schedule: {'GROUND': 8.5, 'EXPRESS': 12.0, 'FREIGHT': 6.75, 'LTL': 7.25, 'OVERNIGHT': 15.0}
+Service EXPRESS: unique fuel factor in manifests: [12.], schedule factor: 12.0
+Service FREIGHT: unique fuel factor in manifests: [6.75], schedule factor: 6.75
+Service GROUND: unique fuel factor in manifests: [8.5], schedule factor: 8.5
+Service LTL: unique fuel factor in manifests: [7.25], schedule factor: 7.25
+Service OVERNIGHT: unique fuel factor in manifests: [15.], schedule factor: 15.0
+root@ff997fef558b:~#

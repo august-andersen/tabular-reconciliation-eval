@@ -1,0 +1,101 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# cat << 'EOF' > inspect_data.py
+> import pandas as pd
+> import glob
+>
+> for fn in glob.glob('/root/data/*.csv'):
+>     print(f"=== {fn} ===")
+>     df = pd.read_csv(fn)
+>     print(df.info())
+>     print(df.head(2))
+>     print()
+> EOF
+root@f5eb24cbe8aa:~# python3 inspect_data.py
+=== /root/data/parcel_lines.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 2120 entries, 0 to 2119
+Data columns (total 6 columns):
+ #   Column          Non-Null Count  Dtype
+---  ------          --------------  -----
+ 0   line_id         2120 non-null   object
+ 1   parcel_id       2120 non-null   object
+ 2   sku             2120 non-null   object
+ 3   quantity        2120 non-null   int64
+ 4   unit_cost_usd   2120 non-null   float64
+ 5   sale_price_usd  2120 non-null   float64
+dtypes: float64(2), int64(1), object(3)
+memory usage: 99.5+ KB
+None
+    line_id parcel_id       sku  quantity  unit_cost_usd  sale_price_usd
+0  LN-00001  PCL-0001  SKU-0119         1          50.88          159.77
+1  LN-00002  PCL-0001  SKU-0038         1          41.44           87.13
+
+=== /root/data/landed_cost_config.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 11 entries, 0 to 10
+Data columns (total 2 columns):
+ #   Column        Non-Null Count  Dtype
+---  ------        --------------  -----
+ 0   config_key    11 non-null     object
+ 1   config_value  11 non-null     float64
+dtypes: float64(1), object(1)
+memory usage: 308.0+ bytes
+None
+     config_key  config_value
+0  deminimis_US         800.0
+1  deminimis_GB         135.0
+
+=== /root/data/parcels.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 700 entries, 0 to 699
+Data columns (total 7 columns):
+ #   Column               Non-Null Count  Dtype
+---  ------               --------------  -----
+ 0   parcel_id            700 non-null    object
+ 1   shipment_date        700 non-null    object
+ 2   destination_country  700 non-null    object
+ 3   carrier              700 non-null    object
+ 4   declared_value_usd   700 non-null    float64
+ 5   actual_weight_kg     700 non-null    float64
+ 6   dim_weight_kg        700 non-null    float64
+dtypes: float64(3), object(4)
+memory usage: 38.4+ KB
+None
+  parcel_id shipment_date destination_country carrier  declared_value_usd  actual_weight_kg  dim_weight_kg
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53            12.780         26.553
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44            25.851         73.873
+
+=== /root/data/fx_rates.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 90 entries, 0 to 89
+Data columns (total 3 columns):
+ #   Column         Non-Null Count  Dtype
+---  ------         --------------  -----
+ 0   rate_date      90 non-null     object
+ 1   currency_code  90 non-null     object
+ 2   usd_per_unit   90 non-null     float64
+dtypes: float64(1), object(2)
+memory usage: 2.2+ KB
+None
+    rate_date currency_code  usd_per_unit
+0  2025-04-01           GBP      1.276971
+1  2025-04-01           EUR      1.066251
+
+=== /root/data/carrier_surcharges.csv ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 629 entries, 0 to 628
+Data columns (total 3 columns):
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   parcel_id    629 non-null    object
+ 1   charge_type  629 non-null    object
+ 2   amount_usd   629 non-null    float64
+dtypes: float64(1), object(2)
+memory usage: 14.9+ KB
+None
+  parcel_id         charge_type  amount_usd
+0  PCL-0002  signature_required       21.90
+1  PCL-0002      fuel_surcharge        4.57
+
+root@f5eb24cbe8aa:~#

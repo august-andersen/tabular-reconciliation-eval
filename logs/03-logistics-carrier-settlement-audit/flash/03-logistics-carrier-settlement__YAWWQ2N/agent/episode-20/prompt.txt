@@ -1,0 +1,35 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# python3 -c "
+> import pandas as pd
+> xls = pd.ExcelFile('/root/carrier_settlement_audit.xlsx')
+> print('Sheet names:', xls.sheet_names)
+> for name in xls.sheet_names:
+>     df = xls.parse(name)
+>     print(f'=== {name} ({len(df)} rows) ===')
+>     print(df.head(2))
+>     print('Columns:', list(df.columns))
+> "
+Sheet names: ['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown']
+=== CarrierSummary (10 rows) ===
+  carrier_id        carrier_name  invoice_count  total_claimed  total_payable  net_variance
+0       C001        Apex Freight             51       95365.59       95366.27         -0.68
+1       C002  BlueLine Logistics             52       97707.45       97706.15          1.30
+Columns: ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']
+=== InvoiceDetail (500 rows) ===
+  invoice_id carrier_id service_code  claimed_amount  computed_base  fuel_surcharge  accessorial_total  total_payable  variance   status
+0   INV-0001       C001      EXPRESS         1085.79         969.46          116.34               0.00        1085.80     -0.01  SETTLED
+1   INV-0002       C001    OVERNIGHT         1189.93        1031.02          154.65               4.26        1189.93      0.00  SETTLED
+Columns: ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance', 'st
+atus']
+=== Variances (125 rows) ===
+  invoice_id carrier_id  claimed_amount  total_payable  variance
+0   INV-0003       C007         2563.96        2563.71      0.25
+1   INV-0013       C005         1289.66        1289.86     -0.20
+Columns: ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+=== AccessorialBreakdown (8 rows) ===
+  accessorial_code           description  line_count  total_charged
+0            AC-01  Residential Delivery          40         170.40
+1            AC-02     Lift Gate Service          48         376.32
+Columns: ['accessorial_code', 'description', 'line_count', 'total_charged']
+

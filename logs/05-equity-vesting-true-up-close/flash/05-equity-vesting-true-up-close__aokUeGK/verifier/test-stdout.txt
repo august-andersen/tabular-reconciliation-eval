@@ -1,0 +1,204 @@
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 5.6 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 19.6 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 27.3 MB/s eta 0:00:00
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 6 items
+
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist PASSED [ 16%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts FAILED [ 33%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_summary_totals FAILED [ 50%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values FAILED [ 66%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total FAILED [ 83%]
+../tests/test_outputs.py::TestEquityCloseWorkbook::test_withholding_total FAILED [100%]
+
+=================================== FAILURES ===================================
+______ TestEquityCloseWorkbook.test_vesting_detail_samples_across_cohorts ______
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff7e625eb0>
+
+    def test_vesting_detail_samples_across_cohorts(self):
+        """Float-equality (±0.001 share) on shares_vested_this_quarter for 12
+        grants spanning monthly_pct, annual_pct_bps, shares_per_period cohorts."""
+        wb = load_output()
+        ws = wb["Vesting Detail"]
+        cols = header_map(ws)
+    
+        rows = {}
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            gid = row[cols["grant_id"] - 1]
+            if not gid:
+                continue
+            rows[str(gid)] = row
+    
+        expected = {
+            # monthly_pct cohort (rate stored as PERCENT — divide by 100)
+            "G-1000": 1444.456,
+            "G-1002": 1249.98,
+            "G-1004": 124.998,
+            "G-1005": 749.988,
+            # annual_pct_bps cohort (rate stored in BPS — divide by 10000, then /12 per month)
+            "G-1230": 500.0,
+            "G-1232": 1250.0,
+            "G-1233": 250.0,
+            "G-1235": 400.0,
+            # shares_per_period cohort (rate is ABSOLUTE shares — no percent conversion)
+            "G-1345": 300.0,
+            "G-1349": 375.0,
+            "G-1352": 225.0,
+            "G-1353": 300.0,
+        }
+        for gid, exp_shares in expected.items():
+            assert gid in rows, f"Grant {gid} missing from Vesting Detail"
+            actual = float(rows[gid][cols["shares_vested_this_quarter"] - 1])
+>           assert abs(actual - exp_shares) < 0.001, (
+                f"{gid} shares_vested_this_quarter mismatch: expected {exp_shares}, got {actual}"
+            )
+E           AssertionError: G-1230 shares_vested_this_quarter mismatch: expected 500.0, got 0.0
+E           assert 500.0 < 0.001
+E            +  where 500.0 = abs((0.0 - 500.0))
+
+/tests/test_outputs.py:73: AssertionError
+_________________ TestEquityCloseWorkbook.test_summary_totals __________________
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abc61b0>
+
+    def test_summary_totals(self):
+        wb = load_output()
+        ws = wb["Summary"]
+    
+        # Build A->B map
+        kv = {}
+        for r in ws.iter_rows(min_row=1, max_row=10, values_only=True):
+            if r[0] is not None:
+                kv[str(r[0])] = r[1]
+    
+        assert kv.get("overall_status") == "HIGH", (
+            f"Summary B1 (overall_status) mismatch: expected HIGH, got {kv.get('overall_status')}"
+        )
+    
+        total_shares = int(kv["total_shares_vested"])
+>       assert total_shares == 232628, (
+            f"total_shares_vested mismatch: expected 232628, got {total_shares}"
+        )
+E       AssertionError: total_shares_vested mismatch: expected 232628, got 212777
+E       assert 212777 == 232628
+
+/tests/test_outputs.py:92: AssertionError
+_____ TestEquityCloseWorkbook.test_forfeiture_roster_grant_set_and_values ______
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abe0b00>
+
+    def test_forfeiture_roster_grant_set_and_values(self):
+        wb = load_output()
+        ws = wb["Forfeiture Roster"]
+        cols = header_map(ws)
+        rows = {}
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            gid = row[cols["grant_id"] - 1]
+            if not gid:
+                continue
+            rows[str(gid)] = row
+        # Forfeit values are unvested-as-of-event-date per instruction line 40
+        # ("terminations forfeit any unvested balance as of the termination date").
+        expected_values = {
+            "G-1048": 1166.68,
+            "G-1126": 10833.48,
+            "G-1208": 999.992,
+            "G-1236": 3266.6667,
+            "G-1296": 4500.0,
+            "G-1300": 0.0,
+        }
+        assert set(rows) == set(expected_values), (
+            f"Forfeiture grant_id set mismatch. Expected {sorted(expected_values)}, got {sorted(rows)}"
+        )
+        for gid, exp in expected_values.items():
+            actual = float(rows[gid][cols["shares_forfeited"] - 1])
+>           assert abs(actual - exp) < 0.01, (
+                f"{gid} shares_forfeited mismatch: expected {exp}, got {actual}"
+            )
+E           AssertionError: G-1236 shares_forfeited mismatch: expected 3266.6667, got 4000.0
+E           assert 733.3332999999998 < 0.01
+E            +  where 733.3332999999998 = abs((4000.0 - 3266.6667))
+
+/tests/test_outputs.py:126: AssertionError
+_______ TestEquityCloseWorkbook.test_cap_table_delta_row_count_and_total _______
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abeee40>
+
+    def test_cap_table_delta_row_count_and_total(self):
+        wb = load_output()
+        ws = wb["Cap Table Delta"]
+        cols = header_map(ws)
+        count = 0
+        total = 0.0
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            if row[0] is None:
+                continue
+            count += 1
+            v = row[cols["net_shares_vested_this_quarter"] - 1]
+            if v is not None:
+                total += float(v)
+>       assert count == 289, f"Cap Table Delta row count mismatch: expected 289, got {count}"
+E       AssertionError: Cap Table Delta row count mismatch: expected 289, got 227
+E       assert 227 == 289
+
+/tests/test_outputs.py:143: AssertionError
+________________ TestEquityCloseWorkbook.test_withholding_total ________________
+
+self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abef170>
+
+    def test_withholding_total(self):
+        wb = load_output()
+        ws = wb["RSU Withholding"]
+        cols = header_map(ws)
+        total = 0.0
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            if row[cols["tax_due"] - 1] is None:
+                continue
+            total += float(row[cols["tax_due"] - 1])
+>       assert abs(total - 167636.78) < 0.05, (
+            f"Withholding sum mismatch: expected ≈167636.78, got {total:.2f}"
+        )
+E       AssertionError: Withholding sum mismatch: expected ≈167636.78, got 169934.67
+E       assert 2297.885976232006 < 0.05
+E        +  where 2297.885976232006 = abs((169934.665976232 - 167636.78))
+
+/tests/test_outputs.py:157: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_summary_totals
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total
+FAILED ../tests/test_outputs.py::TestEquityCloseWorkbook::test_withholding_total
+========================= 5 failed, 1 passed in 0.40s ==========================

@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > inspect_events.py
+> import pandas as pd
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> bill['event_date'] = pd.to_datetime(bill['event_date'])
+> print("Event date range:", bill['event_date'].min(), "to", bill['event_date'].max())
+> print("Total events:", len(bill))
+> EOF
+root@f575f3076f3e:~# python3 inspect_events.py
+Event date range: 2024-11-01 00:00:00 to 2024-11-30 00:00:00
+Total events: 1200
+root@f575f3076f3e:~#

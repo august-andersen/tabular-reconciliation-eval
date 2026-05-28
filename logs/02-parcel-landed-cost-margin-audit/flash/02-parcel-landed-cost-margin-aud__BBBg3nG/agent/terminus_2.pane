@@ -1,0 +1,612 @@
+[?2004hroot@cb66690a1767:~# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@cb66690a1767:~# clear
+[?2004l[H[J[3J[?2004hroot@cb66690a1767:~# cd /root
+[?2004l[?2004hroot@cb66690a1767:~# ls -l /root/data
+[?2004ltotal 156
+-rw-r--r-- 1 root root 18518 May 27 13:10 carrier_surcharges.csv
+-rw-r--r-- 1 root root  2275 May 27 13:10 fx_rates.csv
+-rw-r--r-- 1 root root   264 May 27 13:10 landed_cost_config.csv
+-rw-r--r-- 1 root root 90739 May 27 13:10 parcel_lines.csv
+-rw-r--r-- 1 root root 34623 May 27 13:10 parcels.csv
+[?2004hroot@cb66690a1767:~# head -n 5 /root/data/*.csv
+[?2004l==> /root/data/carrier_surcharges.csv <==
+parcel_id,charge_type,amount_usd
+PCL-0002,signature_required,21.9
+PCL-0002,fuel_surcharge,4.57
+PCL-0004,fuel_surcharge,19.99
+PCL-0005,fuel_surcharge,9.29
+
+==> /root/data/fx_rates.csv <==
+rate_date,currency_code,usd_per_unit
+2025-04-01,GBP,1.276971
+2025-04-01,EUR,1.066251
+2025-04-01,CAD,0.728751
+2025-04-02,GBP,1.256161
+
+==> /root/data/landed_cost_config.csv <==
+config_key,config_value
+deminimis_US,800.0
+deminimis_GB,135.0
+deminimis_DE,150.0
+deminimis_CA,20.0
+
+==> /root/data/parcel_lines.csv <==
+line_id,parcel_id,sku,quantity,unit_cost_usd,sale_price_usd
+LN-00001,PCL-0001,SKU-0119,1,50.88,159.77
+LN-00002,PCL-0001,SKU-0038,1,41.44,87.13
+LN-00003,PCL-0001,SKU-0140,8,28.88,94.15
+LN-00004,PCL-0002,SKU-0098,1,20.05,59.48
+
+==> /root/data/parcels.csv <==
+parcel_id,shipment_date,destination_country,carrier,declared_value_usd,actual_weight_kg,dim_weight_kg
+PCL-0001,2025-04-04,GB,FedEx,951.53,12.78,26.553
+PCL-0002,2025-04-15,AU,UPS,1165.44,25.851,73.873
+PCL-0003,2025-04-22,AU,UPS,923.48,10.337,16.165
+PCL-0004,2025-04-01,JP,UPS,1166.41,22.906,10.576
+[?2004hroot@cb66690a1767:~# cat /root/data/landed_cost_config.csv
+[?2004lconfig_key,config_value
+deminimis_US,800.0
+deminimis_GB,135.0
+deminimis_DE,150.0
+deminimis_CA,20.0
+deminimis_AU,1000.0
+deminimis_JP,10000.0
+dimfactor_DHL,5000.0
+dimfactor_FedEx,5000.0
+dimfactor_UPS,6000.0
+dimfactor_PostNL,4000.0
+duty_rate_default,0.08
+[?2004hroot@cb66690a1767:~# python3 -c "import pandas, openpyxl; print('Pandas/Openpyxl OK')"
+[?2004lPandas/Openpyxl OK
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_data.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> print('Unique countries:', parcels['destination_country'].unique())
+[?2004l[?2004h> print('Unique currencies:', fx['currency_code'].unique())
+[?2004l[?2004h> print('FX sample:')
+[?2004l[?2004h> print(fx.head())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/inspect_data.py
+[?2004lUnique countries: ['GB' 'AU' 'JP' 'DE' 'US' 'CA']
+Unique currencies: ['GBP' 'EUR' 'CAD']
+FX sample:
+    rate_date currency_code  usd_per_unit
+0  2025-04-01           GBP      1.276971
+1  2025-04-01           EUR      1.066251
+2  2025-04-01           CAD      0.728751
+3  2025-04-02           GBP      1.256161
+4  2025-04-02           EUR      1.101824
+[?2004hroot@cb66690a1767:~# 
+[?2004l[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_fx.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> print('Currencies:', fx['currency_code'].unique())
+[?2004l[?2004h> print('Min date:', fx['rate_date'].min(), 'Max date:', fx['rate_date'].max())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/inspect_fx.py
+[?2004lCurrencies: ['GBP' 'EUR' 'CAD']
+Min date: 2025-04-01 Max date: 2025-04-30
+[?2004hroot@cb66690a1767:~# 
+[?2004l[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_parcels.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> print(parcels['destination_country'].value_counts())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/inspect_parcels.py
+[?2004ldestination_country
+JP    127
+US    123
+CA    120
+AU    119
+DE    109
+GB    102
+Name: count, dtype: int64
+[?2004hroot@cb66690a1767:~# 
+[?2004l[?2004hroot@cb66690a1767:~# cut -d',' -f2 /root/data/fx_rates.csv | sort | uniq
+[?2004lCAD
+EUR
+GBP
+currency_code
+[?2004hroot@cb66690a1767:~# wc -l /root/data/fx_rates.csv
+[?2004l91 /root/data/fx_rates.csv
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_values.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> print("AU parcels:")
+[?2004l[?2004h> print(parcels[parcels['destination_country']=='AU']['declared_value_usd'].describe())
+[?2004l[?2004h> print("JP parcels:")
+[?2004l[?2004h> print(parcels[parcels['destination_country']=='JP']['declared_value_usd'].describe())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/inspect_values.py
+[?2004lAU parcels:
+count     119.000000
+mean      627.972941
+std       360.940370
+min         5.820000
+25%       315.450000
+50%       631.110000
+75%       945.270000
+max      1197.760000
+Name: declared_value_usd, dtype: float64
+JP parcels:
+count     127.000000
+mean      585.090079
+std       349.062485
+min        11.190000
+25%       263.905000
+50%       571.420000
+75%       880.780000
+max      1199.890000
+Name: declared_value_usd, dtype: float64
+[?2004hroot@cb66690a1767:~# 
+[?2004l[?2004hroot@cb66690a1767:~# find /root
+[?2004l/root
+/root/.profile
+/root/.bashrc
+/root/.config
+/root/.config/asciinema
+/root/.config/asciinema/install-id
+/root/.gemini
+/root/.gemini/skills
+/root/.gemini/skills/.gitkeep
+/root/.github
+/root/.github/skills
+/root/.github/skills/.gitkeep
+/root/.agents
+/root/.agents/skills
+/root/.agents/skills/.gitkeep
+/root/.factory
+/root/.factory/skills
+/root/.factory/skills/.gitkeep
+/root/.goose
+/root/.goose/skills
+/root/.goose/skills/.gitkeep
+/root/.opencode
+/root/.opencode/skill
+/root/.opencode/skill/.gitkeep
+/root/.codex
+/root/.codex/skills
+/root/.codex/skills/.gitkeep
+/root/.claude
+/root/.claude/skills
+/root/.claude/skills/.gitkeep
+/root/data
+/root/data/parcel_lines.csv
+/root/data/landed_cost_config.csv
+/root/data/parcels.csv
+/root/data/fx_rates.csv
+/root/data/carrier_surcharges.csv
+/root/.cache
+/root/.cache/pip
+/root/.cache/pip/http-v2
+/root/.cache/pip/http-v2/9
+/root/.cache/pip/http-v2/9/9
+/root/.cache/pip/http-v2/9/9/5
+/root/.cache/pip/http-v2/9/9/5/e
+/root/.cache/pip/http-v2/9/9/5/e/9
+/root/.cache/pip/http-v2/9/9/5/e/9/995e988d523d17c631909f43f388f6665886d9ae60696ba396ea639e.body
+/root/.cache/pip/http-v2/9/9/5/e/9/995e988d523d17c631909f43f388f6665886d9ae60696ba396ea639e
+/root/.cache/pip/http-v2/9/6
+/root/.cache/pip/http-v2/9/6/7
+/root/.cache/pip/http-v2/9/6/7/8
+/root/.cache/pip/http-v2/9/6/7/8/5
+/root/.cache/pip/http-v2/9/6/7/8/5/967857dd3681a1bb83c9632aad9815556f1da84934ad6aa3be0d7700
+/root/.cache/pip/http-v2/9/6/7/8/5/967857dd3681a1bb83c9632aad9815556f1da84934ad6aa3be0d7700.body
+/root/.cache/pip/http-v2/7
+/root/.cache/pip/http-v2/7/8
+/root/.cache/pip/http-v2/7/8/5
+/root/.cache/pip/http-v2/7/8/5/6
+/root/.cache/pip/http-v2/7/8/5/6/b
+/root/.cache/pip/http-v2/7/8/5/6/b/7856b7a3b52448942c4da9f73e0439adef11b40376035580e871f894
+/root/.cache/pip/http-v2/7/8/5/6/b/7856b7a3b52448942c4da9f73e0439adef11b40376035580e871f894.body
+/root/.cache/pip/http-v2/7/d
+/root/.cache/pip/http-v2/7/d/0
+/root/.cache/pip/http-v2/7/d/0/6
+/root/.cache/pip/http-v2/7/d/0/6/d
+/root/.cache/pip/http-v2/7/d/0/6/d/7d06ddc2f8070ce09a5a2290e2020c460e8ab32b6a2c6b69fc06e979
+/root/.cache/pip/http-v2/7/d/0/6/d/7d06ddc2f8070ce09a5a2290e2020c460e8ab32b6a2c6b69fc06e979.body
+/root/.cache/pip/http-v2/4
+/root/.cache/pip/http-v2/4/a
+/root/.cache/pip/http-v2/4/a/5
+/root/.cache/pip/http-v2/4/a/5/b
+/root/.cache/pip/http-v2/4/a/5/b/6
+/root/.cache/pip/http-v2/4/a/5/b/6/4a5b6f0d76201de4cfd4884f5e95617a1848cf81c8357be4d12cbf6a
+/root/.cache/pip/http-v2/4/a/5/b/6/4a5b6f0d76201de4cfd4884f5e95617a1848cf81c8357be4d12cbf6a.body
+/root/.cache/pip/http-v2/4/0
+/root/.cache/pip/http-v2/4/0/0
+/root/.cache/pip/http-v2/4/0/0/d
+/root/.cache/pip/http-v2/4/0/0/d/b
+/root/.cache/pip/http-v2/4/0/0/d/b/400db3c9a550719d76958c9c597bfbff6eb98533f684c02cc870de92.body
+/root/.cache/pip/http-v2/4/0/0/d/b/400db3c9a550719d76958c9c597bfbff6eb98533f684c02cc870de92
+/root/.cache/pip/http-v2/5
+/root/.cache/pip/http-v2/5/9
+/root/.cache/pip/http-v2/5/9/1
+/root/.cache/pip/http-v2/5/9/1/a
+/root/.cache/pip/http-v2/5/9/1/a/0
+/root/.cache/pip/http-v2/5/9/1/a/0/591a0a7ea47d81cffb332bf5e1460e560ce743822558c6f345314d4b
+/root/.cache/pip/http-v2/5/9/1/a/0/591a0a7ea47d81cffb332bf5e1460e560ce743822558c6f345314d4b.body
+/root/.cache/pip/http-v2/8
+/root/.cache/pip/http-v2/8/9
+/root/.cache/pip/http-v2/8/9/3
+/root/.cache/pip/http-v2/8/9/3/a
+/root/.cache/pip/http-v2/8/9/3/a/9
+/root/.cache/pip/http-v2/8/9/3/a/9/893a9178010858cecf72b523725b46ddedbe6c23406a020810080ab3.body
+/root/.cache/pip/http-v2/8/9/3/a/9/893a9178010858cecf72b523725b46ddedbe6c23406a020810080ab3
+/root/.cache/pip/http-v2/8/f
+/root/.cache/pip/http-v2/8/f/7
+/root/.cache/pip/http-v2/8/f/7/8
+/root/.cache/pip/http-v2/8/f/7/8/a
+/root/.cache/pip/http-v2/8/f/7/8/a/8f78a59c750512c5eff98117526033c3ddca4a99c7d75426a1ad4942.body
+/root/.cache/pip/http-v2/8/f/7/8/a/8f78a59c750512c5eff98117526033c3ddca4a99c7d75426a1ad4942
+/root/.cache/pip/http-v2/8/5
+/root/.cache/pip/http-v2/8/5/c
+/root/.cache/pip/http-v2/8/5/c/1
+/root/.cache/pip/http-v2/8/5/c/1/6
+/root/.cache/pip/http-v2/8/5/c/1/6/85c164fcbd6aef323677c7071f231d0cc1be770c5a55692e0a03ec90.body
+/root/.cache/pip/http-v2/8/5/c/1/6/85c164fcbd6aef323677c7071f231d0cc1be770c5a55692e0a03ec90
+/root/.cache/pip/http-v2/b
+/root/.cache/pip/http-v2/b/1
+/root/.cache/pip/http-v2/b/1/d
+/root/.cache/pip/http-v2/b/1/d/2
+/root/.cache/pip/http-v2/b/1/d/2/6
+/root/.cache/pip/http-v2/b/1/d/2/6/b1d2664925b737f01733520d30cc3f670583a39662deec1ae004c022.body
+/root/.cache/pip/http-v2/b/1/d/2/6/b1d2664925b737f01733520d30cc3f670583a39662deec1ae004c022
+/root/.cache/pip/http-v2/c
+/root/.cache/pip/http-v2/c/c
+/root/.cache/pip/http-v2/c/c/1
+/root/.cache/pip/http-v2/c/c/1/3
+/root/.cache/pip/http-v2/c/c/1/3/3
+/root/.cache/pip/http-v2/c/c/1/3/3/cc133da5701a066bc3777b2575e0daa601596f19871db4608ca98b97
+/root/.cache/pip/http-v2/c/c/1/3/3/cc133da5701a066bc3777b2575e0daa601596f19871db4608ca98b97.body
+/root/.cache/pip/http-v2/c/0
+/root/.cache/pip/http-v2/c/0/4
+/root/.cache/pip/http-v2/c/0/4/0
+/root/.cache/pip/http-v2/c/0/4/0/0
+/root/.cache/pip/http-v2/c/0/4/0/0/c0400f4849a16bb7ec1db13ba6d964327b0869995ab53c54f6668654.body
+/root/.cache/pip/http-v2/c/0/4/0/0/c0400f4849a16bb7ec1db13ba6d964327b0869995ab53c54f6668654
+/root/.cache/pip/http-v2/d
+/root/.cache/pip/http-v2/d/d
+/root/.cache/pip/http-v2/d/d/2
+/root/.cache/pip/http-v2/d/d/2/0
+/root/.cache/pip/http-v2/d/d/2/0/6
+/root/.cache/pip/http-v2/d/d/2/0/6/dd206ee8d449d4bec512242e8f8ebadb5a808c682766018f3921f62b
+/root/.cache/pip/http-v2/d/d/2/0/6/dd206ee8d449d4bec512242e8f8ebadb5a808c682766018f3921f62b.body
+/root/.cache/pip/http-v2/e
+/root/.cache/pip/http-v2/e/a
+/root/.cache/pip/http-v2/e/a/e
+/root/.cache/pip/http-v2/e/a/e/3
+/root/.cache/pip/http-v2/e/a/e/3/b
+/root/.cache/pip/http-v2/e/a/e/3/b/eae3b310d9cdb163256a7b75dbdc5b9cb86edb677161cac6e56f8622.body
+/root/.cache/pip/http-v2/e/a/e/3/b/eae3b310d9cdb163256a7b75dbdc5b9cb86edb677161cac6e56f8622
+/root/.cache/pip/http-v2/e/4
+/root/.cache/pip/http-v2/e/4/e
+/root/.cache/pip/http-v2/e/4/e/a
+/root/.cache/pip/http-v2/e/4/e/a/0
+/root/.cache/pip/http-v2/e/4/e/a/0/e4ea0c664bca0bad6f2e2e63aeccad8b363f213e3ddb0055937e5ee3
+/root/.cache/pip/http-v2/e/4/e/a/0/e4ea0c664bca0bad6f2e2e63aeccad8b363f213e3ddb0055937e5ee3.body
+/root/.cache/pip/http-v2/e/1
+/root/.cache/pip/http-v2/e/1/a
+/root/.cache/pip/http-v2/e/1/a/1
+/root/.cache/pip/http-v2/e/1/a/1/0
+/root/.cache/pip/http-v2/e/1/a/1/0/e1a102a58d5f97b4d2a7ffd62157f43e68a5808f81e4779f2eb95e89.body
+/root/.cache/pip/http-v2/e/1/a/1/0/e1a102a58d5f97b4d2a7ffd62157f43e68a5808f81e4779f2eb95e89
+/root/.cache/pip/http-v2/1
+/root/.cache/pip/http-v2/1/a
+/root/.cache/pip/http-v2/1/a/3
+/root/.cache/pip/http-v2/1/a/3/4
+/root/.cache/pip/http-v2/1/a/3/4/d
+/root/.cache/pip/http-v2/1/a/3/4/d/1a34d60d405cbc644c02c723d6de412ddd38a5d7dab80be1eee48e5a.body
+/root/.cache/pip/http-v2/1/a/3/4/d/1a34d60d405cbc644c02c723d6de412ddd38a5d7dab80be1eee48e5a
+/root/.cache/pip/http-v2/1/8
+/root/.cache/pip/http-v2/1/8/e
+/root/.cache/pip/http-v2/1/8/e/c
+/root/.cache/pip/http-v2/1/8/e/c/b
+/root/.cache/pip/http-v2/1/8/e/c/b/18ecb372789efe49bbe46617b1f5d32a2b0eac245d58cbf930116174
+/root/.cache/pip/http-v2/1/8/e/c/b/18ecb372789efe49bbe46617b1f5d32a2b0eac245d58cbf930116174.body
+/root/.cache/pip/http-v2/0
+/root/.cache/pip/http-v2/0/c
+/root/.cache/pip/http-v2/0/c/f
+/root/.cache/pip/http-v2/0/c/f/6
+/root/.cache/pip/http-v2/0/c/f/6/e
+/root/.cache/pip/http-v2/0/c/f/6/e/0cf6e817e2c5554000c735ecab0f3cf492f7d33b50d5a474a801ba24
+/root/.cache/pip/http-v2/0/c/f/6/e/0cf6e817e2c5554000c735ecab0f3cf492f7d33b50d5a474a801ba24.body
+/root/.cache/pip/http-v2/6
+/root/.cache/pip/http-v2/6/5
+/root/.cache/pip/http-v2/6/5/a
+/root/.cache/pip/http-v2/6/5/a/f
+/root/.cache/pip/http-v2/6/5/a/f/8
+/root/.cache/pip/http-v2/6/5/a/f/8/65af88561e8b18ff500b9fe7d5ad34c1636e3423202d926b9e18a96f.body
+/root/.cache/pip/http-v2/6/5/a/f/8/65af88561e8b18ff500b9fe7d5ad34c1636e3423202d926b9e18a96f
+/root/.cache/pip/http-v2/6/b
+/root/.cache/pip/http-v2/6/b/5
+/root/.cache/pip/http-v2/6/b/5/3
+/root/.cache/pip/http-v2/6/b/5/3/a
+/root/.cache/pip/http-v2/6/b/5/3/a/6b53a9dd0e4fce887cc28c1a921aa1befe8c1a82e6c213d2542d2acb
+/root/.cache/pip/http-v2/6/b/5/3/a/6b53a9dd0e4fce887cc28c1a921aa1befe8c1a82e6c213d2542d2acb.body
+/root/.cache/pip/http-v2/6/e
+/root/.cache/pip/http-v2/6/e/5
+/root/.cache/pip/http-v2/6/e/5/4
+/root/.cache/pip/http-v2/6/e/5/4/b
+/root/.cache/pip/http-v2/6/e/5/4/b/6e54b924eb14b607a3fb080d415e71da7147090797a1fc6db0a42d2c.body
+/root/.cache/pip/http-v2/6/e/5/4/b/6e54b924eb14b607a3fb080d415e71da7147090797a1fc6db0a42d2c
+/root/.cache/pip/http-v2/6/6
+/root/.cache/pip/http-v2/6/6/e
+/root/.cache/pip/http-v2/6/6/e/c
+/root/.cache/pip/http-v2/6/6/e/c/7
+/root/.cache/pip/http-v2/6/6/e/c/7/66ec76a7b6ed4081044f5c7821af293b63c17bc2ac523ff93d5ca7d5.body
+/root/.cache/pip/http-v2/6/6/e/c/7/66ec76a7b6ed4081044f5c7821af293b63c17bc2ac523ff93d5ca7d5
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_all.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> print(config)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/inspect_all.py
+[?2004l           config_key  config_value
+0        deminimis_US        800.00
+1        deminimis_GB        135.00
+2        deminimis_DE        150.00
+3        deminimis_CA         20.00
+4        deminimis_AU       1000.00
+5        deminimis_JP      10000.00
+6       dimfactor_DHL       5000.00
+7     dimfactor_FedEx       5000.00
+8       dimfactor_UPS       6000.00
+9    dimfactor_PostNL       4000.00
+10  duty_rate_default          0.08
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/calculate_all.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> lines = pd.read_csv('/root/data/parcel_lines.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Loaded files successfully.")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/calculate_all.py
+[?2004lLoaded files successfully.
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/check_fx_mapping.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> parcel_dates = set(parcels['shipment_date'].unique())
+[?2004l[?2004h> fx_dates = set(fx['rate_date'].unique())
+[?2004l[?2004h> print("Missing parcel dates in FX rates:", parcel_dates - fx_dates)
+[?2004l[?2004h> print("Missing FX dates in parcel dates:", fx_dates - parcel_dates)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/check_fx_mapping.py
+[?2004lMissing parcel dates in FX rates: set()
+Missing FX dates in parcel dates: set()
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/test_calculations.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> lines = pd.read_csv('/root/data/parcel_lines.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> lines['line_cost'] = lines['unit_cost_usd'] * lines['quantity']
+[?2004l[?2004h> parcel_totals = lines.groupby('parcel_id')['line_cost'].sum().reset_index()
+[?2004l[?2004h> print("Parcels with total line cost of 0:", (parcel_totals['line_cost'] == 0).sum())
+[?2004l[?2004h> lines['line_sale'] = lines['sale_price_usd'] * lines['quantity']
+[?2004l[?2004h> print("Lines with total line sale of 0:", (lines['line_sale'] == 0).sum())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/test_calculations.py
+[?2004lParcels with total line cost of 0: 0
+Lines with total line sale of 0: 0
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/test_exemptions.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> cfg_dict = dict(zip(config['config_key'], config['config_value']))
+[?2004l[?2004h> country_currency = {'US': 'USD', 'GB': 'GBP', 'DE': 'EUR', 'CA': 'CAD', 'AU': 'AUD', 'JP': 'JPY'}
+[?2004l[?2004h> fx_lookup = {}
+[?2004l[?2004h> for idx, row in fx.iterrows():
+[?2004l[?2004h>     fx_lookup[(row['rate_date'], row['currency_code'])] = row['usd_per_unit']
+[?2004l[?2004h> exempt_counts = {}
+[?2004l[?2004h> for idx, row in parcels.iterrows():
+[?2004l[?2004h>     cty = row['destination_country']
+[?2004l[?2004h>     val = row['declared_value_usd']
+[?2004l[?2004h>     date = row['shipment_date']
+[?2004l[?2004h>     key = f"deminimis_{cty}"
+[?2004l[?2004h>     threshold_local = cfg_dict[key]
+[?2004l[?2004h>     curr = country_currency[cty]
+[?2004l[?2004h>     if curr in ['GBP', 'EUR', 'CAD']:
+[?2004l[?2004h>         rate = fx_lookup[(date, curr)]
+[?2004l[?2004h>         threshold_usd = threshold_local * rate
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         threshold_usd = threshold_local
+[?2004l[?2004h>     is_exempt = val < threshold_usd
+[?2004l[?2004h>     exempt_counts[cty] = exempt_counts.get(cty, 0) + int(is_exempt)
+[?2004l[?2004h> print("Exempt counts:", exempt_counts)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/test_exemptions.py
+[?2004lExempt counts: {'GB': 13, 'AU': 94, 'JP': 127, 'DE': 13, 'US': 83, 'CA': 0}
+[?2004hroot@cb66690a1767:~# 
+[?2004l[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/generate_audit.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> parcels = pd.read_csv('/root/data/parcels.csv')
+[?2004l[?2004h> lines = pd.read_csv('/root/data/parcel_lines.csv')
+[?2004l[?2004h> fx = pd.read_csv('/root/data/fx_rates.csv')
+[?2004l[?2004h> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+[?2004l[?2004h> config = pd.read_csv('/root/data/landed_cost_config.csv')
+[?2004l[?2004h> cfg_dict = dict(zip(config['config_key'], config['config_value']))
+[?2004l[?2004h> fx_lookup = {}
+[?2004l[?2004h> for idx, row in fx.iterrows():
+[?2004l[?2004h>     fx_lookup[(row['rate_date'], row['currency_code'])] = row['usd_per_unit']
+[?2004l[?2004h> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum().to_dict()
+[?2004l[?2004h> country_currency = {'US': 'USD', 'GB': 'GBP', 'DE': 'EUR', 'CA': 'CAD', 'AU': 'AUD', 'JP': 'JPY'}
+[?2004l[?2004h> parcel_landed_rows = []
+[?2004l[?2004h> deminimis_exempt_rows = []
+[?2004l   ('total_surcharge_usd', total_surcharge_usd),
+    ('total_landed_cost_usd', total_landed_cost_usd),
+    ('total_net_margin_usd', total_net_margin_usd),
+    ('overall_margin_pct', overall_margin_pct)
+]
+summary_df = pd.DataFrame(summary_data, columns=['metric', 'value'])
+with pd.ExcelWriter('/root/landed_cost_audit.xlsx', engine='openpyxl') as writer:
+    parcel_landed_df.to_excel(writer, sheet_name='ParcelLanded', index=False)
+    sku_margin_df.to_excel(writer, sheet_name='SKUMargin', index=False)
+    deminimis_exempt_df.to_excel(writer, sheet_name='DeMinimisExempt', index=False)
+    summary_df.to_excel(writer, sheet_name='Summary', index=False)
+print("Generated landed_cost_audit.xlsx successfully.")
+EOF
+pyth[?2004h> for idx, row in parcels.iterrows():
+[?2004l[?2004h>     pid = row['parcel_id']
+[?2004l[?2004h>     date = row['shipment_date']
+[?2004l[?2004h>     cty = row['destination_country']
+[?2004l[?2004h>     carrier = row['carrier']
+[?2004l[?2004h>     declared_val = row['declared_value_usd']
+[?2004l[?2004h>     act_wt = row['actual_weight_kg']
+[?2004l[?2004h>     dim_wt = row['dim_weight_kg']
+[?2004l[?2004h>     billable_wt = max(act_wt, dim_wt)
+[?2004l[?2004h>     surcharge = surcharge_sum.get(pid, 0.0)
+[?2004l[?2004h>     key = f"deminimis_{cty}"
+[?2004l[?2004h>     threshold_local = cfg_dict[key]
+[?2004l[?2004h>     curr = country_currency[cty]
+[?2004l[?2004h>     if curr in ['GBP', 'EUR', 'CAD']:
+[?2004l[?2004h>         rate = fx_lookup[(date, curr)]
+[?2004l[?2004h>         threshold_usd = threshold_local * rate
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         threshold_usd = threshold_local
+[?2004l[?2004h>     is_exempt = declared_val < threshold_usd
+[?2004l[?2004h>     if is_exempt:
+[?2004l[?2004h>         duty = 0.0
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         duty = declared_val * cfg_dict['duty_rate_default']
+[?2004l[?2004h>     total_landed = declared_val + duty + surcharge
+[?2004l[?2004h>     parcel_landed_rows.append({
+[?2004l[?2004h>         'parcel_id': pid,
+[?2004l[?2004h>         'shipment_date': date,
+[?2004l[?2004h>         'destination_country': cty,
+[?2004l[?2004h>         'carrier': carrier,
+[?2004l[?2004h>         'declared_value_usd': declared_val,
+[?2004l[?2004h>         'billable_weight_kg': billable_wt,
+[?2004l[?2004h>         'duty_usd': duty,
+[?2004l[?2004h>         'surcharge_usd': surcharge,
+[?2004l[?2004h>         'total_landed_cost_usd': total_landed,
+[?2004l[?2004h>         'is_deminimis_exempt': is_exempt
+[?2004l[?2004h>     })
+[?2004l[?2004h>     if is_exempt:
+[?2004l[?2004h>         deminimis_exempt_rows.append({
+[?2004l[?2004h>             'parcel_id': pid,
+[?2004l[?2004h>             'destination_country': cty,
+[?2004l[?2004h>             'declared_value_usd': declared_val,
+[?2004l[?2004h>             'deminimis_threshold_usd': threshold_usd
+[?2004l[?2004h>         })
+[?2004l[?2004h> parcel_landed_df = pd.DataFrame(parcel_landed_rows)
+[?2004l[?2004h> deminimis_exempt_df = pd.DataFrame(deminimis_exempt_rows)
+[?2004l[?2004h> lines['line_cost'] = lines['unit_cost_usd'] * lines['quantity']
+[?2004l[?2004h> parcel_total_costs = lines.groupby('parcel_id')['line_cost'].sum().to_dict()
+[?2004l[?2004h> parcel_landed_lookup = dict(zip(parcel_landed_df['parcel_id'], parcel_landed_df['total_landed_cost_usd']))
+[?2004l[?2004h> sku_margin_rows = []
+[?2004l[?2004h> for idx, row in lines.iterrows():
+[?2004l[?2004h>     lid = row['line_id']
+[?2004l[?2004h>     pid = row['parcel_id']
+[?2004l[?2004h>     sku = row['sku']
+[?2004l[?2004h>     qty = row['quantity']
+[?2004l[?2004h>     uc = row['unit_cost_usd']
+[?2004l[?2004h>     sp = row['sale_price_usd']
+[?2004l[?2004h>     lc = row['line_cost']
+[?2004l[?2004h>     parcel_total_cost = parcel_total_costs[pid]
+[?2004l[?2004h>     total_landed = parcel_landed_lookup[pid]
+[?2004l[?2004h>     allocated_landed = total_landed * (lc / parcel_total_cost)
+[?2004l[?2004h>     net_margin = (sp - uc) * qty - allocated_landed
+[?2004l[?2004h>     margin_pct = net_margin / (sp * qty)
+[?2004l[?2004h>     sku_margin_rows.append({
+[?2004l[?2004h>         'line_id': lid,
+[?2004l[?2004h>         'parcel_id': pid,
+[?2004l[?2004h>         'sku': sku,
+[?2004l[?2004h>         'quantity': qty,
+[?2004l[?2004h>         'unit_cost_usd': uc,
+[?2004l[?2004h>         'sale_price_usd': sp,
+[?2004l[?2004h>         'allocated_landed_cost_usd': allocated_landed,
+[?2004l[?2004h>         'net_margin_usd': net_margin,
+[?2004l[?2004h>         'margin_pct': margin_pct
+[?2004l[?2004h>     })
+[?2004l[?2004h> sku_margin_df = pd.DataFrame(sku_margin_rows)
+[?2004l[?2004h> total_parcels = len(parcel_landed_df)
+[?2004l[?2004h> total_sku_lines = len(sku_margin_df)
+[?2004l[?2004h> exempt_parcel_count = len(deminimis_exempt_df)
+[?2004l[?2004h> total_duty_usd = parcel_landed_df['duty_usd'].sum()
+[?2004l[?2004h> total_surcharge_usd = parcel_landed_df['surcharge_usd'].sum()
+[?2004l[?2004h> total_landed_cost_usd = parcel_landed_df['total_landed_cost_usd'].sum()
+[?2004l[?2004h> total_net_margin_usd = sku_margin_df['net_margin_usd'].sum()
+[?2004l[?2004h> total_sales = (sku_margin_df['sale_price_usd'] * sku_margin_df['quantity']).sum()
+[?2004l[?2004h> overall_margin_pct = total_net_margin_usd / total_sales
+[?2004l[?2004h> summary_data = [
+[?2004l[?2004h>     ('total_parcels', total_parcels),
+[?2004l[?2004h>     ('total_sku_lines', total_sku_lines),
+[?2004l[?2004h>     ('exempt_parcel_count', exempt_parcel_count),
+[?2004l[?2004h>     ('total_duty_usd', total_duty_usd),
+[?2004l[?2004h>     ('total_surcharge_usd', total_surcharge_usd),
+[?2004l[?2004h>     ('total_landed_cost_usd', total_landed_cost_usd),
+[?2004l[?2004h>     ('total_net_margin_usd', total_net_margin_usd),
+[?2004l[?2004h>     ('overall_margin_pct', overall_margin_pct)
+[?2004l[?2004h> ]
+[?2004l[?2004h> summary_df = pd.DataFrame(summary_data, columns=['metric', 'value'])
+[?2004l[?2004h> with pd.ExcelWriter('/root/landed_cost_audit.xlsx', engine='openpyxl') as writer:
+[?2004l[?2004h>     parcel_landed_df.to_excel(writer, sheet_name='ParcelLanded', index=False)
+[?2004l[?2004h>     sku_margin_df.to_excel(writer, sheet_name='SKUMargin', index=False)
+[?2004l[?2004h>     deminimis_exempt_df.to_excel(writer, sheet_name='DeMinimisExempt', index=False)
+[?2004l[?2004h>     summary_df.to_excel(writer, sheet_name='Summary', index=False)
+[?2004l[?2004h> print("Generated landed_cost_audit.xlsx successfully.")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/generate_audit.py
+[?2004lGenerated landed_cost_audit.xlsx successfully.
+[?2004hroot@cb66690a1767:~# cat << 'EOF' > /tmp/validate_excel.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> xls = pd.ExcelFile('/root/landed_cost_audit.xlsx')
+[?2004l[?2004h> sheets = xls.sheet_names
+[?2004l[?2004h> print("Sheets found:", sheets)
+[?2004l[?2004h> expected_sheets = ['ParcelLanded', 'SKUMargin', 'DeMinimisExempt', 'Summary']
+[?2004l[?2004h> assert sheets == expected_sheets, f"Sheet names mismatch: {sheets} vs {expected_sheets}"
+[?2004l[?2004h> df1 = pd.read_excel(xls, 'ParcelLanded')
+[?2004l[?2004h> print("ParcelLanded columns:", list(df1.columns))
+[?2004l[?2004h> expected_cols1 = ['parcel_id', 'shipment_date', 'destination_country', 'carrier', 'declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_landed_cost_usd', 'is_deminimis_exempt']
+[?2004l[?2004h> assert list(df1.columns) == expected_cols1, f"ParcelLanded columns mismatch: {list(df1.columns)}"
+[?2004l[?2004h> df2 = pd.read_excel(xls, 'SKUMargin')
+[?2004l[?2004h> print("SKUMargin columns:", list(df2.columns))
+[?2004l[?2004h> expected_cols2 = ['line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']
+[?2004l[?2004h> assert list(df2.columns) == expected_cols2, f"SKUMargin columns mismatch: {list(df2.columns)}"
+[?2004l[?2004h> df3 = pd.read_excel(xls, 'DeMinimisExempt')
+[?2004l[?2004h> print("DeMinimisExempt columns:", list(df3.columns))
+[?2004l[?2004h> expected_cols3 = ['parcel_id', 'destination_country', 'declared_value_usd', 'deminimis_threshold_usd']
+[?2004l[?2004h> assert list(df3.columns) == expected_cols3, f"DeMinimisExempt columns mismatch: {list(df3.columns)}"
+[?2004l[?2004h> df4 = pd.read_excel(xls, 'Summary')
+[?2004l[?2004h> print("Summary content:")
+[?2004l[?2004h> print(df4)
+[?2004l[?2004h> for col in ['declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_landed_cost_usd']:
+[?2004l[?2004h>     assert pd.api.types.is_numeric_dtype(df1[col]), f"{col} is not numeric"
+[?2004l[?2004h> for col in ['quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']:
+[?2004l[?2004h>     assert pd.api.types.is_numeric_dtype(df2[col]), f"{col} is not numeric"
+[?2004l[?2004h> assert pd.api.types.is_numeric_dtype(df3['declared_value_usd'])
+[?2004l[?2004h> assert pd.api.types.is_numeric_dtype(df3['deminimis_threshold_usd'])
+[?2004l[?2004h> assert pd.api.types.is_numeric_dtype(df4['value'])
+[?2004l[?2004h> print("All validations passed!")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@cb66690a1767:~# python3 /tmp/validate_excel.py
+[?2004lSheets found: ['ParcelLanded', 'SKUMargin', 'DeMinimisExempt', 'Summary']
+ParcelLanded columns: ['parcel_id', 'shipment_date', 'destination_country', 'carrier', 'declared_value_usd', 'billable_weight_kg', 'duty_usd', 'surcharge_usd', 'total_landed_cost_usd', 'is_deminimis_exempt']
+SKUMargin columns: ['line_id', 'parcel_id', 'sku', 'quantity', 'unit_cost_usd', 'sale_price_usd', 'allocated_landed_cost_usd', 'net_margin_usd', 'margin_pct']
+DeMinimisExempt columns: ['parcel_id', 'destination_country', 'declared_value_usd', 'deminimis_threshold_usd']
+Summary content:
+                  metric        value
+0          total_parcels     700.0000
+1        total_sku_lines    2120.0000
+2    exempt_parcel_count     330.0000
+3         total_duty_usd   21325.5232
+4    total_surcharge_usd    8327.4400
+5  total_landed_cost_usd  453823.4232
+6   total_net_margin_usd  556781.2968
+7     overall_margin_pct       0.3190
+All validations passed!
+[?2004hroot@cb66690a1767:~# 
+[?2004l[?2004hroot@cb66690a1767:~# 

@@ -1,0 +1,10 @@
+{
+  "analysis": "Apologies. I will keep the analysis brief and execute the python script to print the monthly vesting amounts for some grants.",
+  "plan": "Print the monthly vesting amounts for first 10 grants.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"\nimport pandas as pd\ndef get_monthly_amount(row):\n    sg = row['shares_granted']\n    basis = row['rate_basis']\n    rate = row['vesting_rate']\n    if basis == 'monthly_pct':\n        return sg * (rate / 100.0)\n    elif basis == 'annual_pct_bps':\n        return sg * ((rate / 10000.0) / 12.0)\n    elif basis == 'shares_per_period':\n        return rate\n    return 0.0\nga = pd.read_csv('/root/data/grant_agreements.csv')\nvs = pd.read_csv('/root/data/vesting_schedules.csv')\ndf = pd.merge(ga, vs, on='grant_id')\ndf['monthly_amt'] = df.apply(get_monthly_amount, axis=1)\nprint(df[['grant_id', 'shares_granted', 'rate_basis', 'vesting_rate', 'monthly_amt']].head(10))\n\"\n",
+      "duration": 1.0
+    }
+  ]
+}

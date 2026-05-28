@@ -1,0 +1,106 @@
+{
+    "id": "eeb900cc-a661-4332-bd0e-1794b9a9d5db",
+    "task_name": "06-pharmacy-340b-rebate-workbook",
+    "trial_name": "06-pharmacy-340b-rebate-workbook__EyGzjgB",
+    "trial_uri": "file://<repo>/logs/nop-06/06-pharmacy-340b-rebate-workbook__EyGzjgB",
+    "task_id": {
+        "path": "samples/06-pharmacy-340b-rebate-workbook"
+    },
+    "source": null,
+    "task_checksum": "d9299fb9fbafceccf8014d66930eb663416d0b8563a97ffa19b2cd4d40a905c9",
+    "config": {
+        "task": {
+            "path": "samples/06-pharmacy-340b-rebate-workbook",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "06-pharmacy-340b-rebate-workbook__EyGzjgB",
+        "trials_dir": "logs/nop-06",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "53141b22-8558-419d-a660-0b7885fdf0d7"
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-28T04:03:28.911616Z",
+    "finished_at": "2026-05-28T04:03:37.115229Z",
+    "environment_setup": {
+        "started_at": "2026-05-28T04:03:28.940251Z",
+        "finished_at": "2026-05-28T04:03:31.962066Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-28T04:03:31.962300Z",
+        "finished_at": "2026-05-28T04:03:31.962393Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-28T04:03:31.962592Z",
+        "finished_at": "2026-05-28T04:03:31.962611Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-28T04:03:32.263724Z",
+        "finished_at": "2026-05-28T04:03:35.275427Z"
+    },
+    "step_results": null
+}

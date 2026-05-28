@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 325 (char 326) | Content preview: '{\n  "analysis": "There are 18 paused subscriptions, and all are marked status=\'paused\' and have a pa'...
+
+Please fix these issues and provide a proper JSON response.

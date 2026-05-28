@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); terms_emp = ['E-0707', 'E-1153', 'E-0462', 'E-0408',
+'E-0849', 'E-0906']; print(ga[ga['employee_id'].isin(terms_emp)])"
+    grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+48    G-1048      E-0849  2024-05-01        NSO            2000           TX
+126   G-1126      E-0707  2024-03-01        ISO           20000           WA
+208   G-1208      E-0462  2024-09-01        NSO            2000           CA
+236   G-1236      E-1153  2025-03-01        RSU            4000           MA
+296   G-1296      E-0408  2023-07-01        RSU           12000           MA
+300   G-1300      E-0906  2023-02-01        NSO            8000           MA
+root@9f4ff8d4b796:~#

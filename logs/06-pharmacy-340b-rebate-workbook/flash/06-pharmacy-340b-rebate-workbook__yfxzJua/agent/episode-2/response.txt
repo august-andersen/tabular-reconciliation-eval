@@ -1,0 +1,18 @@
+{
+  "analysis": "Now let's inspect the files in `/root/data` and `/root/data/reference`. I can write a Python script or use cat to see their contents.",
+  "plan": "Use head or python to print some of these files so we can inspect their columns and notes.",
+  "commands": [
+    {
+      "keystrokes": "cat /root/data/reference/disposition_codes.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /root/data/reference/output_layout_hint.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /root/data/medicaid_carve_out_list.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

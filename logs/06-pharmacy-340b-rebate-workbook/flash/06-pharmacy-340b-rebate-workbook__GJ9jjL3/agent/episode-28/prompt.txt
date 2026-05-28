@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import openpyxl
+> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+> ws = wb['Claim Eligibility']
+> print('Headers:', [cell.value for cell in ws[1]])
+> print('Row 2:', [cell.value for cell in ws[2]], [type(cell.value) for cell in ws[2]])
+> "
+Headers: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+Row 2: ['CLM-2026040426', '2026-04-21', 'NDC-10005', 'P-1163', 'MED-FFS-501', 'ineligible_patient'] [<class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>,
+ <class 'str'>, <class 'str'>]
+root@66b764a95aae:~#

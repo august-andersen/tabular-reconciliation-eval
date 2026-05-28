@@ -1,0 +1,17 @@
+New Terminal Output:
+
+)"
+subscription_id
+SUB-00303    3
+SUB-00108    2
+SUB-00366    2
+SUB-00347    2
+SUB-00380    2
+SUB-00157    2
+SUB-00374    2
+SUB-00384    1
+SUB-00311    1
+SUB-00388    1
+Name: count, dtype: int64
+root@38116bf68749:~#
+root@38116bf68749:~#

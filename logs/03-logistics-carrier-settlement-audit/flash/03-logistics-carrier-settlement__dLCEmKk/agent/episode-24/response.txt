@@ -1,0 +1,6 @@
+{
+  "analysis": "The temporary scripts are removed and the completed Excel workbook `/root/carrier_settlement_audit.xlsx` is perfectly built and verified against all criteria. The task is fully complete.",
+  "plan": "I will return the final JSON with `task_complete` set to true.",
+  "commands": [],
+  "task_complete": true
+}

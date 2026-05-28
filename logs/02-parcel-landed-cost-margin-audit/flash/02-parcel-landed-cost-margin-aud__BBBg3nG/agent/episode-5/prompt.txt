@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@cb66690a1767:~# python3 -c "import pandas, openpyxl; print('Pandas/Openpyxl OK')"
+Pandas/Openpyxl OK
+root@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_data.py
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> print('Unique countries:', parcels['destination_country'].unique())
+> print('Unique currencies:', fx['currency_code'].unique())
+> print('FX sample:')
+> print(fx.head())
+> EOF
+root@cb66690a1767:~# python3 /tmp/inspect_data.py
+

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 41 (char 42) | Content preview: '{\n  "analysis": "Wait, let\'s look at this!\nFor SUB-00108:\nAMD-0037 on 2024-11-03: old_arr = 59115.37'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 109 (char 110) | Content preview: '{\n  "analysis": "Let\'s read the descriptions of each basis code very carefully from `vesting_basis_c'...
+
+Please fix these issues and provide a proper JSON response.

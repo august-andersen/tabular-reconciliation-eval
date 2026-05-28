@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "import pandas as pd; g=pd.read_csv('/root/data/grant_agreements.csv'); s=pd.read_csv('/root/data/vesting_schedules.csv'); m=pd.
+merge(g, s, on='grant_id'); print(m.head(2))"
+  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY    2025-02-01            12        2.7778  monthly_pct
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY    2022-11-01            12        2.0833  monthly_pct
+root@1c05363d17f7:~#

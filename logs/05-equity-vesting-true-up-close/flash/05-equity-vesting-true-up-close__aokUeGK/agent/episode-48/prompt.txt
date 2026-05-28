@@ -1,0 +1,69 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "
+> import pandas as pd
+> import numpy as np
+> import os
+>
+> data_dir = '/root/data'
+> grants = pd.read_csv(os.path.join(data_dir, 'grant_agreements.csv'))
+> schedules = pd.read_csv(os.path.join(data_dir, 'vesting_schedules.csv'))
+> events = pd.read_csv(os.path.join(data_dir, 'event_log.csv'))
+>
+> q4_end = pd.Timestamp('2025-12-31')
+> terminations = events[events['event_type'] == 'termination']
+> term_map = terminations.set_index('employee_id')['event_date'].to_dict()
+>
+> def get_completed_months(start_date, target_date):
+>     y_diff = target_date.year - start_date.year
+>     m_diff = target_date.month - start_date.month
+>     months = y_diff * 12 + m_diff
+>     if target_date.day < start_date.day:
+>         months -= 1
+>     return max(0, months)
+>
+> def get_completed_years(start_date, target_date):
+>     y_diff = target_date.year - start_date.year
+>     if (target_date.month, target_date.day) < (start_date.month, start_date.day):
+>         y_diff -= 1
+>     return max(0, y_diff)
+>
+> def get_vested_shares(row, target_date):
+>     start = pd.to_datetime(row['vesting_start'])
+>     target = pd.to_datetime(target_date)
+>     cliff_months = row['cliff_months']
+>     shares_granted = row['shares_granted']
+>     rate = row['vesting_rate']
+>     basis = row['rate_basis']
+>     y_cliff = start.year + (start.month - 1 + cliff_months) // 12
+>     m_cliff = (start.month - 1 + cliff_months) % 12 + 1
+>     cliff_date = pd.Timestamp(year=y_cliff, month=m_cliff, day=1)
+>     if target < cliff_date:
+>         return 0.0
+>     if basis == 'monthly_pct':
+>         months = get_completed_months(start, target)
+>         v = shares_granted * (rate / 100.0) * months
+>     elif basis == 'shares_per_period':
+>         months = get_completed_months(start, target)
+>         v = rate * months
+>     elif basis == 'annual_pct_bps':
+>         years = get_completed_years(start, target)
+>         v = shares_granted * (rate / 10000.0) * years
+>     return min(shares_granted, v)
+>
+> m = pd.merge(grants, schedules, on='grant_id')
+> for idx, row in m.iterrows():
+>     emp_id = row['employee_id']
+>     if emp_id in term_map:
+>         term_date = pd.Timestamp(term_map[emp_id])
+>         v_q4 = get_vested_shares(row, q4_end)
+>         v_term = get_vested_shares(row, term_date)
+>         print(row['grant_id'], emp_id, 'q4:', v_q4, 'term:', v_term, 'term_date:', term_map[emp_id])
+> "
+G-1048 E-0849 q4: 791.6540000000001 term: 833.32 term_date: 2026-01-19
+G-1126 E-0707 q4: 8749.86 term: 9166.52 term_date: 2026-01-22
+G-1208 E-0462 q4: 833.34 term: 1000.008 term_date: 2026-03-16
+G-1236 E-1153 q4: 0.0 term: 0.0 term_date: 2026-02-23
+G-1296 E-0408 q4: 6000.0 term: 6000.0 term_date: 2026-01-19
+G-1300 E-0906 q4: 5332.8 term: 7999.200000000001 term_date: 2026-03-23
+root@1c05363d17f7:~#

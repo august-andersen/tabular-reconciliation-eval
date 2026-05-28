@@ -1,0 +1,51 @@
+New Terminal Output:
+
+root@38116bf68749:~# cat << 'EOF' > inspect_xlsx.py
+> import pandas as pd
+>
+> file_path = '/root/revrec_close_november.xlsx'
+> xl = pd.ExcelFile(file_path)
+> print('Sheet names:', xl.sheet_names)
+>
+> for sname in xl.sheet_names:
+>     df = xl.parse(sname)
+>     print(f'\n--- Sheet: {sname} (shape {df.shape}) ---')
+>     print('Columns:', list(df.columns))
+>     print(df.head(3))
+> EOF
+root@38116bf68749:~# python3 inspect_xlsx.py
+Sheet names: ['Summary', 'RevRecBySubscription', 'DeferredWaterfall', 'Amendments', 'Exceptions']
+
+--- Sheet: Summary (shape (1, 3)) ---
+Columns: ['metric', 'period_recognized_revenue', 'close_status']
+          metric  period_recognized_revenue close_status
+0  November 2024                 2003165.64         Open
+
+--- Sheet: RevRecBySubscription (shape (400, 7)) ---
+Columns: ['subscription_id', 'customer_id', 'product_line', 'arr', 'recognized_revenue', 'pause_applied', 'close_status']
+  subscription_id customer_id product_line       arr  recognized_revenue  pause_applied close_status
+0       SUB-00001   CUST-0056         Core  32523.34             2673.15          False       Closed
+1       SUB-00002   CUST-0184      Support  80086.83             6582.48          False       Closed
+2       SUB-00003   CUST-0151         Core  37713.74             3099.76          False       Closed
+
+--- Sheet: DeferredWaterfall (shape (4, 5)) ---
+Columns: ['product_line', 'opening_deferred', 'billed_in_period', 'recognized_in_period', 'closing_deferred']
+  product_line  opening_deferred  billed_in_period  recognized_in_period  closing_deferred
+0    Analytics        2630680.10         880980.01             436874.29        3074785.82
+1         Core        3164491.30        1196267.17             509852.78        3850905.69
+2   Enterprise        3356765.54        1110846.09             596341.37        3871270.26
+
+--- Sheet: Amendments (shape (60, 7)) ---
+Columns: ['amendment_id', 'subscription_id', 'amendment_type', 'old_arr', 'new_arr', 'amendment_date', 'overlaps_pause']
+  amendment_id subscription_id amendment_type   old_arr   new_arr amendment_date  overlaps_pause
+0     AMD-0001       SUB-00263      downgrade  26680.23  18504.44     2024-11-13           False
+1     AMD-0002       SUB-00274        upgrade  19678.22  23231.48     2024-11-13           False
+2     AMD-0003       SUB-00366      downgrade  48055.87  38336.61     2024-11-23           False
+
+--- Sheet: Exceptions (shape (8, 3)) ---
+Columns: ['subscription_id', 'exception_reason', 'close_status']
+  subscription_id                 exception_reason close_status
+0       SUB-00017  amendment_overlaps_pause_window         Held
+1       SUB-00045  amendment_overlaps_pause_window         Held
+2       SUB-00058  amendment_overlaps_pause_window         Held
+root@38116bf68749:~#

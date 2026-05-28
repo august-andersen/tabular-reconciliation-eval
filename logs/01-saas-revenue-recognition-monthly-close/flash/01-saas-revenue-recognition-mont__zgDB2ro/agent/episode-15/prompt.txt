@@ -1,0 +1,6 @@
+New Terminal Output:
+
+ping paused subscriptions in amendments:', len(m[m.pause_date.notna() & ~m.overlaps]))"
+Non-overlapping paused subscriptions in amendments: 0
+root@c8486129ebdd:~#
+root@c8486129ebdd:~#

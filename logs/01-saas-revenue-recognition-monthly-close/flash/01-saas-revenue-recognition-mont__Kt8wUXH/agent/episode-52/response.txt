@@ -1,0 +1,18 @@
+{
+  "analysis": "There are three types of billing events: invoice, credit, and refund.
+Let's see: how is the billed amount calculated in Sheet 3 (DeferredWaterfall)?
+Sheet 3 column headers: `product_line, opening_deferred, billed_in_period, recognized_in_period, closing_deferred`
+Wait, how is `billed_in_period` calculated?
+Is it the sum of all billing events for each product line in November?
+Let's look at `billing_events.csv`: it has `amount` for each event.
+Wait, let's look at the signs of `amount` in `billing_events.csv`.
+Are invoices positive and credits/refunds negative?
+Let's write a python query to inspect the min, max, and sum of amounts for each event type.",
+  "plan": "Print description of amount by event type.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; bill = pd.read_csv('/root/data/billing_events.csv'); print(bill.groupby('event_type')['amount'].agg(['min', 'max', 'sum', 'count']))\"\n",
+      "duration": 0.5
+    }
+  ]
+}

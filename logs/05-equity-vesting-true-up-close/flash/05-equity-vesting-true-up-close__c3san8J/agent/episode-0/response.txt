@@ -1,0 +1,14 @@
+{
+  "analysis": "The terminal is ready. I need to inspect the data files in `/root/data` and `/root/data/reference` to understand their structure and content.",
+  "plan": "I will list the files in `/root/data` and `/root/data/reference` and display their first few lines to understand their contents and formats.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /root/data\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /root/data/reference\n",
+      "duration": 0.5
+    }
+  ]
+}

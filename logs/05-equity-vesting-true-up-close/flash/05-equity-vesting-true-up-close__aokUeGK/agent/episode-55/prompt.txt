@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 127 (char 128) | Content preview: '{\n  "analysis": "The workbook looks completely correct and conforms to every single specification! L'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/test_calculations.py
+> import pandas as pd
+> import numpy as np
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> lines['line_cost'] = lines['unit_cost_usd'] * lines['quantity']
+> parcel_totals = lines.groupby('parcel_id')['line_cost'].sum().reset_index()
+> print("Parcels with total line cost of 0:", (parcel_totals['line_cost'] == 0).sum())
+> lines['line_sale'] = lines['sale_price_usd'] * lines['quantity']
+> print("Lines with total line sale of 0:", (lines['line_sale'] == 0).sum())
+> EOF
+root@cb66690a1767:~# python3 /tmp/test_calculations.py
+Parcels with total line cost of 0: 0
+Lines with total line sale of 0: 0
+root@cb66690a1767:~#

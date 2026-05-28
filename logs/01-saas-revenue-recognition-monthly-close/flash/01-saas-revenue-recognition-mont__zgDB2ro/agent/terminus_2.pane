@@ -1,0 +1,835 @@
+[?2004hroot@c8486129ebdd:~# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@c8486129ebdd:~# clear
+[?2004l[H[J[3J[?2004hroot@c8486129ebdd:~# ls -la /root
+[?2004ltotal 60
+drwx------ 1 root root 4096 May 28 03:08 [0m[01;34m.[0m
+drwxr-xr-x 1 root root 4096 May 28 03:09 [01;34m..[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.agents[0m
+-rw-r--r-- 1 root root 3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root 4096 May 27 00:04 [01;34m.cache[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.claude[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.codex[0m
+drwxr-xr-x 3 root root 4096 May 28 03:08 [01;34m.config[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.factory[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.gemini[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.github[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.goose[0m
+drwxr-xr-x 3 root root 4096 May 27 13:09 [01;34m.opencode[0m
+-rw-r--r-- 1 root root  161 Apr 22  2024 .profile
+drwxr-xr-x 2 root root 4096 May 27 13:09 [01;34mdata[0m
+[?2004hroot@c8486129ebdd:~# ls -la /root/data
+[?2004ltotal 116
+drwxr-xr-x 2 root root  4096 May 27 13:09 [0m[01;34m.[0m
+drwx------ 1 root root  4096 May 28 03:08 [01;34m..[0m
+-rw-r--r-- 1 root root  3568 May 27 13:09 amendments.csv
+-rw-r--r-- 1 root root 58516 May 27 13:09 billing_events.csv
+-rw-r--r-- 1 root root   115 May 27 13:09 chart_of_accounts.csv
+-rw-r--r-- 1 root root  7900 May 27 13:09 deferred_balance_opening.csv
+-rw-r--r-- 1 root root  1182 May 27 13:09 recognition_rules.csv
+-rw-r--r-- 1 root root 27244 May 27 13:09 subscriptions.csv
+[?2004hroot@c8486129ebdd:~# head -n 5 /root/data/*.csv
+[?2004l==> /root/data/amendments.csv <==
+amendment_id,subscription_id,amendment_type,old_arr,new_arr,amendment_date
+AMD-0001,SUB-00263,downgrade,26680.23,18504.44,2024-11-13
+AMD-0002,SUB-00274,upgrade,19678.22,23231.48,2024-11-13
+AMD-0003,SUB-00366,downgrade,48055.87,38336.61,2024-11-23
+AMD-0004,SUB-00347,upgrade,81344.79,93952.51,2024-11-16
+
+==> /root/data/billing_events.csv <==
+event_id,subscription_id,event_type,event_date,amount
+EVT-000001,SUB-00355,invoice,2024-11-28,4034.13
+EVT-000002,SUB-00210,invoice,2024-11-05,1513.21
+EVT-000003,SUB-00325,invoice,2024-11-09,680.54
+EVT-000004,SUB-00338,invoice,2024-11-14,7873.81
+
+==> /root/data/chart_of_accounts.csv <==
+product_line,revenue_gl,deferred_gl
+Core,4000,2300
+Analytics,4100,2310
+Enterprise,4200,2320
+Support,4300,2330
+
+==> /root/data/deferred_balance_opening.csv <==
+subscription_id,opening_deferred_balance
+SUB-00001,16261.67
+SUB-00002,20021.71
+SUB-00003,21999.68
+SUB-00004,31397.78
+
+==> /root/data/recognition_rules.csv <==
+rule_id,rule_name,condition,recognition_treatment,deferred_treatment,notes
+RR-01,straight_line_active,status=active AND no_pause,daily_straight_line: arr/365,reduce_by_recognized,Standard ASC-606 straight-line over contract term
+RR-02,pause_halt,status=paused,halt: recognized=0 for paused days,hold: deferred unchanged during pause,Recognition halts on pause_date; deferred balance held; no proration across pause window
+RR-03,resume_post_pause,status=active AND prior_pause=True,daily_straight_line: arr/365 from resume_date,reduce_by_recognized from resume_date,Contract term does not extend; remaining recognition compressed
+RR-04,upgrade_amendment,amendment_type=upgrade,prospective: new_arr/365 from amendment_date,recalculate_deferred at new_arr from amendment_date,Prospective treatment; no catch-up entry
+
+==> /root/data/subscriptions.csv <==
+subscription_id,customer_id,arr,product_line,billing_frequency,contract_start,status,pause_date,resume_date
+SUB-00001,CUST-0056,32523.34,Core,annual,2024-04-01,active,,
+SUB-00002,CUST-0184,80086.83,Support,monthly,2024-08-01,active,,
+SUB-00003,CUST-0151,37713.74,Core,monthly,2024-07-01,active,,
+SUB-00004,CUST-0088,37677.33,Analytics,quarterly,2024-02-01,active,,
+[?2004hroot@c8486129ebdd:~# cat /root/data/recognition_rules.csv
+[?2004lrule_id,rule_name,condition,recognition_treatment,deferred_treatment,notes
+RR-01,straight_line_active,status=active AND no_pause,daily_straight_line: arr/365,reduce_by_recognized,Standard ASC-606 straight-line over contract term
+RR-02,pause_halt,status=paused,halt: recognized=0 for paused days,hold: deferred unchanged during pause,Recognition halts on pause_date; deferred balance held; no proration across pause window
+RR-03,resume_post_pause,status=active AND prior_pause=True,daily_straight_line: arr/365 from resume_date,reduce_by_recognized from resume_date,Contract term does not extend; remaining recognition compressed
+RR-04,upgrade_amendment,amendment_type=upgrade,prospective: new_arr/365 from amendment_date,recalculate_deferred at new_arr from amendment_date,Prospective treatment; no catch-up entry
+RR-05,downgrade_amendment,amendment_type=downgrade,prospective: new_arr/365 from amendment_date,reduce_deferred to new_arr from amendment_date,Prospective treatment; recognize credit memo in period
+RR-06,amendment_pause_overlap,amendment_date overlaps pause_window,exception: hold recognition pending CFO review,hold,Flag to Exceptions sheet; close_status=Held
+[?2004hroot@c8486129ebdd:~# wc -l /root/data/*.csv
+[?2004l   61 /root/data/amendments.csv
+ 1201 /root/data/billing_events.csv
+    5 /root/data/chart_of_accounts.csv
+  401 /root/data/deferred_balance_opening.csv
+    7 /root/data/recognition_rules.csv
+  401 /root/data/subscriptions.csv
+ 2076 total
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/subscriptions.csv'); print(df.info()); print(df.describe(include='all')); print(df[df.pause_date.notna() | df.resume_date.notna()][['subscription_id', 'status', 'pause_date', 'resume_date']].to_string())"
+[?2004l<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 400 entries, 0 to 399
+Data columns (total 9 columns):
+ #   Column             Non-Null Count  Dtype  
+---  ------             --------------  -----  
+ 0   subscription_id    400 non-null    object 
+ 1   customer_id        400 non-null    object 
+ 2   arr                400 non-null    float64
+ 3   product_line       400 non-null    object 
+ 4   billing_frequency  400 non-null    object 
+ 5   contract_start     400 non-null    object 
+ 6   status             400 non-null    object 
+ 7   pause_date         18 non-null     object 
+ 8   resume_date        18 non-null     object 
+dtypes: float64(1), object(8)
+memory usage: 28.3+ KB
+None
+       subscription_id customer_id            arr product_line billing_frequency contract_start  status  pause_date resume_date
+count              400         400     400.000000          400               400            400     400          18          18
+unique             400         166            NaN            4                 3             10       2          11          12
+top          SUB-00001   CUST-0103            NaN   Enterprise            annual     2024-08-01  active  2024-11-06  2024-11-22
+freq                 1           6            NaN          117               137             44     382           4           3
+mean               NaN         NaN   62634.941500          NaN               NaN            NaN     NaN         NaN         NaN
+std                NaN         NaN   32757.801796          NaN               NaN            NaN     NaN         NaN         NaN
+min                NaN         NaN    6323.250000          NaN               NaN            NaN     NaN         NaN         NaN
+25%                NaN         NaN   34534.255000          NaN               NaN            NaN     NaN         NaN         NaN
+50%                NaN         NaN   59551.560000          NaN               NaN            NaN     NaN         NaN         NaN
+75%                NaN         NaN   90885.745000          NaN               NaN            NaN     NaN         NaN         NaN
+max                NaN         NaN  119918.200000          NaN               NaN            NaN     NaN         NaN         NaN
+    subscription_id  status  pause_date resume_date
+12        SUB-00013  paused  2024-11-04  2024-11-07
+15        SUB-00016  paused  2024-11-07  2024-11-10
+16        SUB-00017  paused  2024-11-16  2024-11-22
+44        SUB-00045  paused  2024-11-06  2024-11-08
+47        SUB-00048  paused  2024-11-17  2024-11-21
+52        SUB-00053  paused  2024-11-10  2024-11-15
+57        SUB-00058  paused  2024-11-06  2024-11-08
+71        SUB-00072  paused  2024-11-16  2024-11-22
+114       SUB-00115  paused  2024-11-07  2024-11-15
+125       SUB-00126  paused  2024-11-06  2024-11-14
+140       SUB-00141  paused  2024-11-13  2024-11-17
+216       SUB-00217  paused  2024-11-20  2024-11-24
+279       SUB-00280  paused  2024-11-06  2024-11-09
+302       SUB-00303  paused  2024-11-15  2024-11-22
+327       SUB-00328  paused  2024-11-18  2024-11-24
+346       SUB-00347  paused  2024-11-16  2024-11-19
+377       SUB-00378  paused  2024-11-12  2024-11-19
+379       SUB-00380  paused  2024-11-18  2024-11-23
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/subscriptions.csv'); print(df.status.value_counts())"
+[?2004lstatus
+active    382
+paused     18
+Name: count, dtype: int64
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/subscriptions.csv'); print(df['status'].value_counts())"
+[?2004lstatus
+active    382
+paused     18
+Name: count, dtype: int64
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); print(df.groupby('subscription_id').size().max()); print(df.info()); print(df.head(10))"
+[?2004l3
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 60 entries, 0 to 59
+Data columns (total 6 columns):
+ #   Column           Non-Null Count  Dtype  
+---  ------           --------------  -----  
+ 0   amendment_id     60 non-null     object 
+ 1   subscription_id  60 non-null     object 
+ 2   amendment_type   60 non-null     object 
+ 3   old_arr          60 non-null     float64
+ 4   new_arr          60 non-null     float64
+ 5   amendment_date   60 non-null     object 
+dtypes: float64(2), object(4)
+memory usage: 2.9+ KB
+None
+  amendment_id subscription_id amendment_type    old_arr    new_arr amendment_date
+0     AMD-0001       SUB-00263      downgrade   26680.23   18504.44     2024-11-13
+1     AMD-0002       SUB-00274        upgrade   19678.22   23231.48     2024-11-13
+2     AMD-0003       SUB-00366      downgrade   48055.87   38336.61     2024-11-23
+3     AMD-0004       SUB-00347        upgrade   81344.79   93952.51     2024-11-16
+4     AMD-0005       SUB-00380        upgrade   84501.95   91492.39     2024-11-21
+5     AMD-0006       SUB-00157      downgrade   29687.82   23555.67     2024-11-02
+6     AMD-0007       SUB-00349        upgrade  119789.17  155246.26     2024-11-03
+7     AMD-0008       SUB-00303      downgrade   73834.70   66145.96     2024-11-17
+8     AMD-0009       SUB-00066        upgrade  109208.36  148870.32     2024-11-02
+9     AMD-0010       SUB-00017        upgrade   69995.97   78675.19     2024-11-19
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); counts=df.groupby('subscription_id').size(); print(df[df.subscription_id.isin(counts[counts > 1].index)].sort_values('subscription_id'))"
+[?2004l   amendment_id subscription_id amendment_type   old_arr    new_arr amendment_date
+27     AMD-0028       SUB-00108      downgrade  59115.37   37242.27     2024-11-20
+36     AMD-0037       SUB-00108      downgrade  59115.37   37606.39     2024-11-03
+5      AMD-0006       SUB-00157      downgrade  29687.82   23555.67     2024-11-02
+44     AMD-0045       SUB-00157      downgrade  29687.82   20927.34     2024-11-26
+7      AMD-0008       SUB-00303      downgrade  73834.70   66145.96     2024-11-17
+37     AMD-0038       SUB-00303      downgrade  73834.70   58623.05     2024-11-17
+56     AMD-0057       SUB-00303      downgrade  73834.70   53733.60     2024-11-16
+3      AMD-0004       SUB-00347        upgrade  81344.79   93952.51     2024-11-16
+57     AMD-0058       SUB-00347        upgrade  81344.79  104820.85     2024-11-16
+2      AMD-0003       SUB-00366      downgrade  48055.87   38336.61     2024-11-23
+14     AMD-0015       SUB-00366        upgrade  48055.87   63111.25     2024-11-23
+16     AMD-0017       SUB-00374        upgrade  78396.51   97790.66     2024-11-19
+31     AMD-0032       SUB-00374        upgrade  78396.51  102611.57     2024-11-11
+4      AMD-0005       SUB-00380        upgrade  84501.95   91492.39     2024-11-21
+47     AMD-0048       SUB-00380      downgrade  84501.95   53864.95     2024-11-20
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); counts=df.groupby('subscription_id').size(); print('Max count:', counts.max()); print(counts[counts > 1])"
+[?2004lMax count: 3
+subscription_id
+SUB-00108    2
+SUB-00157    2
+SUB-00303    3
+SUB-00347    2
+SUB-00366    2
+SUB-00374    2
+SUB-00380    2
+dtype: int64
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); print(subs[subs.subscription_id.isin(['SUB-00108', 'SUB-00157', 'SUB-00303', 'SUB-00347', 'SUB-00366', 'SUB-00374', 'SUB-00380'])])"
+[?2004l    subscription_id customer_id       arr product_line billing_frequency contract_start  status  pause_date resume_date
+107       SUB-00108   CUST-0139  59115.37         Core           monthly     2024-07-01  active         NaN         NaN
+156       SUB-00157   CUST-0196  29687.82    Analytics         quarterly     2024-02-01  active         NaN         NaN
+302       SUB-00303   CUST-0034  73834.70         Core         quarterly     2024-09-01  paused  2024-11-15  2024-11-22
+346       SUB-00347   CUST-0084  81344.79   Enterprise         quarterly     2024-10-01  paused  2024-11-16  2024-11-19
+365       SUB-00366   CUST-0147  48055.87    Analytics            annual     2024-02-01  active         NaN         NaN
+373       SUB-00374   CUST-0051  78396.51   Enterprise           monthly     2024-05-01  active         NaN         NaN
+379       SUB-00380   CUST-0019  84501.95    Analytics         quarterly     2024-07-01  paused  2024-11-18  2024-11-23
+[?2004hroot@c8486129ebdd:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> subs = pd.read_csv('/root/data/subscriptions.csv')
+[?2004l[?2004h> amends = pd.read_csv('/root/data/amendments.csv')
+[?2004l[?2004h> merged = amends.merge(subs, on='subscription_id', suffixes=('', '_sub'))
+[?2004l[?2004h> merged['amendment_date'] = pd.to_datetime(merged['amendment_date'])
+[?2004l[?2004h> merged['pause_date'] = pd.to_datetime(merged['pause_date'])
+[?2004l[?2004h> merged['resume_date'] = pd.to_datetime(merged['resume_date'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # check overlap: pause_date <= amendment_date <= resume_date
+[?2004l[?2004h> merged['overlaps'] = (merged['amendment_date'] >= merged['pause_date']) & (merged['amendment_date'] <= merged['resume_date'])
+[?2004l[?2004h> print(merged[merged['overlaps']][['amendment_id', 'subscription_id', 'amendment_date', 'pause_date', 'resume_date', 'status']])
+[?2004l[?2004h> "
+[?2004l   amendment_id subscription_id amendment_date pause_date resume_date  status
+3      AMD-0004       SUB-00347     2024-11-16 2024-11-16  2024-11-19  paused
+4      AMD-0005       SUB-00380     2024-11-21 2024-11-18  2024-11-23  paused
+7      AMD-0008       SUB-00303     2024-11-17 2024-11-15  2024-11-22  paused
+9      AMD-0010       SUB-00017     2024-11-19 2024-11-16  2024-11-22  paused
+37     AMD-0038       SUB-00303     2024-11-17 2024-11-15  2024-11-22  paused
+43     AMD-0044       SUB-00058     2024-11-07 2024-11-06  2024-11-08  paused
+46     AMD-0047       SUB-00045     2024-11-06 2024-11-06  2024-11-08  paused
+47     AMD-0048       SUB-00380     2024-11-20 2024-11-18  2024-11-23  paused
+49     AMD-0050       SUB-00141     2024-11-15 2024-11-13  2024-11-17  paused
+52     AMD-0053       SUB-00378     2024-11-13 2024-11-12  2024-11-19  paused
+56     AMD-0057       SUB-00303     2024-11-16 2024-11-15  2024-11-22  paused
+57     AMD-0058       SUB-00347     2024-11-16 2024-11-16  2024-11-19  paused
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); m=amends.merge(subs, on='subscription_id'); print('Total merged:', len(m)); print('Paused count in merged:', m['pause_date'].notna().sum()); print(m[m['pause_date'].notna()][['subscription_id', 'amendment_date', 'pause_date', 'resume_date']])"
+[?2004lTotal merged: 60
+Paused count in merged: 12
+   subscription_id amendment_date  pause_date resume_date
+3        SUB-00347     2024-11-16  2024-11-16  2024-11-19
+4        SUB-00380     2024-11-21  2024-11-18  2024-11-23
+7        SUB-00303     2024-11-17  2024-11-15  2024-11-22
+9        SUB-00017     2024-11-19  2024-11-16  2024-11-22
+37       SUB-00303     2024-11-17  2024-11-15  2024-11-22
+43       SUB-00058     2024-11-07  2024-11-06  2024-11-08
+46       SUB-00045     2024-11-06  2024-11-06  2024-11-08
+47       SUB-00380     2024-11-20  2024-11-18  2024-11-23
+49       SUB-00141     2024-11-15  2024-11-13  2024-11-17
+52       SUB-00378     2024-11-13  2024-11-12  2024-11-19
+56       SUB-00303     2024-11-16  2024-11-15  2024-11-22
+57       SUB-00347     2024-11-16  2024-11-16  2024-11-19
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); m=amends.merge(subs, on='subscription_id'); m['amendment_date'] = pd.to_datetime(m['amendment_date']); m['pause_date'] = pd.to_datetime(m['pause_date']); m['resume_date'] = pd.to_datetime(m['resume_date']); m['overlaps'] = (m['amendment_date'] >= m['pause_date']) & (m['amendment_date'] <= m['resume_date']); print(m[m.overlaps][['subscription_id', 'amendment_date', 'pause_date', 'resume_date']].drop_duplicates())"
+[?2004l   subscription_id amendment_date pause_date resume_date
+3        SUB-00347     2024-11-16 2024-11-16  2024-11-19
+4        SUB-00380     2024-11-21 2024-11-18  2024-11-23
+7        SUB-00303     2024-11-17 2024-11-15  2024-11-22
+9        SUB-00017     2024-11-19 2024-11-16  2024-11-22
+43       SUB-00058     2024-11-07 2024-11-06  2024-11-08
+46       SUB-00045     2024-11-06 2024-11-06  2024-11-08
+47       SUB-00380     2024-11-20 2024-11-18  2024-11-23
+49       SUB-00141     2024-11-15 2024-11-13  2024-11-17
+52       SUB-00378     2024-11-13 2024-11-12  2024-11-19
+56       SUB-00303     2024-11-16 2024-11-15  2024-11-22
+
+[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); m=amends.merge(subs, on='subscription_id'); m['amendment_date'] = pd.to_datetime(m['amendment_date']); m['pause_date'] = pd.to_datetime(m['pause_date']); m['resume_date'] = pd.to_datetime(m['resume_date']); m['overlaps'] = (m['amendment_date'] >= m['pause_date']) & (m['amendment_date'] <= m['resume_date']); print('Non-overlapping paused subscriptions in amendments:', len(m[m.pause_date.notna() & ~m.overlaps]))"
+[?2004lNon-overlapping paused subscriptions in amendments: 0
+[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); amends=pd.read_csv('/root/data/amendments.csv'); paused_subs = subs[subs.pause_date.notna()]['subscription_id'].unique(); amend_subs = amends['subscription_id'].unique(); print('All paused subs:', paused_subs); print('Paused subs with amendments:', [s for s in paused_subs if s in amend_subs]); print('Paused subs without amendments:', [s for s in paused_subs if s not in amend_subs])"
+[?2004lAll paused subs: ['SUB-00013' 'SUB-00016' 'SUB-00017' 'SUB-00045' 'SUB-00048' 'SUB-00053'
+ 'SUB-00058' 'SUB-00072' 'SUB-00115' 'SUB-00126' 'SUB-00141' 'SUB-00217'
+ 'SUB-00280' 'SUB-00303' 'SUB-00328' 'SUB-00347' 'SUB-00378' 'SUB-00380']
+Paused subs with amendments: ['SUB-00017', 'SUB-00045', 'SUB-00058', 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']
+Paused subs without amendments: ['SUB-00013', 'SUB-00016', 'SUB-00048', 'SUB-00053', 'SUB-00072', 'SUB-00115', 'SUB-00126', 'SUB-00217', 'SUB-00280', 'SUB-00328']
+[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; rules=pd.read_csv('/root/data/recognition_rules.csv'); print(rules.to_string())"
+[?2004l  rule_id                rule_name                             condition                           recognition_treatment                                   deferred_treatment                                                                                     notes
+0   RR-01     straight_line_active            status=active AND no_pause                    daily_straight_line: arr/365                                 reduce_by_recognized                                         Standard ASC-606 straight-line over contract term
+1   RR-02               pause_halt                         status=paused              halt: recognized=0 for paused days                hold: deferred unchanged during pause  Recognition halts on pause_date; deferred balance held; no proration across pause window
+2   RR-03        resume_post_pause    status=active AND prior_pause=True   daily_straight_line: arr/365 from resume_date                reduce_by_recognized from resume_date                           Contract term does not extend; remaining recognition compressed
+3   RR-04        upgrade_amendment                amendment_type=upgrade    prospective: new_arr/365 from amendment_date  recalculate_deferred at new_arr from amendment_date                                                  Prospective treatment; no catch-up entry
+4   RR-05      downgrade_amendment              amendment_type=downgrade    prospective: new_arr/365 from amendment_date       reduce_deferred to new_arr from amendment_date                                    Prospective treatment; recognize credit memo in period
+5   RR-06  amendment_pause_overlap  amendment_date overlaps pause_window  exception: hold recognition pending CFO review                                                 hold                                               Flag to Exceptions sheet; close_status=Held
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/subscriptions.csv'); paused=df[df.pause_date.notna()]; print(paused[['subscription_id', 'pause_date', 'resume_date']])"
+[?2004l    subscription_id  pause_date resume_date
+12        SUB-00013  2024-11-04  2024-11-07
+15        SUB-00016  2024-11-07  2024-11-10
+16        SUB-00017  2024-11-16  2024-11-22
+44        SUB-00045  2024-11-06  2024-11-08
+47        SUB-00048  2024-11-17  2024-11-21
+52        SUB-00053  2024-11-10  2024-11-15
+57        SUB-00058  2024-11-06  2024-11-08
+71        SUB-00072  2024-11-16  2024-11-22
+114       SUB-00115  2024-11-07  2024-11-15
+125       SUB-00126  2024-11-06  2024-11-14
+140       SUB-00141  2024-11-13  2024-11-17
+216       SUB-00217  2024-11-20  2024-11-24
+279       SUB-00280  2024-11-06  2024-11-09
+302       SUB-00303  2024-11-15  2024-11-22
+327       SUB-00328  2024-11-18  2024-11-24
+346       SUB-00347  2024-11-16  2024-11-19
+377       SUB-00378  2024-11-12  2024-11-19
+379       SUB-00380  2024-11-18  2024-11-23
+[?2004hroot@c8486129ebdd:~# find /root -type f -not -path '*/.*'
+[?2004l/root/data/chart_of_accounts.csv
+/root/data/subscriptions.csv
+/root/data/amendments.csv
+/root/data/deferred_balance_opening.csv
+/root/data/billing_events.csv
+/root/data/recognition_rules.csv
+[?2004hroot@c8486129ebdd:~# find /root -type f -name "*" | grep -v ".git"
+[?2004l/root/.profile
+/root/.bashrc
+/root/.config/asciinema/install-id
+/root/data/chart_of_accounts.csv
+/root/data/subscriptions.csv
+/root/data/amendments.csv
+/root/data/deferred_balance_opening.csv
+/root/data/billing_events.csv
+/root/data/recognition_rules.csv
+/root/.cache/pip/http-v2/9/9/5/e/9/995e988d523d17c631909f43f388f6665886d9ae60696ba396ea639e.body
+/root/.cache/pip/http-v2/9/9/5/e/9/995e988d523d17c631909f43f388f6665886d9ae60696ba396ea639e
+/root/.cache/pip/http-v2/9/6/7/8/5/967857dd3681a1bb83c9632aad9815556f1da84934ad6aa3be0d7700
+/root/.cache/pip/http-v2/9/6/7/8/5/967857dd3681a1bb83c9632aad9815556f1da84934ad6aa3be0d7700.body
+/root/.cache/pip/http-v2/7/8/5/6/b/7856b7a3b52448942c4da9f73e0439adef11b40376035580e871f894
+/root/.cache/pip/http-v2/7/8/5/6/b/7856b7a3b52448942c4da9f73e0439adef11b40376035580e871f894.body
+/root/.cache/pip/http-v2/7/d/0/6/d/7d06ddc2f8070ce09a5a2290e2020c460e8ab32b6a2c6b69fc06e979
+/root/.cache/pip/http-v2/7/d/0/6/d/7d06ddc2f8070ce09a5a2290e2020c460e8ab32b6a2c6b69fc06e979.body
+/root/.cache/pip/http-v2/4/a/5/b/6/4a5b6f0d76201de4cfd4884f5e95617a1848cf81c8357be4d12cbf6a
+/root/.cache/pip/http-v2/4/a/5/b/6/4a5b6f0d76201de4cfd4884f5e95617a1848cf81c8357be4d12cbf6a.body
+/root/.cache/pip/http-v2/4/0/0/d/b/400db3c9a550719d76958c9c597bfbff6eb98533f684c02cc870de92.body
+/root/.cache/pip/http-v2/4/0/0/d/b/400db3c9a550719d76958c9c597bfbff6eb98533f684c02cc870de92
+/root/.cache/pip/http-v2/5/9/1/a/0/591a0a7ea47d81cffb332bf5e1460e560ce743822558c6f345314d4b
+/root/.cache/pip/http-v2/5/9/1/a/0/591a0a7ea47d81cffb332bf5e1460e560ce743822558c6f345314d4b.body
+/root/.cache/pip/http-v2/8/9/3/a/9/893a9178010858cecf72b523725b46ddedbe6c23406a020810080ab3.body
+/root/.cache/pip/http-v2/8/9/3/a/9/893a9178010858cecf72b523725b46ddedbe6c23406a020810080ab3
+/root/.cache/pip/http-v2/8/f/7/8/a/8f78a59c750512c5eff98117526033c3ddca4a99c7d75426a1ad4942.body
+/root/.cache/pip/http-v2/8/f/7/8/a/8f78a59c750512c5eff98117526033c3ddca4a99c7d75426a1ad4942
+/root/.cache/pip/http-v2/8/5/c/1/6/85c164fcbd6aef323677c7071f231d0cc1be770c5a55692e0a03ec90.body
+/root/.cache/pip/http-v2/8/5/c/1/6/85c164fcbd6aef323677c7071f231d0cc1be770c5a55692e0a03ec90
+/root/.cache/pip/http-v2/b/1/d/2/6/b1d2664925b737f01733520d30cc3f670583a39662deec1ae004c022.body
+/root/.cache/pip/http-v2/b/1/d/2/6/b1d2664925b737f01733520d30cc3f670583a39662deec1ae004c022
+/root/.cache/pip/http-v2/c/c/1/3/3/cc133da5701a066bc3777b2575e0daa601596f19871db4608ca98b97
+/root/.cache/pip/http-v2/c/c/1/3/3/cc133da5701a066bc3777b2575e0daa601596f19871db4608ca98b97.body
+/root/.cache/pip/http-v2/c/0/4/0/0/c0400f4849a16bb7ec1db13ba6d964327b0869995ab53c54f6668654.body
+/root/.cache/pip/http-v2/c/0/4/0/0/c0400f4849a16bb7ec1db13ba6d964327b0869995ab53c54f6668654
+/root/.cache/pip/http-v2/d/d/2/0/6/dd206ee8d449d4bec512242e8f8ebadb5a808c682766018f3921f62b
+/root/.cache/pip/http-v2/d/d/2/0/6/dd206ee8d449d4bec512242e8f8ebadb5a808c682766018f3921f62b.body
+/root/.cache/pip/http-v2/e/a/e/3/b/eae3b310d9cdb163256a7b75dbdc5b9cb86edb677161cac6e56f8622.body
+/root/.cache/pip/http-v2/e/a/e/3/b/eae3b310d9cdb163256a7b75dbdc5b9cb86edb677161cac6e56f8622
+/root/.cache/pip/http-v2/e/4/e/a/0/e4ea0c664bca0bad6f2e2e63aeccad8b363f213e3ddb0055937e5ee3
+/root/.cache/pip/http-v2/e/4/e/a/0/e4ea0c664bca0bad6f2e2e63aeccad8b363f213e3ddb0055937e5ee3.body
+/root/.cache/pip/http-v2/e/1/a/1/0/e1a102a58d5f97b4d2a7ffd62157f43e68a5808f81e4779f2eb95e89.body
+/root/.cache/pip/http-v2/e/1/a/1/0/e1a102a58d5f97b4d2a7ffd62157f43e68a5808f81e4779f2eb95e89
+/root/.cache/pip/http-v2/1/a/3/4/d/1a34d60d405cbc644c02c723d6de412ddd38a5d7dab80be1eee48e5a.body
+/root/.cache/pip/http-v2/1/a/3/4/d/1a34d60d405cbc644c02c723d6de412ddd38a5d7dab80be1eee48e5a
+/root/.cache/pip/http-v2/1/8/e/c/b/18ecb372789efe49bbe46617b1f5d32a2b0eac245d58cbf930116174
+/root/.cache/pip/http-v2/1/8/e/c/b/18ecb372789efe49bbe46617b1f5d32a2b0eac245d58cbf930116174.body
+/root/.cache/pip/http-v2/0/c/f/6/e/0cf6e817e2c5554000c735ecab0f3cf492f7d33b50d5a474a801ba24
+/root/.cache/pip/http-v2/0/c/f/6/e/0cf6e817e2c5554000c735ecab0f3cf492f7d33b50d5a474a801ba24.body
+/root/.cache/pip/http-v2/6/5/a/f/8/65af88561e8b18ff500b9fe7d5ad34c1636e3423202d926b9e18a96f.body
+/root/.cache/pip/http-v2/6/5/a/f/8/65af88561e8b18ff500b9fe7d5ad34c1636e3423202d926b9e18a96f
+/root/.cache/pip/http-v2/6/b/5/3/a/6b53a9dd0e4fce887cc28c1a921aa1befe8c1a82e6c213d2542d2acb
+/root/.cache/pip/http-v2/6/b/5/3/a/6b53a9dd0e4fce887cc28c1a921aa1befe8c1a82e6c213d2542d2acb.body
+/root/.cache/pip/http-v2/6/e/5/4/b/6e54b924eb14b607a3fb080d415e71da7147090797a1fc6db0a42d2c.body
+/root/.cache/pip/http-v2/6/e/5/4/b/6e54b924eb14b607a3fb080d415e71da7147090797a1fc6db0a42d2c
+/root/.cache/pip/http-v2/6/6/e/c/7/66ec76a7b6ed4081044f5c7821af293b63c17bc2ac523ff93d5ca7d5.body
+/root/.cache/pip/http-v2/6/6/e/c/7/66ec76a7b6ed4081044f5c7821af293b63c17bc2ac523ff93d5ca7d5
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); counts=df.groupby('subscription_id').size(); print(df[df.subscription_id.isin(counts[counts > 1].index)].sort_values(['subscription_id', 'amendment_date']))"
+[?2004l   amendment_id subscription_id amendment_type   old_arr    new_arr amendment_date
+36     AMD-0037       SUB-00108      downgrade  59115.37   37606.39     2024-11-03
+27     AMD-0028       SUB-00108      downgrade  59115.37   37242.27     2024-11-20
+5      AMD-0006       SUB-00157      downgrade  29687.82   23555.67     2024-11-02
+44     AMD-0045       SUB-00157      downgrade  29687.82   20927.34     2024-11-26
+56     AMD-0057       SUB-00303      downgrade  73834.70   53733.60     2024-11-16
+7      AMD-0008       SUB-00303      downgrade  73834.70   66145.96     2024-11-17
+37     AMD-0038       SUB-00303      downgrade  73834.70   58623.05     2024-11-17
+3      AMD-0004       SUB-00347        upgrade  81344.79   93952.51     2024-11-16
+57     AMD-0058       SUB-00347        upgrade  81344.79  104820.85     2024-11-16
+2      AMD-0003       SUB-00366      downgrade  48055.87   38336.61     2024-11-23
+14     AMD-0015       SUB-00366        upgrade  48055.87   63111.25     2024-11-23
+31     AMD-0032       SUB-00374        upgrade  78396.51  102611.57     2024-11-11
+16     AMD-0017       SUB-00374        upgrade  78396.51   97790.66     2024-11-19
+47     AMD-0048       SUB-00380      downgrade  84501.95   53864.95     2024-11-20
+4      AMD-0005       SUB-00380        upgrade  84501.95   91492.39     2024-11-21
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/billing_events.csv'); print(df['event_type'].value_counts())"
+[?2004levent_type
+invoice    895
+credit     183
+refund     122
+Name: count, dtype: int64
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/billing_events.csv'); print(df.groupby('event_type')['amount'].agg(['min', 'max', 'sum', 'count']))"
+[?2004l                min      max         sum  count
+event_type                                     
+credit     -4795.52   -71.76  -283345.42    183
+invoice      526.94  9993.18  4442432.87    895
+refund     -1789.19   -48.54   -79572.43    122
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); events=pd.read_csv('/root/data/billing_events.csv'); print('Unmatched event subs:', len(events[~events.subscription_id.isin(subs.subscription_id)]))"
+[?2004lUnmatched event subs: 0
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); open_bal=pd.read_csv('/root/data/deferred_balance_opening.csv'); print('Subs count:', len(subs)); print('Open bal count:', len(open_bal)); print('Unmatched open bal:', len(subs[~subs.subscription_id.isin(open_bal.subscription_id)]))"
+[?2004lSubs count: 400
+Open bal count: 400
+Unmatched open bal: 0
+[?2004hroot@c8486129ebdd:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> subs = pd.read_csv('/root/data/subscriptions.csv')
+[?2004l[?2004h> amends = pd.read_csv('/root/data/amendments.csv')
+[?2004l[?2004h> events = pd.read_csv('/root/data/billing_events.csv')
+[?2004l[?2004h> open_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate net billed in period per subscription
+[?2004l[?2004h> billed = events.groupby('subscription_id')['amount'].sum().reset_index()
+[?2004l[?2004h> billed.columns = ['subscription_id', 'billed_in_period']
+[?2004l[?2004h> 
+[?2004l[?2004h> print(billed.head())
+[?2004l[?2004h> print('Min billed:', billed.billed_in_period.min(), 'Max billed:', billed.billed_in_period.max())
+[?2004l[?2004h> "
+[?2004l  subscription_id  billed_in_period
+0       SUB-00001          -1222.71
+1       SUB-00002           6673.90
+2       SUB-00003           6285.62
+3       SUB-00004           9419.34
+4       SUB-00005           7545.35
+Min billed: -10015.539999999999 Max billed: 61476.4
+[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); df['amendment_date'] = pd.to_datetime(df['amendment_date']); print('Outside Nov:', len(df[(df.amendment_date < '2024-11-01') | (df.amendment_date > '2024-11-30')]))"
+[?2004lOutside Nov: 0
+[?2004hroot@c8486129ebdd:~# cat << 'EOF' > /root/check_calcs.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> subs = pd.read_csv('/root/data/subscriptions.csv')
+[?2004l[?2004h> amends = pd.read_csv('/root/data/amendments.csv')
+[?2004l[?2004h> events = pd.read_csv('/root/data/billing_events.csv')
+[?2004l[?2004h> open_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Convert dates
+[?2004l[?2004h> amends['amendment_date_dt'] = pd.to_datetime(amends['amendment_date'])
+[?2004l[?2004h> subs['pause_date_dt'] = pd.to_datetime(subs['pause_date'])
+[?2004l[?2004h> subs['resume_date_dt'] = pd.to_datetime(subs['resume_date'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Identify Held subscriptions (amendment date overlaps pause window)
+[?2004l[?2004h> held_subs = set()
+[?2004l[?2004h> for idx, row in amends.iterrows():
+[?2004l[?2004h>     sub_id = row['subscription_id']
+[?2004l[?2004h>     sub_row = subs[subs['subscription_id'] == sub_id]
+[?2004l[?2004h>     if len(sub_row) > 0:
+[?2004l[?2004h>         p_date = sub_row['pause_date_dt'].values[0]
+[?2004l[?2004h>         r_date = sub_row['resume_date_dt'].values[0]
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             a_date = row['amendment_date_dt']
+[?2004l[?2004h>             if p_date <= a_date <= r_date:
+[?2004l[?2004h>                 held_subs.add(sub_id)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"Found {len(held_subs)} Held subscriptions: {sorted(list(held_subs))}")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate daily recognition
+[?2004l[?2004h> start_date = pd.to_datetime('2024-11-01')
+[?2004l[?2004h> end_date = pd.to_datetime('2024-11-30')
+[?2004l[?2004h> days = pd.date_range(start_date, end_date)
+[?2004l[?2004h> 
+[?2004l[?2004h> recognized_dict = {}
+[?2004l[?2004h> for idx, sub_row in subs.iterrows():
+[?2004l[?2004h>     sub_id = sub_row['subscription_id']
+[?2004l[?2004h>     if sub_id in held_subs:
+[?2004l[?2004h>         recognized_dict[sub_id] = 0.0
+[?2004l[?2004h>         continue
+[?2004l[?2004h>     
+[?2004l[?2004h>     p_date = sub_row['pause_date_dt']
+[?2004l[?2004h>     r_date = sub_row['resume_date_dt']
+[?2004l[?2004h>     sub_amends = amends[amends['subscription_id'] == sub_id].sort_values(by=['amendment_date_dt', 'amendment_id'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     sub_revenue = 0.0
+[?2004l[?2004h>     for day in days:
+[?2004l[?2004h>         is_paused = False
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             if p_date <= day < r_date:
+[?2004l[?2004h>                 is_paused = True
+[?2004l[?2004h>         
+[?2004l[?2004h>         if is_paused:
+[?2004l[?2004h>             day_rec = 0.0
+[?2004l[?2004h>         else: 
+[?2004l[?2004h>             active_arr = sub_row['arr']
+[?2004l[?2004h>             applicable_amends = sub_amends[sub_amends['amendment_date_dt'] <= day]
+[?2004l[?2004h>             if len(applicable_amends) > 0:
+[?2004l[?2004h>                 active_arr = applicable_amends.iloc[-1]['new_arr']
+[?2004l[?2004h>             day_rec = active_arr / 365.0
+[?2004l[?2004h>         sub_revenue += day_rec
+[?2004l[?2004h>     recognized_dict[sub_id] = round(sub_revenue, 2)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Convert to DataFrame
+[?2004l[?2004h> recognized_df = pd.DataFrame(list(recognized_dict.items()), columns=['subscription_id', 'recognized_revenue'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Merge and calculate components
+[?2004l[?2004h> merged = subs.merge(open_bal, on='subscription_id')
+[?2004l[?2004h> billed = events.groupby('subscription_id')['amount'].sum().reset_index().rename(columns={'amount': 'billed_in_period'})
+[?2004l[?2004h> merged = merged.merge(billed, on='subscription_id', how='left').fillna({'billed_in_period': 0.0})
+[?2004l[?2004h> merged = merged.merge(recognized_df, on='subscription_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate closing deferred
+[?2004l[?2004h> merged['closing_deferred'] = merged['opening_deferred_balance'] + merged['billed_in_period'] - merged['recognized_revenue']
+[?2004l[?2004h> merged['closing_deferred'] = merged['closing_deferred'].round(2)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Summary statistics of columns:")
+[?2004l[?2004h> print(merged[['opening_deferred_balance', 'billed_in_period', 'recognized_revenue', 'closing_deferred']].sum())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@c8486129ebdd:~# python3 /root/check_calcs.py
+[?2004lFound 8 Held subscriptions: ['SUB-00017', 'SUB-00045', 'SUB-00058', 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']
+Summary statistics of columns:
+opening_deferred_balance    11839385.04
+billed_in_period             4079515.02
+recognized_revenue           2003165.64
+closing_deferred            13915734.42
+dtype: float64
+[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# python3 -c "import openpyxl; print('openpyxl installed')"
+[?2004lopenpyxl installed
+[?2004hroot@c8486129ebdd:~# cat << 'EOF' > /root/test_waterfall.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> # load data
+[?2004l[?2004h> subs = pd.read_csv('/root/data/subscriptions.csv')
+[?2004l[?2004h> amends = pd.read_csv('/root/data/amendments.csv')
+[?2004l[?2004h> events = pd.read_csv('/root/data/billing_events.csv')
+[?2004l[?2004h> open_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Convert dates
+[?2004l[?2004h> amends['amendment_date_dt'] = pd.to_datetime(amends['amendment_date'])
+[?2004l[?2004h> subs['pause_date_dt'] = pd.to_datetime(subs['pause_date'])
+[?2004l[?2004h> subs['resume_date_dt'] = pd.to_datetime(subs['resume_date'])
+[?2004l[?2004h> 
+[?2004l[?2004h> held_subs = set()
+[?2004l[?2004h> for idx, row in amends.iterrows():
+[?2004l[?2004h>     sub_id = row['subscription_id']
+[?2004l[?2004h>     sub_row = subs[subs['subscription_id'] == sub_id]
+[?2004l[?2004h>     if len(sub_row) > 0:
+[?2004l[?2004h>         p_date = sub_row['pause_date_dt'].values[0]
+[?2004l[?2004h>         r_date = sub_row['resume_date_dt'].values[0]
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             a_date = row['amendment_date_dt']
+[?2004l[?2004h>             if p_date <= a_date <= r_date:
+[?2004l[?2004h>                 held_subs.add(sub_id)
+[?2004l[?2004h> 
+[?2004l[?2004h> start_date = pd.to_datetime('2024-11-01')
+[?2004l[?2004h> end_date = pd.to_datetime('2024-11-30')
+[?2004l[?2004h> days = pd.date_range(start_date, end_date)
+[?2004l[?2004h> 
+[?2004l[?2004h> recognized_dict = {}
+[?2004l[?2004h> for idx, sub_row in subs.iterrows():
+[?2004l[?2004h>     sub_id = sub_row['subscription_id']
+[?2004l[?2004h>     if sub_id in held_subs:
+[?2004l[?2004h>         recognized_dict[sub_id] = 0.0
+[?2004l[?2004h>         continue
+[?2004l[?2004h>     
+[?2004l[?2004h>     p_date = sub_row['pause_date_dt']
+[?2004l[?2004h>     r_date = sub_row['resume_date_dt']
+[?2004l[?2004h>     sub_amends = amends[amends['subscription_id'] == sub_id].sort_values(by=['amendment_date_dt', 'amendment_id'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     sub_revenue = 0.0
+[?2004l[?2004h>     for day in days:
+[?2004l[?2004h>         is_paused = False
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             if p_date <= day < r_date:
+[?2004l[?2004h>                 is_paused = True
+[?2004l[?2004h>         
+[?2004l[?2004h>         if is_paused:
+[?2004l[?2004h>             day_rec = 0.0
+[?2004l[?2004h>         else: 
+[?2004l[?2004h>             active_arr = sub_row['arr']
+[?2004l[?2004h>             applicable_amends = sub_amends[sub_amends['amendment_date_dt'] <= day]
+[?2004l[?2004h>             if len(applicable_amends) > 0:
+[?2004l[?2004h>                 active_arr = applicable_amends.iloc[-1]['new_arr']
+[?2004l[?2004h>             day_rec = active_arr / 365.0
+[?2004l[?2004h>         sub_revenue += day_rec
+[?2004l[?2004h>     recognized_dict[sub_id] = round(sub_revenue, 2)
+[?2004l[?2004h> 
+[?2004l[?2004h> recognized_df = pd.DataFrame(list(recognized_dict.items()), columns=['subscription_id', 'recognized_revenue'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Merge and calculate components
+[?2004l[?2004h> merged = subs.merge(open_bal, on='subscription_id')
+[?2004l[?2004h> billed = events.groupby('subscription_id')['amount'].sum().reset_index().rename(columns={'amount': 'billed_in_period'})
+[?2004l[?2004h> merged = merged.merge(billed, on='subscription_id', how='left').fillna({'billed_in_period': 0.0})
+[?2004l[?2004h> merged = merged.merge(recognized_df, on='subscription_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Group by product line
+[?2004l[?2004h> waterfall = merged.groupby('product_line').agg({
+[?2004l[?2004h>     'opening_deferred_balance': 'sum',
+[?2004l[?2004h>     'billed_in_period': 'sum',
+[?2004l[?2004h>     'recognized_revenue': 'sum'
+[?2004l[?2004h> }).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> waterfall.columns = ['product_line', 'opening_deferred', 'billed_in_period', 'recognized_in_period']
+[?2004l[?2004h> waterfall['opening_deferred'] = waterfall['opening_deferred'].round(2)
+[?2004l[?2004h> waterfall['billed_in_period'] = waterfall['billed_in_period'].round(2)
+[?2004l[?2004h> waterfall['recognized_in_period'] = waterfall['recognized_in_period'].round(2)
+[?2004l[?2004h> waterfall['closing_deferred'] = waterfall['opening_deferred'] + waterfall['billed_in_period'] - waterfall['recognized_in_period']
+[?2004l[?2004h> waterfall['closing_deferred'] = waterfall['closing_deferred'].round(2)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(waterfall)
+[?2004l[?2004h> print("Reconciles exactly?:", (waterfall['opening_deferred'] + waterfall['billed_in_period'] - waterfall['recognized_in_period'] == waterfall['closing_deferred']).all())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@c8486129ebdd:~# python3 /root/test_waterfall.py
+[?2004l
+
+  product_line  opening_deferred  billed_in_period  recognized_in_period  closing_deferred
+0    Analytics        2630680.10         880980.01             436874.29        3074785.82
+1         Core        3164491.30        1196267.17             509852.78        3850905.69
+2   Enterprise        3356765.54        1110846.09             596341.37        3871270.26
+3      Support        2687448.10         891421.75             460097.20        3118772.65
+Reconciles exactly?: False
+[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# 
+[?2004l[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; import numpy as np; df=pd.DataFrame({'a': [2630680.10], 'b': [880980.01], 'c': [436874.29]}); df['d'] = df['a'] + df['b'] - df['c']; df['d'] = df['d'].round(2); print(df['d'][0]); print(df['a'][0] + df['b'][0] - df['c'][0]); print(df['a'][0] + df['b'][0] - df['c'][0] == df['d'][0])"
+[?2004l3074785.82
+3074785.8200000003
+False
+[?2004hroot@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.DataFrame({'a': [2630680.10, 3164491.30, 3356765.54, 2687448.10], 'b': [880980.01, 1196267.17, 1110846.09, 891421.75], 'c': [436874.29, 509852.78, 596341.37, 460097.20], 'd': [3074785.82, 3850905.69, 3871270.26, 3118772.65]}); print(((df['a'] + df['b'] - df['c']).round(2) == df['d']).all())"
+[?2004lTrue
+[?2004hroot@c8486129ebdd:~# cat << 'EOF' > /root/generate_package.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load datasets
+[?2004l[?2004h> subs = pd.read_csv('/root/data/subscriptions.csv')
+[?2004l[?2004h> amends = pd.read_csv('/root/data/amendments.csv')
+[?2004l[?2004h> events = pd.read_csv('/root/data/billing_events.csv')
+[?2004l[?2004h> open_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Convert dates
+[?2004l[?2004h> amends['amendment_date_dt'] = pd.to_datetime(amends['amendment_date'])
+[?2004l[?2004h> subs['pause_date_dt'] = pd.to_datetime(subs['pause_date'])
+[?2004l[?2004h> subs['resume_date_dt'] = pd.to_datetime(subs['resume_date'])
+[?2004lline[?2004h> 
+[?2004l'[?2004h> # Identify Held subscriptions (amendment date overlaps pause window)
+[?2004l[?2004h> held_subs = set()
+[?2004l[?2004h> for idx, row in amends.iterrows():
+[?2004l[?2004h>     sub_id = row['subscription_id']
+[?2004l[?2004h>     sub_row = subs[subs['subscription_id'] == sub_id]
+[?2004l row [?2004h>     if len(sub_row) > 0:
+[?2004l[?2004h>         p_date = sub_row['pause_date_dt'].values[0]
+[?2004l[?2004h>         r_date = sub_row['resume_date_dt'].values[0]
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             a_date = row['amendment_date_dt']
+[?2004l[?2004h>             if p_date <= a_date <= r_date:
+[?2004l[?2004h>                 held_subs.add(sub_id)
+[?2004l[?2004h> 
+[?2004l      a[?2004h> print(f"Held subscriptions: {sorted(list(held_subs))}")
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Daily Recognition calculation
+[?2004l          [?2004h> start_date = pd.to_datetime('2024-11-01')
+[?2004l[?2004h> end_date = pd.to_datetime('2024-11-30')
+[?2004l[?2004h> days = pd.date_range(start_date, end_date)
+[?2004l[?2004h> 
+[?2004l[?2004h> recognized_dict = {}
+[?2004l[?2004h> for idx, sub_row in subs.iterrows():
+[?2004l[?2004h>     sub_id = sub_row['subscription_id']
+[?2004l[?2004h>     if sub_id in held_subs:
+[?2004le Sheet 5 D[?2004h>         recognized_dict[sub_id] = 0.0
+[?2004l[?2004h>         continue
+[?2004l[?2004h>     
+[?2004lxception_reason, close[?2004h>     p_date = sub_row['pause_date_dt']
+[?2004l[?2004h>     r_date = sub_row['resume_date_dt']
+[?2004l'subscription_id': sub_id, 'exception[?2004h>     sub_amends = amends[amends['subscription_id'] == sub_id].sort_values(by=['amendment_date_dt', 'amendment_id'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     sub_revenue = 0.0
+[?2004l[?2004h>     for day in days:
+[?2004l[?2004h>         is_paused = False
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             if p_date <= day < r_date:
+[?2004l='S[?2004h>                 is_paused = True
+[?2004l[?2004h>         
+[?2004l.to_exc[?2004h>         if is_paused:
+[?2004l[?2004h>             day_rec = 0.0
+[?2004l[?2004h>         else: 
+[?2004l[?2004h>             active_arr = sub_row['arr']
+[?2004leet_name='D[?2004h>             applicable_amends = sub_amends[sub_amends['amendment_date_dt'] <= day]
+[?2004l[?2004h>             if len(applicable_amends) > 0:
+[?2004l[?2004h>                 active_arr = applicable_amends.iloc[-1]['new_arr']
+[?2004l[?2004h>             day_rec = active_arr / 365.0
+[?2004l[?2004h>         sub_revenue += day_rec
+[?2004l[?2004h>     recognized_dict[sub_id] = round(sub_revenue, 2)
+[?2004l[?2004h> 
+[?2004l[?2004h> recognized_df = pd.DataFrame(list(recognized_dict.items()), columns=['subscription_id', 'recognized_revenue'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. Billings calculation
+[?2004l[?2004h> billed = events.groupby('subscription_id')['amount'].sum().reset_index().rename(columns={'amount': 'billed_in_period'})
+[?2004l[?2004h> 
+[?2004l[?2004h> # Create Sheet 2 Data
+[?2004l[?2004h> # Column order: subscription_id, customer_id, product_line, arr, recognized_revenue, pause_applied, close_status
+[?2004l[?2004h> sheet2_df = subs.copy()
+[?2004l[?2004h> sheet2_df = sheet2_df.merge(recognized_df, on='subscription_id')
+[?2004l[?2004h> sheet2_df['pause_applied'] = sheet2_df['pause_date'].notna()
+[?2004l[?2004h> sheet2_df['close_status'] = sheet2_df['subscription_id'].apply(lambda s: 'Held' if s in held_subs else 'Closed')
+[?2004l[?2004h> 
+[?2004l[?2004h> sheet2_cols = ['subscription_id', 'customer_id', 'product_line', 'arr', 'recognized_revenue', 'pause_applied', 'close_status']
+[?2004l[?2004h> sheet2_df = sheet2_df[sheet2_cols].sort_values('subscription_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Create Sheet 1 Data
+[?2004l[?2004h> # Row 1 headers: metric, period_recognized_revenue, close_status
+[?2004l[?2004h> # Row 2 values: November 2024, sum of recognized_revenue, Open (since some are Held)
+[?2004l[?2004h> total_rec = round(sheet2_df['recognized_revenue'].sum(), 2)
+[?2004l[?2004h> sheet1_df = pd.DataFrame([
+[?2004l[?2004h>     {'metric': 'November 2024', 'period_recognized_revenue': total_rec, 'close_status': 'Open'}
+[?2004l[?2004h> ])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Create Sheet 3 Data
+[?2004l[?2004h> # Column order: product_line, opening_deferred, billed_in_period, recognized_in_period, closing_deferred
+[?2004l[?2004h> merged_waterfall = subs.merge(open_bal, on='subscription_id')
+[?2004l[?2004h> merged_waterfall = merged_waterfall.merge(billed, on='subscription_id', how='left').fillna({'billed_in_period': 0.0})
+[?2004l[?2004h> merged_waterfall = merged_waterfall.merge(recognized_df, on='subscription_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> waterfall_agg = merged_waterfall.groupby('product_line').agg({
+[?2004l[?2004h>     'opening_deferred_balance': 'sum',
+[?2004l[?2004h>     'billed_in_period': 'sum',
+[?2004l[?2004h>     'recognized_revenue': 'sum'
+[?2004l[?2004h> }).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> waterfall_agg.columns = ['product_line', 'opening_deferred', 'billed_in_period', 'recognized_in_period']
+[?2004l[?2004h> waterfall_agg['opening_deferred'] = waterfall_agg['opening_deferred'].round(2)
+[?2004l[?2004h> waterfall_agg['billed_in_period'] = waterfall_agg['billed_in_period'].round(2)
+[?2004l[?2004h> waterfall_agg['recognized_in_period'] = waterfall_agg['recognized_in_period'].round(2)
+[?2004l[?2004h> waterfall_agg['closing_deferred'] = (waterfall_agg['opening_deferred'] + waterfall_agg['billed_in_period'] - waterfall_agg['recognized_in_period']).round(2)
+[?2004l[?2004h> 
+[?2004l[?2004h> sheet3_df = waterfall_agg.sort_values('product_line')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Create Sheet 4 Data
+[?2004l[?2004h> # Column order: amendment_id, subscription_id, amendment_type, old_arr, new_arr, amendment_date, overlaps_pause
+[?2004l[?2004h> sheet4_df = amends.copy()
+[?2004l[?2004h> sheet4_df['overlaps_pause'] = False
+[?2004l[?2004h> for idx, row in sheet4_df.iterrows():
+[?2004l[?2004h>     sub_id = row['subscription_id']
+[?2004l[?2004h>     sub_row = subs[subs['subscription_id'] == sub_id]
+[?2004l[?2004h>     if len(sub_row) > 0:
+[?2004l[?2004h>         p_date = sub_row['pause_date_dt'].values[0]
+[?2004l[?2004h>         r_date = sub_row['resume_date_dt'].values[0]
+[?2004l[?2004h>         if not pd.isna(p_date) and not pd.isna(r_date):
+[?2004l[?2004h>             a_date = row['amendment_date_dt']
+[?2004l[?2004h>             if p_date <= a_date <= r_date:
+[?2004l[?2004h>                 sheet4_df.at[idx, 'overlaps_pause'] = True
+[?2004l[?2004h> 
+[?2004l[?2004h> sheet4_cols = ['amendment_id', 'subscription_id', 'amendment_type', 'old_arr', 'new_arr', 'amendment_date', 'overlaps_pause']
+[?2004l[?2004h> sheet4_df = sheet4_df[sheet4_cols].sort_values('amendment_id')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Create Sheet 5 Data
+[?2004l[?2004h> # Column order: subscription_id, exception_reason, close_status
+[?2004l[?2004h> sheet5_df = pd.DataFrame([
+[?2004l[?2004h>     {'subscription_id': sub_id, 'exception_reason': 'amendment_overlaps_pause_window', 'close_status': 'Held'}
+[?2004l[?2004h>     for sub_id in sorted(list(held_subs))
+[?2004l[?2004h> ])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write to Excel
+[?2004l[?2004h> file_path = '/root/revrec_close_november.xlsx'
+[?2004l[?2004h> with pd.ExcelWriter(file_path, engine='openpyxl') as writer:
+[?2004l[?2004h>     sheet1_df.to_excel(writer, sheet_name='Summary', index=False)
+[?2004l[?2004h>     sheet2_df.to_excel(writer, sheet_name='RevRecBySubscription', index=False)
+[?2004l[?2004h>     sheet3_df.to_excel(writer, sheet_name='DeferredWaterfall', index=False)
+[?2004l[?2004h>     sheet4_df.to_excel(writer, sheet_name='Amendments', index=False)
+[?2004l[?2004h>     sheet5_df.to_excel(writer, sheet_name='Exceptions', index=False)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Workbook generated successfully!")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@c8486129ebdd:~# python3 /root/generate_package.py
+[?2004lHeld subscriptions: ['SUB-00017', 'SUB-00045', 'SUB-00058', 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']
+Workbook generated successfully!
+[?2004hroot@c8486129ebdd:~# cat << 'EOF' > /root/verify_package.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> file_path = '/root/revrec_close_november.xlsx'
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load the sheets
+[?2004l[?2004h> xls = pd.ExcelFile(file_path)
+[?2004l[?2004h> print("Sheet names:", xls.sheet_names)
+[?2004l[?2004h> 
+[?2004l[?2004h> for sheet in xls.sheet_names:
+[?2004l[?2004h>     df = pd.read_excel(file_path, sheet_name=sheet)
+[?2004l[?2004h>     print(f"\nSheet: {sheet}")
+[?2004l[?2004h>     print(f"Columns: {list(df.columns)}")
+[?2004l[?2004h>     print(f"Shape: {df.shape}")
+[?2004l[?2004h>     print("First 3 rows:")
+[?2004l[?2004h>     print(df.head(3))
+[?2004l[?2004h> 
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@c8486129ebdd:~# python3 /root/verify_package.py
+[?2004lSheet names: ['Summary', 'RevRecBySubscription', 'DeferredWaterfall', 'Amendments', 'Exceptions']
+
+Sheet: Summary
+Columns: ['metric', 'period_recognized_revenue', 'close_status']
+Shape: (1, 3)
+First 3 rows:
+          metric  period_recognized_revenue close_status
+0  November 2024                 2003165.64         Open
+
+Sheet: RevRecBySubscription
+Columns: ['subscription_id', 'customer_id', 'product_line', 'arr', 'recognized_revenue', 'pause_applied', 'close_status']
+Shape: (400, 7)
+First 3 rows:
+  subscription_id customer_id product_line       arr  recognized_revenue  pause_applied close_status
+0       SUB-00001   CUST-0056         Core  32523.34             2673.15          False       Closed
+1       SUB-00002   CUST-0184      Support  80086.83             6582.48          False       Closed
+2       SUB-00003   CUST-0151         Core  37713.74             3099.76          False       Closed
+
+Sheet: DeferredWaterfall
+Columns: ['product_line', 'opening_deferred', 'billed_in_period', 'recognized_in_period', 'closing_deferred']
+Shape: (4, 5)
+First 3 rows:
+  product_line  opening_deferred  billed_in_period  recognized_in_period  closing_deferred
+0    Analytics        2630680.10         880980.01             436874.29        3074785.82
+1         Core        3164491.30        1196267.17             509852.78        3850905.69
+2   Enterprise        3356765.54        1110846.09             596341.37        3871270.26
+
+Sheet: Amendments
+Columns: ['amendment_id', 'subscription_id', 'amendment_type', 'old_arr', 'new_arr', 'amendment_date', 'overlaps_pause']
+Shape: (60, 7)
+First 3 rows:
+  amendment_id subscription_id amendment_type   old_arr   new_arr amendment_date  overlaps_pause
+0     AMD-0001       SUB-00263      downgrade  26680.23  18504.44     2024-11-13           False
+1     AMD-0002       SUB-00274        upgrade  19678.22  23231.48     2024-11-13           False
+2     AMD-0003       SUB-00366      downgrade  48055.87  38336.61     2024-11-23           False
+
+Sheet: Exceptions
+Columns: ['subscription_id', 'exception_reason', 'close_status']
+Shape: (8, 3)
+First 3 rows:
+  subscription_id                 exception_reason close_status
+0       SUB-00017  amendment_overlaps_pause_window         Held
+1       SUB-00045  amendment_overlaps_pause_window         Held
+2       SUB-00058  amendment_overlaps_pause_window         Held
+[?2004hroot@c8486129ebdd:~# 

@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; subs = pd.read_csv('/root/data/subscriptions.csv'); amends = pd.read_csv('/root/data/amendments.csv'); sub
+s['pause_date'] = pd.to_datetime(subs['pause_date']); subs['resume_date'] = pd.to_datetime(subs['resume_date']); amends['amendment_date'] = pd.to_datetime(amend
+s['amendment_date']); merged = amends.merge(subs, on='subscription_id', how='inner'); merged['overlaps'] = (merged['amendment_date'] >= merged['pause_date']) &
+(merged['amendment_date'] <= merged['resume_date']); print(merged[merged['overlaps']]['subscription_id'].unique())"
+

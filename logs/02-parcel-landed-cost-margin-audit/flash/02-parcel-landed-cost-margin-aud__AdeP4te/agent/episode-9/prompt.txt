@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# python3 -c "
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> print(parcels['shipment_date'].min(), parcels['shipment_date'].max())
+> "
+2025-04-01 2025-04-30
+

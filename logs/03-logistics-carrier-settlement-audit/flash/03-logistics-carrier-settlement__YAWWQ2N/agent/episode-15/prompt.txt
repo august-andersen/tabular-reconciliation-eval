@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# python3 -c "
+> import pandas as pd
+> invoices = pd.read_csv('/root/data/carrier_invoices.csv')
+> accessorials = pd.read_csv('/root/data/accessorials.csv')
+> acc_codes = set(accessorials['accessorial_code'])
+> referenced = set()
+> for codes_str in invoices['accessorial_codes'].dropna():
+>     for c in codes_str.strip().split():
+>         referenced.add(c)
+> missing = referenced - acc_codes
+> print('Missing codes:', missing)
+> "
+Missing codes: set()
+root@d0d1a4eac83d:~#

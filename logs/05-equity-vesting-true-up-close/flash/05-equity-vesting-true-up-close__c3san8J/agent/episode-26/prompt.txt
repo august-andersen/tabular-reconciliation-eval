@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 146 (char 147) | Content preview: '{\n  "analysis": "The 409A Event Register should simply mirror the event log one-for-one, sorted by e'...
+
+Please fix these issues and provide a proper JSON response.

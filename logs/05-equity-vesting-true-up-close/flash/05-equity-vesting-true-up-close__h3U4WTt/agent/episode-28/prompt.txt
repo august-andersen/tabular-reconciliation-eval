@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 35 (char 36) | Content preview: '{\n  "analysis": "This is incredible!\nLet\'s see: we have 380 grants.\nVested this quarter is 210,187.2'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 59 (char 60) | Content preview: '{\n  "analysis": "Wait, the currency codes are GBP, EUR, CAD.\nWait, what about JPY and AUD?\nAre there'...
+
+Please fix these issues and provide a proper JSON response.

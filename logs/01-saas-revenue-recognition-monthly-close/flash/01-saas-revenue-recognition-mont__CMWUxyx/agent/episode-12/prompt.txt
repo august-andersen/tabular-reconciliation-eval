@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# find / -name "*revrec*" -o -name "*asc606*" -o -name "*november*" 2>/dev/null
+

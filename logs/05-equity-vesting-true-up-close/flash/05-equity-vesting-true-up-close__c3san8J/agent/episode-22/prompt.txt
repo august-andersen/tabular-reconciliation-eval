@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 853 (char 854) | Content preview: '{\n  "analysis": "No old workbooks or test scripts were found. We need to be extremely careful and fo'...
+
+Please fix these issues and provide a proper JSON response.

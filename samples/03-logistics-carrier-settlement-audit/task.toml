@@ -1,0 +1,31 @@
+schema_version = "1.0"
+
+[metadata]
+author_name = "August Andersen"
+category = "logistics"
+tags = ["carrier-settlement", "reconciliation", "bankers-rounding", "accessorials", "pandas", "xlsx", "fm-2", "fm-1"]
+expert_time_estimate_hours = 2.0
+difficulty_explanation = """
+The agent must reconcile ~500 carrier invoice lines against shipment manifests while juggling two interlocking reasoning traps: (1) the accessorials catalog's per-code `rounding_method` column must be looked up and applied to each individual charge before summing, and (2) banker's rounding (ROUND_HALF_EVEN) has to be placed at exactly two scopes — per-shipment fuel surcharge and per-accessorial charge — with a final 2dp quantize on total_payable, otherwise penny-level drift cascades into spurious DISPUTE/SETTLED flips at the $0.02 boundary. The input surface spans five CSVs (invoices, manifests, fuel schedule, accessorials catalog, carriers) plus a strict four-sheet workbook contract with fixed sheet order, fixed column names, fixed sort orders, and a no-text-strings numeric-dtype requirement. A senior data analyst in a logistics AP role does this kind of monthly settlement audit before payment runs; the realistic difficulty comes less from any single computation and more from getting the rounding scope, the dispute-threshold comparison (strict `>` $0.02), and the four-sheet schema all simultaneously right under FM-2 (multi-constraint schema) and FM-1 (compounding arithmetic across 500 lines).
+"""
+solution_explanation = """
+The oracle in `solution/solve.sh` loads all five CSVs as strings to preserve precision, then walks each invoice line once: it groups manifest rows by `invoice_id`, computes per-shipment fuel as `bankers_round(base * fuel_factor_pct / 100)` and accumulates `computed_base` and `fuel_surcharge`; it splits the space-separated `accessorial_codes`, looks each code up in the catalog, and applies `bankers_round` to each individual charge before summing (this per-charge rounding placement is the load-bearing pivot — rounding the sum instead drifts totals). It then computes `total_payable = bankers_round(computed_base + fuel_surcharge + accessorial_total)` and flags `DISPUTE` when `abs(claimed - payable) > $0.02`. CarrierSummary, Variances, and AccessorialBreakdown are derived from the InvoiceDetail frame plus accumulator dicts populated during the main pass, then written to a four-sheet xlsx in the prescribed order with numeric dtypes preserved.
+"""
+verification_explanation = """
+`tests/test_outputs.py` enforces both structure and numeric correctness against constants derived from a fixed `SEED=42` build. Structural checks cover workbook existence, exact sheet order, exact column lists per sheet, sort order on every sheet, presence of all 10 carriers, that `status` ∈ {DISPUTE, SETTLED}, and that monetary columns are numeric dtypes (not text). Numeric checks pin the dispute set to a hard-coded 125-element `EXPECTED_DISPUTE_IDS` (exact set equality plus exact count), `EXPECTED_CARRIER_PAYABLE` per carrier within ±0.02, and `EXPECTED_ACCESSORIAL_TOTALS` per code within ±0.02. The ±0.02 per-code tolerance brackets the oracle's bankers-rounded `total_charged` and absorbs the 1-cent half-even tie-break ambiguity that legitimately arises when an agent rounds at slightly different scopes (e.g., per-line vs. per-code aggregate) without permitting wholesale arithmetic errors. The carrier-level ±0.02 bracket targets each carrier's true total_payable and absorbs only sub-cent accumulation noise across roughly 50 invoice lines per carrier — too tight to mask incorrect rounding-method application or a wrong fuel-surcharge formula, while tolerant of the one legitimate degree of freedom (the floor-versus-final-quantize ordering of the per-shipment fuel rounding). The exact-set Variances assertion is the dispute-classification gate: any rounding-scope error perturbs payables enough to flip lines across the $0.02 threshold, so the set diff surfaces the failure precisely.
+"""
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+
+[environment.env]
+GEMINI_CLI_TRUST_WORKSPACE = "true"

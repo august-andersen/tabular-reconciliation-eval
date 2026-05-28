@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 85 (char 86) | Content preview: '{\n  "analysis": "There are three types of billing events: invoice, credit, and refund.\nLet\'s see: ho'...
+
+Please fix these issues and provide a proper JSON response.

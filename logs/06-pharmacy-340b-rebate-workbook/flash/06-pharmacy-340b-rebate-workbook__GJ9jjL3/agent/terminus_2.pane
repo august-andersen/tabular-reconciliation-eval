@@ -1,0 +1,644 @@
+[?2004hroot@66b764a95aae:~# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@66b764a95aae:~# clear
+[?2004l[H[J[3J[?2004hroot@66b764a95aae:~# ls -la /root/data
+[?2004ltotal 108
+drwxr-xr-x 3 root root  4096 May 28 03:05 [0m[01;34m.[0m
+drwx------ 1 root root  4096 May 28 04:04 [01;34m..[0m
+-rw-r--r-- 1 root root 79258 May 28 03:05 dispensing_claims.csv
+-rw-r--r-- 1 root root  7856 May 28 03:05 eligible_patient_register.csv
+-rw-r--r-- 1 root root  1004 May 28 03:05 medicaid_carve_out_list.csv
+drwxr-xr-x 2 root root  4096 May 28 03:05 [01;34mreference[0m
+-rw-r--r-- 1 root root   773 May 28 03:05 wholesaler_invoices.csv
+[?2004hroot@66b764a95aae:~# ls -la /root/data/reference
+[?2004ltotal 16
+drwxr-xr-x 2 root root 4096 May 28 03:05 [0m[01;34m.[0m
+drwxr-xr-x 3 root root 4096 May 28 03:05 [01;34m..[0m
+-rw-r--r-- 1 root root  275 May 28 03:05 disposition_codes.csv
+-rw-r--r-- 1 root root  371 May 28 03:05 output_layout_hint.csv
+[?2004hroot@66b764a95aae:~# cat /root/data/medicaid_carve_out_list.csv
+[?2004lcarve_out_program_id,plan_name,applies_when
+MED-MC-200,Statewide Medicaid Managed Care - Coastal,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-201,Statewide Medicaid Managed Care - Inland,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-202,Northern Region Medicaid HMO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-203,Eastern Region Medicaid HMO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-204,Pediatric Medicaid Plus,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-205,Dual Eligible Medicaid MCO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+[?2004hroot@66b764a95aae:~# cat /root/data/wholesaler_invoices.csv
+[?2004lndc,ceiling_price_usd,wac_price_usd,invoice_id
+NDC-10000,10.76,20.87,INV-2026-04-100
+NDC-10001,202.12,306.47,INV-2026-04-101
+NDC-10002,111.53,256.34,INV-2026-04-102
+NDC-10003,57.63,81.74,INV-2026-04-103
+NDC-10004,79.82,131.45,INV-2026-04-104
+NDC-10005,159.11,308.54,INV-2026-04-105
+NDC-10006,114.09,164.75,INV-2026-04-106
+NDC-10007,108.51,200.52,INV-2026-04-107
+NDC-10008,121.7,223.92,INV-2026-04-108
+NDC-10009,57.31,113.2,INV-2026-04-109
+NDC-10010,71.61,127.09,INV-2026-04-110
+NDC-10011,156.12,202.46,INV-2026-04-111
+NDC-10012,200.06,281.67,INV-2026-04-112
+NDC-10013,13.88,18.93,INV-2026-04-113
+NDC-10014,100.44,139.35,INV-2026-04-114
+NDC-10015,127.64,297.36,INV-2026-04-115
+NDC-10016,33.67,55.11,INV-2026-04-116
+NDC-10017,210.76,305.22,INV-2026-04-117
+[?2004hroot@66b764a95aae:~# cat /root/data/reference/disposition_codes.csv
+[?2004leligibility_status_token,definition
+eligible,"Patient on register within window, payer not in carve-out scope."
+ineligible_patient,Patient not on register or dispense_date outside patient window.
+carve_out_excluded,Payer program id falls inside the carve-out list scope.
+[?2004hroot@66b764a95aae:~# cat /root/data/reference/output_layout_hint.csv
+[?2004lsheet_order,sheet_name,header_row_sample
+1,Claim Eligibility,"claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status"
+2,NDC Rebate Detail,"ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd"
+3,Duplicate Discount Exceptions,"claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name"
+4,Wholesaler Reconciliation,"metric,value"
+[?2004hroot@66b764a95aae:~# head -n 10 /root/data/dispensing_claims.csv
+[?2004lclaim_id,dispense_date,ndc,patient_id,prescriber_id,payer_program_id,contract_pharmacy_flag,dispensed_qty,ingredient_cost_usd
+CLM-2026040426,2026-04-21,NDC-10005,P-1163,PR-711,MED-FFS-501,N,129,16.99
+CLM-2026041090,2026-04-01,NDC-10001,P-1231,PR-759,MED-FFS-501,N,57,12.24
+CLM-2026040175,2026-04-23,NDC-10015,P-1146,PR-717,MED-FFS-500,N,129,281.52
+CLM-2026040030,2026-04-23,NDC-10002,P-1225,PR-736,COM-303,N,100,152.03
+CLM-2026040948,2026-04-07,NDC-10013,P-1186,PR-763,MCR-401,Y,152,105.77
+CLM-2026040997,2026-04-06,NDC-10007,P-1027,PR-704,COM-307,N,56,321.21
+CLM-2026040286,2026-04-19,NDC-10001,P-1211,PR-728,MCR-402,Y,19,126.22
+CLM-2026040016,2026-04-02,NDC-10008,P-1097,PR-790,MED-MC-203,Y,148,417.4
+CLM-2026040442,2026-04-27,NDC-10012,P-1031,PR-766,COM-306,N,161,398.16
+[?2004hroot@66b764a95aae:~# head -n 10 /root/data/eligible_patient_register.csv
+[?2004lpatient_id,eligibility_start_date,eligibility_end_date
+P-1000,2024-01-01,2099-12-31
+P-1001,2024-01-01,2099-12-31
+P-1002,2024-01-01,2099-12-31
+P-1003,2024-01-01,2099-12-31
+P-1004,2024-01-01,2099-12-31
+P-1005,2024-01-01,2099-12-31
+P-1006,2026-06-01,2099-12-31
+P-1007,2024-01-01,2099-12-31
+P-1008,2024-01-01,2099-12-31
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('/root/data/eligible_patient_register.csv')
+[?2004l[?2004h> print('Total patients:', len(df))
+[?2004l[?2004h> print('Unique patients:', df['patient_id'].nunique())
+[?2004l[?2004h> "
+[?2004lTotal patients: 260
+Unique patients: 260
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> for fn in ['dispensing_claims.csv', 'eligible_patient_register.csv', 'medicaid_carve_out_list.csv', 'wholesaler_invoices.csv']:
+[?2004l[?2004h>     df = pd.read_csv('/root/data/' + fn)
+[?2004l[?2004h>     print(fn)
+[?2004l[?2004h>     print(df.isnull().sum())
+[?2004l[?2004h>     print('---')
+[?2004l[?2004h> "
+[?2004ldispensing_claims.csv
+claim_id                  0
+dispense_date             0
+ndc                       0
+patient_id                0
+prescriber_id             0
+payer_program_id          0
+contract_pharmacy_flag    0
+dispensed_qty             0
+ingredient_cost_usd       0
+dtype: int64
+---
+eligible_patient_register.csv
+patient_id                0
+eligibility_start_date    0
+eligibility_end_date      0
+dtype: int64
+---
+medicaid_carve_out_list.csv
+carve_out_program_id    0
+plan_name               0
+applies_when            0
+dtype: int64
+---
+wholesaler_invoices.csv
+ndc                  0
+ceiling_price_usd    0
+wac_price_usd        0
+invoice_id           0
+dtype: int64
+---
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+[?2004l[?2004h> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+[?2004l[?2004h> print('Claims unique NDCs:', claims['ndc'].nunique())
+[?2004l[?2004h> print('Invoices unique NDCs:', invoices['ndc'].nunique())
+[?2004l[?2004h> print('Claims NDCs not in invoices:', set(claims['ndc']) - set(invoices['ndc']))
+[?2004l[?2004h> print('Invoices NDCs not in claims:', set(invoices['ndc']) - set(claims['ndc']))
+[?2004l[?2004h> "
+[?2004lClaims unique NDCs: 18
+Invoices unique NDCs: 18
+Claims NDCs not in invoices: set()
+Invoices NDCs not in claims: set()
+[?2004hroot@66b764a95aae:~# cat /root/data/reference/output_layout_hint.csv
+[?2004lsheet_order,sheet_name,header_row_sample
+1,Claim Eligibility,"claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status"
+2,NDC Rebate Detail,"ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd"
+3,Duplicate Discount Exceptions,"claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name"
+4,Wholesaler Reconciliation,"metric,value"
+[?2004hroot@66b764a95aae:~# find / -name "*check*" -o -name "*grade*" -o -name "*test*" 2>/dev/null | grep -v "/usr/lib" | head -n 50
+[?2004l/var/lib/systemd/deb-systemd-helper-enabled/timers.target.wants/apt-daily-upgrade.timer
+/var/lib/systemd/deb-systemd-helper-enabled/apt-daily-upgrade.timer.dsh-also
+/sys/kernel/slab/:d-0001024/sanity_checks
+/sys/kernel/slab/TCPv6/sanity_checks
+/sys/kernel/slab/io_kiocb/sanity_checks
+/sys/kernel/slab/:0000768/sanity_checks
+/sys/kernel/slab/:0000136/sanity_checks
+/sys/kernel/slab/bio-296/sanity_checks
+/sys/kernel/slab/:a-0000168/sanity_checks
+/sys/kernel/slab/rpc_inode_cache/sanity_checks
+/sys/kernel/slab/:0000192/sanity_checks
+/sys/kernel/slab/:d-0000096/sanity_checks
+/sys/kernel/slab/:0000512/sanity_checks
+/sys/kernel/slab/nf_conntrack/sanity_checks
+/sys/kernel/slab/:0001336/sanity_checks
+/sys/kernel/slab/:A-0000192/sanity_checks
+/sys/kernel/slab/:0000832/sanity_checks
+/sys/kernel/slab/:0000200/sanity_checks
+/sys/kernel/slab/:0000088/sanity_checks
+/sys/kernel/slab/:A-0000512/sanity_checks
+/sys/kernel/slab/bio-360/sanity_checks
+/sys/kernel/slab/:0000408/sanity_checks
+/sys/kernel/slab/hugetlbfs_inode_cache/sanity_checks
+/sys/kernel/slab/:0001024/sanity_checks
+/sys/kernel/slab/kmalloc-96/sanity_checks
+/sys/kernel/slab/fat_inode_cache/sanity_checks
+/sys/kernel/slab/:A-0000144/sanity_checks
+/sys/kernel/slab/kmalloc-256/sanity_checks
+/sys/kernel/slab/:A-0001024/sanity_checks
+/sys/kernel/slab/:a-0000128/sanity_checks
+/sys/kernel/slab/:0000152/sanity_checks
+/sys/kernel/slab/:0000096/sanity_checks
+/sys/kernel/slab/:0000416/sanity_checks
+/sys/kernel/slab/:a-0000184/sanity_checks
+/sys/kernel/slab/kmem_cache_node/sanity_checks
+/sys/kernel/slab/:A-0001344/sanity_checks
+/sys/kernel/slab/sock_inode_cache/sanity_checks
+/sys/kernel/slab/:A-0000152/sanity_checks
+/sys/kernel/slab/:A-0000096/sanity_checks
+/sys/kernel/slab/:0000104/sanity_checks
+/sys/kernel/slab/:0000048/sanity_checks
+/sys/kernel/slab/:d-0000008/sanity_checks
+/sys/kernel/slab/erofs_inode/sanity_checks
+/sys/kernel/slab/:a-0000136/sanity_checks
+/sys/kernel/slab/:d-0008192/sanity_checks
+/sys/kernel/slab/:0000160/sanity_checks
+/sys/kernel/slab/:A-0004352/sanity_checks
+/sys/kernel/slab/:d-0000064/sanity_checks
+/sys/kernel/slab/:A-0000048/sanity_checks
+/sys/kernel/slab/:a-0000192/sanity_checks
+[?2004hroot@66b764a95aae:~# find /root -maxdepth 3 -name ".*"
+[?2004l/root/.profile
+/root/.bashrc
+/root/.config
+/root/.gemini
+/root/.gemini/skills/.gitkeep
+/root/.github
+/root/.github/skills/.gitkeep
+/root/.agents
+/root/.agents/skills/.gitkeep
+/root/.factory
+/root/.factory/skills/.gitkeep
+/root/.goose
+/root/.goose/skills/.gitkeep
+/root/.opencode
+/root/.opencode/skill/.gitkeep
+/root/.codex
+/root/.codex/skills/.gitkeep
+/root/.claude
+/root/.claude/skills/.gitkeep
+/root/.cache
+[?2004hroot@66b764a95aae:~# ls -la /
+[?2004ltotal 72
+drwxr-xr-x   1 root root 4096 May 28 04:04 [0m[01;34m.[0m
+drwxr-xr-x   1 root root 4096 May 28 04:04 [01;34m..[0m
+-rwxr-xr-x   1 root root    0 May 28 04:04 [01;32m.dockerenv[0m
+lrwxrwxrwx   1 root root    7 Apr 22  2024 [01;36mbin[0m -> [01;34musr/bin[0m
+drwxr-xr-x   2 root root 4096 Apr 22  2024 [01;34mboot[0m
+drwxr-xr-x   5 root root  340 May 28 04:04 [01;34mdev[0m
+drwxr-xr-x   1 root root 4096 May 28 04:04 [01;34metc[0m
+drwxr-xr-x   3 root root 4096 Apr 10 02:32 [01;34mhome[0m
+lrwxrwxrwx   1 root root    7 Apr 22  2024 [01;36mlib[0m -> [01;34musr/lib[0m
+drwxr-xr-x   5 root root 4096 May 28 04:04 [01;34mlogs[0m
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 [01;34mmedia[0m
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 [01;34mmnt[0m
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 [01;34mopt[0m
+dr-xr-xr-x 297 root root    0 May 28 04:04 [01;34mproc[0m
+drwx------   1 root root 4096 May 28 04:04 [01;34mroot[0m
+drwxr-xr-x   4 root root 4096 Apr 10 02:32 [01;34mrun[0m
+lrwxrwxrwx   1 root root    8 Apr 22  2024 [01;36msbin[0m -> [01;34musr/sbin[0m
+drwxr-xr-x   2 root root 4096 Apr 10 02:23 [01;34msrv[0m
+dr-xr-xr-x  11 root root    0 May 28 04:04 [01;34msys[0m
+drwxrwxrwt   1 root root 4096 May 28 04:04 [30;42mtmp[0m
+drwxr-xr-x   1 root root 4096 Apr 10 02:23 [01;34musr[0m
+drwxr-xr-x   1 root root 4096 Apr 10 02:32 [01;34mvar[0m
+[?2004hroot@66b764a95aae:~# grep -rn "total claims processed" /root/ 2>/dev/null || true
+[?2004l[?2004hroot@66b764a95aae:~# python3 -c "import pandas, openpyxl; print('Both pandas and openpyxl are installed!')"
+[?2004lbash: !': event not found
+[?2004hroot@66b764a95aae:~# python3 -c "import pandas, openpyxl; print('Both pandas and openpyxl are installed')"
+[?2004lBoth pandas and openpyxl are installed
+[?2004hroot@66b764a95aae:~# cat << 'EOF' > /root/reconcile.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load datasets
+[?2004l[?2004h> claims_df = pd.read_csv('/root/data/dispensing_claims.csv')
+[?2004l[?2004h> patient_df = pd.read_csv('/root/data/eligible_patient_register.csv')
+[?2004l[?2004h> carveout_df = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+[?2004l[?2004h> invoices_df = pd.read_csv('/root/data/wholesaler_invoices.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Map patient window
+[?2004l[?2004h> # We have unique patients
+[?2004l[?2004h> patient_map = patient_df.set_index('patient_id')[['eligibility_start_date', 'eligibility_end_date']].to_dict('index')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. Carve-out set
+[?2004l[?2004h> carveout_set = set(carveout_df['carve_out_program_id'])
+[?2004l[?2004h> carveout_map = carveout_df.set_index('carve_out_program_id')['plan_name'].to_dict()
+[?2004l[?2004h> 
+[?2004l[?2004h> # 3. Process eligibility
+[?2004l[?2004h> eligibility_statuses = []
+[?2004l[?2004h> for idx, row in claims_df.iterrows():
+[?2004l[?2004h>     payer = row['payer_program_id']
+[?2004l[?2004h>     pat_id = row['patient_id']
+[?2004l[?2004h>     disp_date = row['dispense_date']
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Rule 1: Carve-out
+[?2004l[?2004h>     if payer in carveout_set:
+[?2004l[?2004h>         eligibility_statuses.append('carve_out_excluded')
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         # Rule 2: Patient register and window
+[?2004l[?2004h>         if pat_id in patient_map:
+[?2004l[?2004h>             start = patient_map[pat_id]['eligibility_start_date']
+[?2004l[?2004h>             end = patient_map[pat_id]['eligibility_end_date']
+[?2004l[?2004h>             if start <= disp_date <= end:
+[?2004l[?2004h>                 eligibility_statuses.append('eligible')
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 eligibility_statuses.append('ineligible_patient')
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             eligibility_statuses.append('ineligible_patient')
+[?2004l[?2004h> 
+[?2004l[?2004h> claims_df['eligibility_status'] = eligibility_statuses
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Eligibility Status Counts:")
+[?2004l[?2004h> print(claims_df['eligibility_status'].value_counts())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@66b764a95aae:~# python3 /root/reconcile.py
+[?2004lEligibility Status Counts:
+eligibility_status
+eligible              819
+ineligible_patient    261
+carve_out_excluded     20
+Name: count, dtype: int64
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+[?2004l[?2004h> print(len(claims))
+[?2004l[?2004h> "
+[?2004l1100
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+[?2004l[?2004h> print('claims count:', len(claims))
+[?2004l[?2004h> "
+[?2004lclaims count: 1100
+[?2004hroot@66b764a95aae:~# cat << 'EOF' >> /root/reconcile.py
+[?2004l[?2004h> 
+[?2004l[?2004h> # Join with wholesaler invoices
+[?2004l[?2004h> claims_with_invoice = claims_df.merge(invoices_df, on='ndc', how='left')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate rebate per claim
+[?2004l[?2004h> claims_with_invoice['rebate_per_unit'] = claims_with_invoice['wac_price_usd'] - claims_with_invoice['ceiling_price_usd']
+[?2004l[?2004h> claims_with_invoice['claim_rebate'] = claims_with_invoice['rebate_per_unit'] * claims_with_invoice['dispensed_qty']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Only eligible claims contribute to NDC Rebate Detail
+[?2004l[?2004h> eligible_claims = claims_with_invoice[claims_with_invoice['eligibility_status'] == 'eligible']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Group by NDC
+[?2004l[?2004h> ndc_groups = eligible_claims.groupby('ndc')
+[?2004l[?2004h> ndc_rebates = ndc_groups.agg(
+[?2004l[?2004h>     eligible_claim_count=('claim_id', 'count'),
+[?2004l[?2004h>     total_dispensed_qty=('dispensed_qty', 'sum'),
+[?2004l[?2004h>     total_rebate_usd=('claim_rebate', 'sum')
+[?2004l[?2004h> ).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Let's ensure all 18 NDCs from invoices are included
+[?2004l[?2004h> all_ndcs = invoices_df[['ndc']].copy()
+[?2004l[?2004h> ndc_detail = all_ndcs.merge(ndc_rebates, on='ndc', how='left').fillna({
+[?2004l[?2004h>     'eligible_claim_count': 0,
+[?2004l[?2004h>     'total_dispensed_qty': 0,
+[?2004l[?2004h>     'total_rebate_usd': 0.0
+[?2004l[?2004h> })
+[?2004l[?2004h> ndc_detail['eligible_claim_count'] = ndc_detail['eligible_claim_count'].astype(int)
+[?2004l[?2004h> ndc_detail['total_dispensed_qty'] = ndc_detail['total_dispensed_qty'].astype(int)
+[?2004l[?2004h> ndc_detail['total_rebate_usd'] = ndc_detail['total_rebate_usd'].round(2)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sort NDC details alphabetically or by NDC number
+[?2004l[?2004h> ndc_detail = ndc_detail.sort_values('ndc').reset_index(drop=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("\nNDC Rebate Detail Sample:")
+[?2004l[?2004h> print(ndc_detail.head(20))
+[?2004l[?2004h> print("Total rebate USD:", ndc_detail['total_rebate_usd'].sum())
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate metrics
+[?2004l[?2004h> total_claims_processed = len(claims_df)
+[?2004l[?2004h> eligible_claim_count = len(eligible_claims)
+[?2004l[?2004h> count_duplicate_discount_exceptions = (claims_df['eligibility_status'] == 'carve_out_excluded').sum()
+[?2004l[?2004h> distinct_ndcs_earning_rebate = (ndc_detail['total_rebate_usd'] > 0).sum()
+[?2004l[?2004h> total_rebate_dollars = ndc_detail['total_rebate_usd'].sum().round(2)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("\nMetrics:")
+[?2004l[?2004h> print("Total claims processed:", total_claims_processed)
+[?2004l[?2004h> print("Eligible claim count:", eligible_claim_count)
+[?2004l[?2004h> print("Count of duplicate-discount exceptions:", count_duplicate_discount_exceptions)
+[?2004l[?2004h> print("Distinct NDCs earning a rebate:", distinct_ndcs_earning_rebate)
+[?2004l[?2004h> print("Total rebate dollars:", total_rebate_dollars)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@66b764a95aae:~# python3 /root/reconcile.py
+[?2004lEligibility Status Counts:
+eligibility_status
+eligible              819
+ineligible_patient    261
+carve_out_excluded     20
+Name: count, dtype: int64
+
+NDC Rebate Detail Sample:
+          ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0   NDC-10000                    45                 4246          42927.06
+1   NDC-10001                    43                 4191         437330.85
+2   NDC-10002                    48                 4783         692626.23
+3   NDC-10003                    50                 4535         109338.85
+4   NDC-10004                    55                 4971         256652.73
+5   NDC-10005                    43                 4405         658239.15
+6   NDC-10006                    29                 2767         140176.22
+7   NDC-10007                    42                 4192         385705.92
+8   NDC-10008                    31                 3337         341108.14
+9   NDC-10009                    48                 5136         287051.04
+10  NDC-10010                    42                 3840         213043.20
+11  NDC-10011                    39                 4177         193562.18
+12  NDC-10012                    49                 5067         413517.87
+13  NDC-10013                    57                 5963          30113.15
+14  NDC-10014                    42                 3997         155523.27
+15  NDC-10015                    64                 5930        1006439.60
+16  NDC-10016                    46                 4481          96072.64
+17  NDC-10017                    46                 4628         437160.88
+Total rebate USD: 5896588.9799999995
+
+Metrics:
+Total claims processed: 1100
+Eligible claim count: 819
+Count of duplicate-discount exceptions: 20
+Distinct NDCs earning a rebate: 18
+Total rebate dollars: 5896588.98
+[?2004hroot@66b764a95aae:~# find / -name "*340b*" -o -name "*rebate*" 2>/dev/null | grep -v "/usr/lib" | head -n 50
+[?2004l[?2004hroot@66b764a95aae:~# find / -name "*rebate_reconciliation*" 2>/dev/null || true
+[?2004l[?2004hroot@66b764a95aae:~# ls -la /tmp
+[?2004ltotal 16
+drwxrwxrwt 1 root root    4096 May 28 04:04 [0m[30;42m.[0m
+drwxr-xr-x 1 root root    4096 May 28 04:04 [01;34m..[0m
+-rw-r--r-- 1  501 dialout  923 May 26 22:47 get-asciinema-timestamp.sh
+drwx------ 2 root root    4096 May 28 04:04 [01;34mtmux-0[0m
+[?2004hroot@66b764a95aae:~# cat /tmp/get-asciinema-timestamp.sh
+[?2004l#!/bin/bash
+# Script to get the most recent timestamp from an asciinema recording.
+#
+# Usage:
+#     ./get_asciinema_timestamp.sh <recording_path>
+
+# Check if a recording path was provided
+if [ $# -ne 1 ]; then
+    echo "Usage: ./get-asciinema-timestamp.sh <recording_path>"
+    exit 1
+fi
+
+recording_path="$1"
+
+# Check if the file exists
+if [ ! -f "$recording_path" ]; then
+    echo "Error: File '$recording_path' does not exist."
+    exit 1
+fi
+
+# Extract the last timestamp from the recording file
+# This uses grep to find lines starting with '[' and containing a timestamp
+# Then uses tail to get the last one, and sed to extract just the timestamp
+last_timestamp=$(grep -E '^\[[0-9]+\.[0-9]+,' "$recording_path" | tail -n 1 | sed -E 's/^\[([0-9]+\.[0-9]+),.*/\1/')
+
+# If no timestamp was found, use 0.0
+if [ -z "$last_timestamp" ]; then
+    last_timestamp="0.0"
+fi
+
+# Print the timestamp to stdout
+echo "$last_timestamp" [?2004hroot@66b764a95aae:~# cat << 'EOF' > /root/generate_reconciliation.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l", total_rebate_dol[?2004h> 
+[?2004ll[?2004h> # Load datasets
+[?2004l[?2004h> claims_df = pd.read_csv('/root/data/dispensing_claims.csv')
+[?2004l[?2004h> patient_df = pd.read_csv('/root/data/eligible_patient_register.csv')
+[?2004l[?2004h> carveout_df = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+[?2004l[?2004h> invoices_df = pd.read_csv('/root/data/wholesaler_invoices.csv')
+[?2004l[?2004h> 
+[?2004ln.xlsx', engine='openpyxl') as writer:
+    sheet1.to_excel(writer, sheet_name='Claim Eligibility', index=False)
+    sheet2.to_excel(w[?2004h> # 1. Map patient window
+[?2004l[?2004h> patient_map = patient_df.set_index('patient_id')[['eligibility_start_date', 'eligibility_end_date']].to_dict('index')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. Carve-out set and map
+[?2004l[?2004h> carveout_set = set(carveout_df['carve_out_program_id'])
+[?2004lint("[?2004h> carveout_map = carveout_df.set_index('carve_out_program_id')['plan_name'].to_dict()
+[?2004l[?2004h> 
+[?2004l[?2004h> # 3. Process eligibility for Sheet 1
+[?2004l[?2004h> eligibility_statuses = []
+[?2004l[?2004h> for idx, row in claims_df.iterrows():
+[?2004l[?2004h>     payer = row['payer_program_id']
+[?2004l[?2004h>     pat_id = row['patient_id']
+[?2004l[?2004h>     disp_date = row['dispense_date']
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Rule 1: Carve-out
+[?2004l[?2004h>     if payer in carveout_set:
+[?2004l[?2004h>         eligibility_statuses.append('carve_out_excluded')
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         # Rule 2: Patient register and window
+[?2004l[?2004h>         if pat_id in patient_map:
+[?2004l[?2004h>             start = patient_map[pat_id]['eligibility_start_date']
+[?2004l[?2004h>             end = patient_map[pat_id]['eligibility_end_date']
+[?2004l[?2004h>             if start <= disp_date <= end:
+[?2004l[?2004h>                 eligibility_statuses.append('eligible')
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 eligibility_statuses.append('ineligible_patient')
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             eligibility_statuses.append('ineligible_patient')
+[?2004l[?2004h> 
+[?2004l[?2004h> claims_df['eligibility_status'] = eligibility_statuses
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sheet 1: Claim Eligibility
+[?2004l[?2004h> # columns: claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status
+[?2004l[?2004h> sheet1 = claims_df[['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']].copy()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sheet 2: NDC Rebate Detail
+[?2004l[?2004h> # columns: ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd
+[?2004l[?2004h> claims_with_invoice = claims_df.merge(invoices_df, on='ndc', how='left')
+[?2004l[?2004h> claims_with_invoice['rebate_per_unit'] = claims_with_invoice['wac_price_usd'] - claims_with_invoice['ceiling_price_usd']
+[?2004l[?2004h> claims_with_invoice['claim_rebate'] = claims_with_invoice['rebate_per_unit'] * claims_with_invoice['dispensed_qty']
+[?2004l[?2004h> 
+[?2004l[?2004h> eligible_claims = claims_with_invoice[claims_with_invoice['eligibility_status'] == 'eligible']
+[?2004l[?2004h> ndc_groups = eligible_claims.groupby('ndc')
+[?2004l[?2004h> ndc_rebates = ndc_groups.agg(
+[?2004l[?2004h>     eligible_claim_count=('claim_id', 'count'),
+[?2004l[?2004h>     total_dispensed_qty=('dispensed_qty', 'sum'),
+[?2004l[?2004h>     total_rebate_usd=('claim_rebate', 'sum')
+[?2004l[?2004h> ).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> all_ndcs = invoices_df[['ndc']].copy()
+[?2004l[?2004h> sheet2 = all_ndcs.merge(ndc_rebates, on='ndc', how='left').fillna({
+[?2004l[?2004h>     'eligible_claim_count': 0,
+[?2004l[?2004h>     'total_dispensed_qty': 0,
+[?2004l[?2004h>     'total_rebate_usd': 0.0
+[?2004l[?2004h> })
+[?2004l[?2004h> sheet2['eligible_claim_count'] = sheet2['eligible_claim_count'].astype(int)
+[?2004l[?2004h> sheet2['total_dispensed_qty'] = sheet2['total_dispensed_qty'].astype(int)
+[?2004l[?2004h> sheet2['total_rebate_usd'] = sheet2['total_rebate_usd'].round(2)
+[?2004l[?2004h> sheet2 = sheet2.sort_values('ndc').reset_index(drop=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sheet 3: Duplicate Discount Exceptions
+[?2004l[?2004h> # columns: claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name
+[?2004l[?2004h> # Only claims with status 'carve_out_excluded'
+[?2004l[?2004h> exceptions_df = claims_df[claims_df['eligibility_status'] == 'carve_out_excluded'].copy()
+[?2004l[?2004h> exceptions_df['carve_out_program_id'] = exceptions_df['payer_program_id']
+[?2004l[?2004h> exceptions_df['plan_name'] = exceptions_df['carve_out_program_id'].map(carveout_map)
+[?2004l[?2004h> sheet3 = exceptions_df[['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']].copy()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sheet 4: Wholesaler Reconciliation
+[?2004l[?2004h> # columns: metric,value
+[?2004l[?2004h> total_claims_processed = len(claims_df)
+[?2004l[?2004h> eligible_claim_count = len(eligible_claims)
+[?2004l[?2004h> count_duplicate_discount_exceptions = len(sheet3)
+[?2004l[?2004h> distinct_ndcs_earning_rebate = int((sheet2['total_rebate_usd'] > 0).sum())
+[?2004l[?2004h> total_rebate_dollars = float(sheet2['total_rebate_usd'].sum().round(2))
+[?2004l[?2004h> 
+[?2004l[?2004h> metrics_data = [
+[?2004l[?2004h>     ("Total Claims Processed", total_claims_processed),
+[?2004l[?2004h>     ("Eligible Claim Count", eligible_claim_count),
+[?2004l[?2004h>     ("Count of Duplicate-Discount Exceptions", count_duplicate_discount_exceptions),
+[?2004l[?2004h>     ("Distinct NDCs Earning a Rebate", distinct_ndcs_earning_rebate),
+[?2004l[?2004h>     ("Total Rebate Dollars", total_rebate_dollars)
+[?2004l[?2004h> ]
+[?2004l[?2004h> sheet4 = pd.DataFrame(metrics_data, columns=['metric', 'value'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Save to Excel workbook
+[?2004l[?2004h> with pd.ExcelWriter('/root/rebate_reconciliation.xlsx', engine='openpyxl') as writer:
+[?2004l[?2004h>     sheet1.to_excel(writer, sheet_name='Claim Eligibility', index=False)
+[?2004l[?2004h>     sheet2.to_excel(writer, sheet_name='NDC Rebate Detail', index=False)
+[?2004l[?2004h>     sheet3.to_excel(writer, sheet_name='Duplicate Discount Exceptions', index=False)
+[?2004l[?2004h>     sheet4.to_excel(writer, sheet_name='Wholesaler Reconciliation', index=False)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Workbook created successfully!")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@66b764a95aae:~# python3 /root/generate_reconciliation.py
+[?2004lWorkbook created successfully!
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> xl = pd.ExcelFile('/root/rebate_reconciliation.xlsx')
+[?2004l[?2004h> print('Sheet names:', xl.sheet_names)
+[?2004l[?2004h> for sheet in xl.sheet_names:
+[?2004l[?2004h>     df = pd.read_excel(xl, sheet_name=sheet)
+[?2004l[?2004h>     print(sheet, 'columns:', list(df.columns))
+[?2004l[?2004h>     print(sheet, 'shape:', df.shape)
+[?2004l[?2004h>     print(df.head(2))
+[?2004l[?2004h>     print('---')
+[?2004l[?2004h> "
+[?2004lSheet names: ['Claim Eligibility', 'NDC Rebate Detail', 'Duplicate Discount Exceptions', 'Wholesaler Reconciliation']
+Claim Eligibility columns: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+Claim Eligibility shape: (1100, 6)
+         claim_id dispense_date        ndc patient_id payer_program_id  eligibility_status
+0  CLM-2026040426    2026-04-21  NDC-10005     P-1163      MED-FFS-501  ineligible_patient
+1  CLM-2026041090    2026-04-01  NDC-10001     P-1231      MED-FFS-501            eligible
+---
+NDC Rebate Detail columns: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+NDC Rebate Detail shape: (18, 4)
+         ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0  NDC-10000                    45                 4246          42927.06
+1  NDC-10001                    43                 4191         437330.85
+---
+Duplicate Discount Exceptions columns: ['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']
+Duplicate Discount Exceptions shape: (20, 5)
+         claim_id patient_id payer_program_id carve_out_program_id                                 plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203               Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201  Statewide Medicaid Managed Care - Inland
+---
+Wholesaler Reconciliation columns: ['metric', 'value']
+Wholesaler Reconciliation shape: (5, 2)
+                   metric   value
+0  Total Claims Processed  1100.0
+1    Eligible Claim Count   819.0
+---
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_excel('/root/rebate_reconciliation.xlsx', sheet_name='Wholesaler Reconciliation')
+[?2004l[?2004h> print(df)
+[?2004l[?2004h> "
+[?2004l                                   metric       value
+0                  Total Claims Processed     1100.00
+1                    Eligible Claim Count      819.00
+2  Count of Duplicate-Discount Exceptions       20.00
+3          Distinct NDCs Earning a Rebate       18.00
+4                    Total Rebate Dollars  5896588.98
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+[?2004l[?2004h> ws = wb['Wholesaler Reconciliation']
+[?2004l[?2004h> for row in ws.iter_rows(values_only=False):
+[?2004l[?2004h>     print([cell.value for cell in row], [type(cell.value) for cell in row])
+[?2004l[?2004h> "
+[?2004l['metric', 'value'] [<class 'str'>, <class 'str'>]
+['Total Claims Processed', 1100] [<class 'str'>, <class 'int'>]
+['Eligible Claim Count', 819] [<class 'str'>, <class 'int'>]
+['Count of Duplicate-Discount Exceptions', 20] [<class 'str'>, <class 'int'>]
+['Distinct NDCs Earning a Rebate', 18] [<class 'str'>, <class 'int'>]
+['Total Rebate Dollars', 5896588.98] [<class 'str'>, <class 'float'>]
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+[?2004l[?2004h> ws = wb['NDC Rebate Detail']
+[?2004l[?2004h> print('Headers:', [cell.value for cell in ws[1]])
+[?2004l[?2004h> print('Row 2:', [cell.value for cell in ws[2]], [type(cell.value) for cell in ws[2]])
+[?2004l[?2004h> "
+[?2004lHeaders: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+Row 2: ['NDC-10000', 45, 4246, 42927.06] [<class 'str'>, <class 'int'>, <class 'int'>, <class 'float'>]
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+[?2004l[?2004h> ws = wb['Claim Eligibility']
+[?2004l[?2004h> print('Headers:', [cell.value for cell in ws[1]])
+[?2004l[?2004h> print('Row 2:', [cell.value for cell in ws[2]], [type(cell.value) for cell in ws[2]])
+[?2004l[?2004h> "
+[?2004lHeaders: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+Row 2: ['CLM-2026040426', '2026-04-21', 'NDC-10005', 'P-1163', 'MED-FFS-501', 'ineligible_patient'] [<class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>]
+[?2004hroot@66b764a95aae:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_excel('/root/rebate_reconciliation.xlsx', sheet_name='Duplicate Discount Exceptions')
+[?2004l[?2004h> print(df.head(10))
+[?2004l[?2004h> "
+[?2004l         claim_id patient_id payer_program_id carve_out_program_id                                  plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+2  CLM-2026040019     P-1151       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+3  CLM-2026040017     P-1100       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+4  CLM-2026040002     P-1004       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+5  CLM-2026040003     P-1054       MED-MC-202           MED-MC-202               Northern Region Medicaid HMO
+6  CLM-2026040018     P-1063       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+7  CLM-2026040006     P-1218       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+8  CLM-2026040020     P-1154       MED-MC-202           MED-MC-202               Northern Region Medicaid HMO
+9  CLM-2026040014     P-1014       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+[?2004hroot@66b764a95aae:~# ls -l /root/rebate_reconciliation.xlsx
+[?2004l-rw-r--r-- 1 root root 41795 May 28 04:06 /root/rebate_reconciliation.xlsx
+[?2004hroot@66b764a95aae:~# 

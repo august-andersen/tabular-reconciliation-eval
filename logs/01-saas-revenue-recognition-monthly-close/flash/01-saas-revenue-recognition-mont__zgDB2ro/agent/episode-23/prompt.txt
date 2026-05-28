@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/billing_events.csv'); print(df['event_type'].value_counts())"
+event_type
+invoice    895
+credit     183
+refund     122
+Name: count, dtype: int64
+root@c8486129ebdd:~#

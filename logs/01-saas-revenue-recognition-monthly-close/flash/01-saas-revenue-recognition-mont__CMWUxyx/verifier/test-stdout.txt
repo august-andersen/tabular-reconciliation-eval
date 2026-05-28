@@ -1,0 +1,174 @@
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 3.6 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 14.0 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 13.4 MB/s eta 0:00:00
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 10 items
+
+../tests/test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens PASSED [ 10%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order PASSED [ 20%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row PASSED [ 30%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant PASSED [ 40%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue FAILED [ 50%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum PASSED [ 60%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_pause_applied_set FAILED [ 70%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_exceptions_set PASSED [ 80%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line FAILED [ 90%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps PASSED [100%]
+
+=================================== FAILURES ===================================
+___________ TestRevRecWorkbook.test_summary_total_recognized_revenue ___________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff83df7aa0>
+
+    def test_summary_total_recognized_revenue(self):
+        """Summary B2 must match oracle total recognized revenue (tol 0.01)."""
+        wb    = load_workbook()
+        ws    = wb["Summary"]
+        truth = compute_oracle_truth()
+        got_val = ws["B2"].value
+        assert got_val is not None, "Summary B2 is empty; expected total recognized revenue"
+        try:
+            got = float(got_val)
+        except (TypeError, ValueError):
+            raise AssertionError(
+                f"Summary B2 is not numeric: {got_val!r}"
+            )
+        expect = truth["total_recognized"]
+>       assert abs(got - expect) <= 0.01, (
+            f"Summary B2 (period recognized revenue) mismatch: "
+            f"expected {expect}, got {got}, diff={abs(got - expect):.4f}"
+        )
+E       AssertionError: Summary B2 (period recognized revenue) mismatch: expected 2001368.84, got 2003165.64, diff=1796.8000
+E       assert 1796.7999999998137 <= 0.01
+E        +  where 1796.7999999998137 = abs((2003165.64 - 2001368.84))
+
+/tests/test_outputs.py:317: AssertionError
+__________________ TestRevRecWorkbook.test_pause_applied_set ___________________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff9cf51b20>
+
+    def test_pause_applied_set(self):
+        """Set of subscription_ids with pause_applied=True must match oracle truth exactly."""
+        wb    = load_workbook()
+        df    = read_sheet_df(wb, "RevRecBySubscription")
+        truth = compute_oracle_truth()
+    
+        # Parse pause_applied column; accept True/False/true/false/TRUE/FALSE/1/0
+        def parse_bool(v) -> bool:
+            if isinstance(v, bool):
+                return v
+            if isinstance(v, (int, float)):
+                return bool(v)
+            if isinstance(v, str):
+                return v.strip().lower() in ("true", "1", "yes")
+            return False
+    
+        df["pause_applied_bool"] = df["pause_applied"].apply(parse_bool)
+        got_paused = set(df[df["pause_applied_bool"]]["subscription_id"].tolist())
+        expect_paused = truth["paused_sub_ids"]
+>       assert got_paused == expect_paused, (
+            f"pause_applied set mismatch.\n"
+            f"  Expected count: {len(expect_paused)}\n"
+            f"  Got count:      {len(got_paused)}\n"
+            f"  Missing:        {expect_paused - got_paused}\n"
+            f"  Extra:          {got_paused - expect_paused}"
+        )
+E       AssertionError: pause_applied set mismatch.
+E           Expected count: 10
+E           Got count:      18
+E           Missing:        set()
+E           Extra:          {'SUB-00058', 'SUB-00378', 'SUB-00380', 'SUB-00141', 'SUB-00045', 'SUB-00303', 'SUB-00017', 'SUB-00347'}
+E       assert {'SUB-00013',...B-00053', ...} == {'SUB-00013',...B-00115', ...}
+E         
+E         Extra items in the left set:
+E         'SUB-00058'
+E         'SUB-00378'
+E         'SUB-00380'
+E         'SUB-00141'
+E         'SUB-00045'...
+E         
+E         ...Full output truncated (25 lines hidden), use '-vv' to show
+
+/tests/test_outputs.py:357: AssertionError
+_________ TestRevRecWorkbook.test_waterfall_recognized_by_product_line _________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff83df4bc0>
+
+    def test_waterfall_recognized_by_product_line(self):
+        """DeferredWaterfall recognized_in_period must match oracle per product line (tol 0.05)."""
+        wb    = load_workbook()
+        df    = read_sheet_df(wb, "DeferredWaterfall")
+        truth = compute_oracle_truth()
+        truth_wf = truth["waterfall"].set_index("product_line")
+        tol = 0.05
+        for _, row in df.iterrows():
+            pl = row["product_line"]
+            assert pl in truth_wf.index, (
+                f"DeferredWaterfall has unexpected product_line {pl!r}"
+            )
+            try:
+                got_rec = float(row["recognized_in_period"])
+            except (TypeError, ValueError):
+                raise AssertionError(
+                    f"DeferredWaterfall.recognized_in_period for {pl!r} is non-numeric: "
+                    f"{row['recognized_in_period']!r}"
+                )
+            expect_rec = float(truth_wf.loc[pl, "recognized_in_period"])
+>           assert abs(got_rec - expect_rec) <= tol, (
+                f"DeferredWaterfall.recognized_in_period mismatch for product_line={pl!r}: "
+                f"expected {expect_rec:.2f}, got {got_rec:.2f}, "
+                f"diff={abs(got_rec - expect_rec):.4f}"
+            )
+E           AssertionError: DeferredWaterfall.recognized_in_period mismatch for product_line='Core': expected 510186.48, got 509852.78, diff=333.7000
+E           assert 333.69999999995343 <= 0.05
+E            +  where 333.69999999995343 = abs((509852.78 - 510186.48))
+
+/tests/test_outputs.py:400: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_exceptions_set
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_pause_applied_set
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line
+========================= 3 failed, 7 passed in 0.88s ==========================

@@ -1,0 +1,10 @@
+{
+  "analysis": "Aha! All vesting starts are on the 1st day of the month! This is a huge simplification because vesting increments will happen exactly on the 1st of each month.",
+  "plan": "Let's double-check the vesting logic. If all vesting starts are on the 1st of the month, let's understand how vesting works per month. Let's see how vesting rates are defined and how they translate to monthly shares.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > test3.py\nimport pandas as pd\nschedules = pd.read_csv('data/vesting_schedules.csv')\nprint(schedules['rate_basis'].unique())\nfor basis in schedules['rate_basis'].unique():\n    print(schedules[schedules['rate_basis'] == basis].head(3))\nEOF\npython3 test3.py\n",
+      "duration": 0.5
+    }
+  ]
+}

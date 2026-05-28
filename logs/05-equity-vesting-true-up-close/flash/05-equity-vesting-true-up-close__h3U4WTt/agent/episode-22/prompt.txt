@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > test8.py
+> import pandas as pd
+> import numpy as np
+> from test7 import calculate_vesting, df
+> events = pd.read_csv('data/event_log.csv')
+> terms = events[events['event_type'] == 'termination'].set_index('employee_id')
+> for gid in ['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300']:
+>     row = df[df['grant_id'] == gid].iloc[0]
+>     term_date = terms.loc[row['employee_id'], 'event_date']
+>     prior = calculate_vesting(row, pd.Timestamp('2025-12-31'))
+>     end_hypo = calculate_vesting(row, pd.Timestamp('2026-03-31'))
+>     print(f"{gid} ({row['employee_id']}): start={row['vesting_start']}, cliff={row['cliff_months']}, shares={row['shares_granted']}, term={term_date}, prior={
+prior:.4f}, end_hypo={end_hypo:.4f}")
+> EOF
+root@71679224fdc5:~# python3 test8.py
+G-1000 on 2025-12-31: 0.0
+G-1000 on 2026-03-31: 1444.4560000000001
+G-1048 (E-0849): start=2024-05-01, cliff=12, shares=2000, term=2026-01-19, prior=791.6540, end_hypo=916.6520
+G-1126 (E-0707): start=2024-03-01, cliff=12, shares=20000, term=2026-01-22, prior=8749.8600, end_hypo=9999.8400
+G-1208 (E-0462): start=2024-09-01, cliff=12, shares=2000, term=2026-03-16, prior=833.3400, end_hypo=1000.0080
+G-1236 (E-1153): start=2025-03-01, cliff=0, shares=4000, term=2026-02-23, prior=600.0000, end_hypo=800.0000
+G-1296 (E-0408): start=2023-07-01, cliff=12, shares=12000, term=2026-01-19, prior=7250.0000, end_hypo=8000.0000
+G-1300 (E-0906): start=2023-02-01, cliff=12, shares=8000, term=2026-03-23, prior=7554.8000, end_hypo=8000.0000
+root@71679224fdc5:~#

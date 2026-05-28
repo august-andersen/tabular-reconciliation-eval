@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/subscriptions.csv'); print(df.status.value_counts())"
+

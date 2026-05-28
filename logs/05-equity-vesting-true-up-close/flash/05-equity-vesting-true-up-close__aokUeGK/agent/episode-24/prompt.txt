@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 92 (char 93) | Content preview: '{\n  "analysis": "Excellent. For annual_pct_bps grants, cliff_months is indeed either 12 or 0.\nLet\'s '...
+
+Please fix these issues and provide a proper JSON response.

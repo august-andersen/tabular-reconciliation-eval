@@ -1,0 +1,41 @@
+New Terminal Output:
+root@ff997fef558b:~# ls -la /root
+total 60
+drwx------ 1 root root 4096 May 28 03:10 .
+drwxr-xr-x 1 root root 4096 May 28 03:10 ..
+drwxr-xr-x 3 root root 4096 May 27 13:10 .agents
+-rw-r--r-- 1 root root 3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root 4096 May 27 00:04 .cache
+drwxr-xr-x 3 root root 4096 May 27 13:10 .claude
+drwxr-xr-x 3 root root 4096 May 27 13:10 .codex
+drwxr-xr-x 3 root root 4096 May 28 03:10 .config
+drwxr-xr-x 3 root root 4096 May 27 13:10 .factory
+drwxr-xr-x 3 root root 4096 May 27 13:10 .gemini
+drwxr-xr-x 3 root root 4096 May 27 13:10 .github
+drwxr-xr-x 3 root root 4096 May 27 13:10 .goose
+drwxr-xr-x 3 root root 4096 May 27 13:10 .opencode
+-rw-r--r-- 1 root root  161 Apr 22  2024 .profile
+drwxr-xr-x 2 root root 4096 May 27 13:10 data
+root@ff997fef558b:~# ls -la /root/data
+total 128
+drwxr-xr-x 2 root root  4096 May 27 13:10 .
+drwx------ 1 root root  4096 May 28 03:10 ..
+-rw-r--r-- 1 root root   363 May 27 13:10 accessorials.csv
+-rw-r--r-- 1 root root 17345 May 27 13:10 carrier_invoices.csv
+-rw-r--r-- 1 root root   253 May 27 13:10 carriers.csv
+-rw-r--r-- 1 root root    91 May 27 13:10 fuel_schedule.csv
+-rw-r--r-- 1 root root 90085 May 27 13:10 shipment_manifests.csv
+root@ff997fef558b:~#
+
+
+
+
+
+
+
+
+
+
+
+
+

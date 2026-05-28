@@ -1,0 +1,89 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 1,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779941409.5603693,
+            "stop": 1779941409.9581087
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist",
+                "status": "passed",
+                "duration": 0.021136001000058968,
+                "start": 1779941409.7828124,
+                "stop": 1779941409.804341,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.043185291000099824,
+                "start": 1779941409.8045878,
+                "stop": 1779941409.8575013,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff7e625eb0>\n\n    def test_vesting_detail_samples_across_cohorts(self):\n        \"\"\"Float-equality (\u00b10.001 share) on shares_vested_this_quarter for 12\n        grants spanning monthly_pct, annual_pct_bps, shares_per_period cohorts.\"\"\"\n        wb = load_output()\n        ws = wb[\"Vesting Detail\"]\n        cols = header_map(ws)\n    \n        rows = {}\n        for row in ws.iter_rows(min_row=2, values_only=True):\n            gid = row[cols[\"grant_id\"] - 1]\n            if not gid:\n                continue\n            rows[str(gid)] = row\n    \n        expected = {\n            # monthly_pct cohort (rate stored as PERCENT \u2014 divide by 100)\n            \"G-1000\": 1444.456,\n            \"G-1002\": 1249.98,\n            \"G-1004\": 124.998,\n            \"G-1005\": 749.988,\n            # annual_pct_bps cohort (rate stored in BPS \u2014 divide by 10000, then /12 per month)\n            \"G-1230\": 500.0,\n            \"G-1232\": 1250.0,\n            \"G-1233\": 250.0,\n            \"G-1235\": 400.0,\n            # shares_per_period cohort (rate is ABSOLUTE shares \u2014 no percent conversion)\n            \"G-1345\": 300.0,\n            \"G-1349\": 375.0,\n            \"G-1352\": 225.0,\n            \"G-1353\": 300.0,\n        }\n        for gid, exp_shares in expected.items():\n            assert gid in rows, f\"Grant {gid} missing from Vesting Detail\"\n            actual = float(rows[gid][cols[\"shares_vested_this_quarter\"] - 1])\n>           assert abs(actual - exp_shares) < 0.001, (\n                f\"{gid} shares_vested_this_quarter mismatch: expected {exp_shares}, got {actual}\"\n            )\nE           AssertionError: G-1230 shares_vested_this_quarter mismatch: expected 500.0, got 0.0\nE           assert 500.0 < 0.001\nE            +  where 500.0 = abs((0.0 - 500.0))\n\n/tests/test_outputs.py:73: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_summary_totals",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.01889245799998207,
+                "start": 1779941409.8577197,
+                "stop": 1779941409.880579,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abc61b0>\n\n    def test_summary_totals(self):\n        wb = load_output()\n        ws = wb[\"Summary\"]\n    \n        # Build A->B map\n        kv = {}\n        for r in ws.iter_rows(min_row=1, max_row=10, values_only=True):\n            if r[0] is not None:\n                kv[str(r[0])] = r[1]\n    \n        assert kv.get(\"overall_status\") == \"HIGH\", (\n            f\"Summary B1 (overall_status) mismatch: expected HIGH, got {kv.get('overall_status')}\"\n        )\n    \n        total_shares = int(kv[\"total_shares_vested\"])\n>       assert total_shares == 232628, (\n            f\"total_shares_vested mismatch: expected 232628, got {total_shares}\"\n        )\nE       AssertionError: total_shares_vested mismatch: expected 232628, got 212777\nE       assert 212777 == 232628\n\n/tests/test_outputs.py:92: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.020331834000046456,
+                "start": 1779941409.8808255,
+                "stop": 1779941409.9041243,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abe0b00>\n\n    def test_forfeiture_roster_grant_set_and_values(self):\n        wb = load_output()\n        ws = wb[\"Forfeiture Roster\"]\n        cols = header_map(ws)\n        rows = {}\n        for row in ws.iter_rows(min_row=2, values_only=True):\n            gid = row[cols[\"grant_id\"] - 1]\n            if not gid:\n                continue\n            rows[str(gid)] = row\n        # Forfeit values are unvested-as-of-event-date per instruction line 40\n        # (\"terminations forfeit any unvested balance as of the termination date\").\n        expected_values = {\n            \"G-1048\": 1166.68,\n            \"G-1126\": 10833.48,\n            \"G-1208\": 999.992,\n            \"G-1236\": 3266.6667,\n            \"G-1296\": 4500.0,\n            \"G-1300\": 0.0,\n        }\n        assert set(rows) == set(expected_values), (\n            f\"Forfeiture grant_id set mismatch. Expected {sorted(expected_values)}, got {sorted(rows)}\"\n        )\n        for gid, exp in expected_values.items():\n            actual = float(rows[gid][cols[\"shares_forfeited\"] - 1])\n>           assert abs(actual - exp) < 0.01, (\n                f\"{gid} shares_forfeited mismatch: expected {exp}, got {actual}\"\n            )\nE           AssertionError: G-1236 shares_forfeited mismatch: expected 3266.6667, got 4000.0\nE           assert 733.3332999999998 < 0.01\nE            +  where 733.3332999999998 = abs((4000.0 - 3266.6667))\n\n/tests/test_outputs.py:126: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.02433521000006067,
+                "start": 1779941409.9044101,
+                "stop": 1779941409.9315464,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abeee40>\n\n    def test_cap_table_delta_row_count_and_total(self):\n        wb = load_output()\n        ws = wb[\"Cap Table Delta\"]\n        cols = header_map(ws)\n        count = 0\n        total = 0.0\n        for row in ws.iter_rows(min_row=2, values_only=True):\n            if row[0] is None:\n                continue\n            count += 1\n            v = row[cols[\"net_shares_vested_this_quarter\"] - 1]\n            if v is not None:\n                total += float(v)\n>       assert count == 289, f\"Cap Table Delta row count mismatch: expected 289, got {count}\"\nE       AssertionError: Cap Table Delta row count mismatch: expected 289, got 227\nE       assert 227 == 289\n\n/tests/test_outputs.py:143: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_withholding_total",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.02323033300001498,
+                "start": 1779941409.931772,
+                "stop": 1779941409.9580367,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff6abef170>\n\n    def test_withholding_total(self):\n        wb = load_output()\n        ws = wb[\"RSU Withholding\"]\n        cols = header_map(ws)\n        total = 0.0\n        for row in ws.iter_rows(min_row=2, values_only=True):\n            if row[cols[\"tax_due\"] - 1] is None:\n                continue\n            total += float(row[cols[\"tax_due\"] - 1])\n>       assert abs(total - 167636.78) < 0.05, (\n            f\"Withholding sum mismatch: expected \u2248167636.78, got {total:.2f}\"\n        )\nE       AssertionError: Withholding sum mismatch: expected \u2248167636.78, got 169934.67\nE       assert 2297.885976232006 < 0.05\nE        +  where 2297.885976232006 = abs((169934.665976232 - 167636.78))\n\n/tests/test_outputs.py:157: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

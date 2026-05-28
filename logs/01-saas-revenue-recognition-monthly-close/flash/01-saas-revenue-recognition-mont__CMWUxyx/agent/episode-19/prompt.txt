@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > check_arr.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> ids = ['SUB-00108', 'SUB-00157', 'SUB-00374', 'SUB-00366']
+> print(sub[sub['subscription_id'].isin(ids)])
+> EOF
+root@f575f3076f3e:~# python3 check_arr.py
+    subscription_id customer_id       arr product_line billing_frequency contract_start  status pause_date resume_date
+107       SUB-00108   CUST-0139  59115.37         Core           monthly     2024-07-01  active        NaN         NaN
+156       SUB-00157   CUST-0196  29687.82    Analytics         quarterly     2024-02-01  active        NaN         NaN
+365       SUB-00366   CUST-0147  48055.87    Analytics            annual     2024-02-01  active        NaN         NaN
+373       SUB-00374   CUST-0051  78396.51   Enterprise           monthly     2024-05-01  active        NaN         NaN
+root@f575f3076f3e:~#

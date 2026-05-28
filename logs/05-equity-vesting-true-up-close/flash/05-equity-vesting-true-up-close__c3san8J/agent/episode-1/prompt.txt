@@ -1,0 +1,41 @@
+New Terminal Output:
+root@9f4ff8d4b796:~# ls -la /root/data
+total 60
+drwxr-xr-x 3 root root  4096 May 28 03:05 .
+drwx------ 1 root root  4096 May 28 04:04 ..
+-rw-r--r-- 1 root root   587 May 28 03:05 event_log.csv
+-rw-r--r-- 1 root root 14652 May 28 03:05 grant_agreements.csv
+-rw-r--r-- 1 root root  5152 May 28 03:05 grant_date_fair_value.csv
+drwxr-xr-x 2 root root  4096 May 28 03:05 reference
+-rw-r--r-- 1 root root 15843 May 28 03:05 vesting_schedules.csv
+-rw-r--r-- 1 root root   125 May 28 03:05 withholding_assumptions.csv
+root@9f4ff8d4b796:~# ls -la /root/data/reference
+total 16
+drwxr-xr-x 2 root root 4096 May 28 03:05 .
+drwxr-xr-x 3 root root 4096 May 28 03:05 ..
+-rw-r--r-- 1 root root  696 May 28 03:05 equity_close_template.csv
+-rw-r--r-- 1 root root  418 May 28 03:05 vesting_basis_codes.csv
+root@9f4ff8d4b796:~#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

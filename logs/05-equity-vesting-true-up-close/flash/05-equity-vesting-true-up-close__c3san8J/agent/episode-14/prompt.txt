@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 2401 (char 2402) | Content preview: '{\n  "analysis": "Let\'s carefully think about how vesting schedules and vesting dates are evaluated.\\'...
+
+Please fix these issues and provide a proper JSON response.

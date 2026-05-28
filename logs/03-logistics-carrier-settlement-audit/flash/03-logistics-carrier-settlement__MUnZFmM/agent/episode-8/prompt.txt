@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@619b2352883f:~# cat << 'EOF' > analyze.py
+> import pandas as pd
+>
+> invoices = pd.read_csv('data/carrier_invoices.csv')
+> manifests = pd.read_csv('data/shipment_manifests.csv')
+> accessorials = pd.read_csv('data/accessorials.csv')
+> carriers = pd.read_csv('data/carriers.csv')
+>
+> print('Invoices:', len(invoices))
+> print('Unique invoice IDs in invoices:', invoices['invoice_id'].nunique())
+> print('Manifests:', len(manifests))
+> print('Unique invoice IDs in manifests:', manifests['invoice_id'].nunique())
+>
+> invoices_no_manifests = set(invoices['invoice_id']) - set(manifests['invoice_id'])
+> print('Invoices with no manifests:', len(invoices_no_manifests))
+> if invoices_no_manifests:
+>     print(list(invoices_no_manifests)[:5])
+>
+> print('Carriers in invoices:', invoices['carrier_id'].nunique())
+> print('Carriers in carriers.csv:', carriers['carrier_id'].nunique())
+> EOF
+root@619b2352883f:~# python3 analyze.py
+

@@ -1,0 +1,119 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 10,
+            "passed": 7,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779938111.3371928,
+            "stop": 1779938112.2237847
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens",
+                "status": "passed",
+                "duration": 0.022752542000148424,
+                "start": 1779938111.790144,
+                "stop": 1779938111.8133266,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order",
+                "status": "passed",
+                "duration": 0.022130708999839044,
+                "start": 1779938111.8135836,
+                "stop": 1779938111.8367603,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row",
+                "status": "passed",
+                "duration": 0.02799325000000863,
+                "start": 1779938111.8371067,
+                "stop": 1779938111.8658705,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant",
+                "status": "passed",
+                "duration": 0.023306250000018736,
+                "start": 1779938111.8664198,
+                "stop": 1779938111.8901365,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.054606917000000976,
+                "start": 1779938111.8904142,
+                "stop": 1779938111.9834542,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff90275e50>\n\n    def test_summary_total_recognized_revenue(self):\n        \"\"\"Summary B2 must match oracle total recognized revenue (tol 0.01).\"\"\"\n        wb    = load_workbook()\n        ws    = wb[\"Summary\"]\n        truth = compute_oracle_truth()\n        got_val = ws[\"B2\"].value\n        assert got_val is not None, \"Summary B2 is empty; expected total recognized revenue\"\n        try:\n            got = float(got_val)\n        except (TypeError, ValueError):\n            raise AssertionError(\n                f\"Summary B2 is not numeric: {got_val!r}\"\n            )\n        expect = truth[\"total_recognized\"]\n>       assert abs(got - expect) <= 0.01, (\n            f\"Summary B2 (period recognized revenue) mismatch: \"\n            f\"expected {expect}, got {got}, diff={abs(got - expect):.4f}\"\n        )\nE       AssertionError: Summary B2 (period recognized revenue) mismatch: expected 2001368.84, got 2003165.64, diff=1796.8000\nE       assert 1796.7999999998137 <= 0.01\nE        +  where 1796.7999999998137 = abs((2003165.64 - 2001368.84))\n\n/tests/test_outputs.py:317: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum",
+                "status": "passed",
+                "duration": 0.05654662400002053,
+                "start": 1779938111.9842741,
+                "stop": 1779938112.041256,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_pause_applied_set",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.06677029200000106,
+                "start": 1779938112.0414982,
+                "stop": 1779938112.1135201,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff90273d70>\n\n    def test_pause_applied_set(self):\n        \"\"\"Set of subscription_ids with pause_applied=True must match oracle truth exactly.\"\"\"\n        wb    = load_workbook()\n        df    = read_sheet_df(wb, \"RevRecBySubscription\")\n        truth = compute_oracle_truth()\n    \n        # Parse pause_applied column; accept True/False/true/false/TRUE/FALSE/1/0\n        def parse_bool(v) -> bool:\n            if isinstance(v, bool):\n                return v\n            if isinstance(v, (int, float)):\n                return bool(v)\n            if isinstance(v, str):\n                return v.strip().lower() in (\"true\", \"1\", \"yes\")\n            return False\n    \n        df[\"pause_applied_bool\"] = df[\"pause_applied\"].apply(parse_bool)\n        got_paused = set(df[df[\"pause_applied_bool\"]][\"subscription_id\"].tolist())\n        expect_paused = truth[\"paused_sub_ids\"]\n>       assert got_paused == expect_paused, (\n            f\"pause_applied set mismatch.\\n\"\n            f\"  Expected count: {len(expect_paused)}\\n\"\n            f\"  Got count:      {len(got_paused)}\\n\"\n            f\"  Missing:        {expect_paused - got_paused}\\n\"\n            f\"  Extra:          {got_paused - expect_paused}\"\n        )\nE       AssertionError: pause_applied set mismatch.\nE           Expected count: 10\nE           Got count:      18\nE           Missing:        set()\nE           Extra:          {'SUB-00141', 'SUB-00045', 'SUB-00058', 'SUB-00347', 'SUB-00017', 'SUB-00378', 'SUB-00380', 'SUB-00303'}\nE       assert {'SUB-00013',...B-00053', ...} == {'SUB-00013',...B-00115', ...}\nE         \nE         Extra items in the left set:\nE         'SUB-00141'\nE         'SUB-00045'\nE         'SUB-00058'\nE         'SUB-00347'\nE         'SUB-00017'...\nE         \nE         ...Full output truncated (25 lines hidden), use '-vv' to show\n\n/tests/test_outputs.py:357: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_exceptions_set",
+                "status": "passed",
+                "duration": 0.042797123999889664,
+                "start": 1779938112.1137404,
+                "stop": 1779938112.1569474,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.03937258399992061,
+                "start": 1779938112.157187,
+                "stop": 1779938112.2015676,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRevRecWorkbook object at 0xffff90271160>\n\n    def test_waterfall_recognized_by_product_line(self):\n        \"\"\"DeferredWaterfall recognized_in_period must match oracle per product line (tol 0.05).\"\"\"\n        wb    = load_workbook()\n        df    = read_sheet_df(wb, \"DeferredWaterfall\")\n        truth = compute_oracle_truth()\n        truth_wf = truth[\"waterfall\"].set_index(\"product_line\")\n        tol = 0.05\n        for _, row in df.iterrows():\n            pl = row[\"product_line\"]\n            assert pl in truth_wf.index, (\n                f\"DeferredWaterfall has unexpected product_line {pl!r}\"\n            )\n            try:\n                got_rec = float(row[\"recognized_in_period\"])\n            except (TypeError, ValueError):\n                raise AssertionError(\n                    f\"DeferredWaterfall.recognized_in_period for {pl!r} is non-numeric: \"\n                    f\"{row['recognized_in_period']!r}\"\n                )\n            expect_rec = float(truth_wf.loc[pl, \"recognized_in_period\"])\n>           assert abs(got_rec - expect_rec) <= tol, (\n                f\"DeferredWaterfall.recognized_in_period mismatch for product_line={pl!r}: \"\n                f\"expected {expect_rec:.2f}, got {got_rec:.2f}, \"\n                f\"diff={abs(got_rec - expect_rec):.4f}\"\n            )\nE           AssertionError: DeferredWaterfall.recognized_in_period mismatch for product_line='Analytics': expected 436107.99, got 436874.29, diff=766.3000\nE           assert 766.2999999999884 <= 0.05\nE            +  where 766.2999999999884 = abs((436874.29 - 436107.99))\n\n/tests/test_outputs.py:400: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps",
+                "status": "passed",
+                "duration": 0.02158291800014922,
+                "start": 1779938112.2018127,
+                "stop": 1779938112.2237144,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

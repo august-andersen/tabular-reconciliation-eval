@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 -c "import pandas as pd; xls = pd.ExcelFile('/root/landed_cost_audit.xlsx'); print('=== ParcelLanded ==='); print(xls.parse('Parcel
+Landed').head(3)); print('=== SKUMargin ==='); print(xls.parse('SKUMargin').head(3)); print('=== DeMinimisExempt ==='); print(xls.parse('DeMinimisExempt').head(
+3))"
+=== ParcelLanded ===
+  parcel_id shipment_date destination_country carrier  ...  duty_usd  surcharge_usd  total_landed_cost_usd  is_deminimis_exempt
+0  PCL-0001    2025-04-04                  GB   FedEx  ...   76.1224           0.00              1027.6524                False
+1  PCL-0002    2025-04-15                  AU     UPS  ...   93.2352          26.47              1285.1452                False
+2  PCL-0003    2025-04-22                  AU     UPS  ...    0.0000           0.00               923.4800                 True
+
+[3 rows x 10 columns]
+=== SKUMargin ===
+    line_id parcel_id       sku  quantity  unit_cost_usd  sale_price_usd  allocated_landed_cost_usd  net_margin_usd  margin_pct
+0  LN-00001  PCL-0001  SKU-0119         1          50.88          159.77                 161.698893      -52.808893   -0.330531
+1  LN-00002  PCL-0001  SKU-0038         1          41.44           87.13                 131.698155      -86.008155   -0.987124
+2  LN-00003  PCL-0001  SKU-0140         8          28.88           94.15                 734.255352     -212.095352   -0.281592
+=== DeMinimisExempt ===
+  parcel_id destination_country  declared_value_usd  deminimis_threshold_usd
+0  PCL-0003                  AU              923.48                     1000
+1  PCL-0004                  JP             1166.41                    10000
+2  PCL-0006                  US              588.88                      800
+root@1aa3286d6b36:~#

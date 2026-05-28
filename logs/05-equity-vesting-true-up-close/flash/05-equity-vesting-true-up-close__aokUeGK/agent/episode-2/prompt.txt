@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# cat /root/data/reference/equity_close_template.csv
+sheet,columns_in_order
+Vesting Detail,grant_id|employee_id|rate_basis|shares_vested_this_quarter|cumulative_vested
+Forfeiture Roster,grant_id|employee_id|event_type|event_date|shares_forfeited
+Cap Table Delta,employee_id|net_shares_vested_this_quarter
+409A Event Register,event_id|employee_id|event_type|event_date
+RSU Withholding,grant_id|employee_id|jurisdiction|shares_vested|fv_per_share|taxable_amount|tax_due
+Summary,"A column holds labels (overall_status, total_shares_vested, asc718_accrual_usd, withholding_total_usd); B column holds values. A1=overall_status, B1=cl
+ose_status_token. Materiality threshold for status token: if asc718_accrual_usd >= 250000 then HIGH else NORMAL."
+root@1c05363d17f7:~# cat /root/data/reference/vesting_basis_codes.csv
+code,unit,period,interpretation
+monthly_pct,percent,month,"Stored as percent value (e.g., 2.0833 means 2.0833 percent of shares_granted per month)."
+annual_pct_bps,basis_points,year,"Stored as basis points per year (e.g., 2500 means 25.00 percent of shares_granted per year). Divide by 10000 for decimal."
+shares_per_period,shares,month,Stored as an absolute share count vesting each month. No percent conversion.
+root@1c05363d17f7:~# cat /root/data/withholding_assumptions.csv
+jurisdiction,supplemental_rate,social_rate
+CA,0.1023,0.0765
+NY,0.109,0.0765
+WA,0.0,0.0765
+TX,0.0,0.0765
+MA,0.05,0.0765
+root@1c05363d17f7:~#

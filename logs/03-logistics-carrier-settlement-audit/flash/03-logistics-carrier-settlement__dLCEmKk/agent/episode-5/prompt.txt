@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "import pandas, openpyxl, xlsxwriter; print('available')"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'xlsxwriter'
+root@ff997fef558b:~# python3 -c "import pandas; print('pandas ok')"
+pandas ok
+python3 -c "import openpyxl; print('openpyxl ok')"
+root@ff997fef558b:~# python3 -c "import openpyxl; print('openpyxl ok')"
+openpyxl ok
+root@ff997fef558b:~# python3 -c "import xlsxwriter; print('xlsxwriter ok')"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'xlsxwriter'
+root@ff997fef558b:~#

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid \escape: line 2 column 155 (char 156) | Content preview: '{\n  "analysis": "Apologies. The JSON invalid escape error is due to a backward slash like \'\\\\p\' or \''...
+
+Please fix these issues and provide a proper JSON response.

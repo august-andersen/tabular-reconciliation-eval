@@ -1,0 +1,6 @@
+{
+  "analysis": "I am absolutely sure that the task is complete. All checks passed flawlessly, the output sheets, column headers, types, and values are exactly as specified.",
+  "plan": "I will return the final JSON with `task_complete: true`.",
+  "commands": [],
+  "task_complete": true
+}

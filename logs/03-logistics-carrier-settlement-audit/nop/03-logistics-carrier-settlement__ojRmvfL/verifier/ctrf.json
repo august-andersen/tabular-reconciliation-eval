@@ -1,0 +1,224 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 17,
+            "passed": 0,
+            "failed": 17,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779937592.645198,
+            "stop": 1779937593.3343565
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0017264589999967939,
+                "start": 1779937592.9980931,
+                "stop": 1779937593.0203476,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff78bb7d10>\n\n    def test_workbook_exists(self):\n>       assert WORKBOOK.exists(), f\"Missing output: {WORKBOOK}\"\nE       AssertionError: Missing output: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:74: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_sheet_order",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.06490887600000406,
+                "start": 1779937593.0209906,
+                "stop": 1779937593.1542199,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff909e0770>\n\n    def test_sheet_order(self):\n        \"\"\"Sheets must appear in the exact prescribed order.\"\"\"\n        import openpyxl\n>       wb = openpyxl.load_workbook(WORKBOOK)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:79: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/dist-packages/openpyxl/reader/excel.py:346: in load_workbook\n    reader = ExcelReader(filename, read_only, keep_vba,\n/usr/local/lib/python3.12/dist-packages/openpyxl/reader/excel.py:123: in __init__\n    self.archive = _validate_archive(fn)\n                   ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/dist-packages/openpyxl/reader/excel.py:95: in _validate_archive\n    archive = ZipFile(filename, 'r')\n              ^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <zipfile.ZipFile [closed]>, file = '/root/carrier_settlement_audit.xlsx'\nmode = 'r', compression = 0, allowZip64 = True, compresslevel = None\n\n    def __init__(self, file, mode=\"r\", compression=ZIP_STORED, allowZip64=True,\n                 compresslevel=None, *, strict_timestamps=True, metadata_encoding=None):\n        \"\"\"Open the ZIP file with mode read 'r', write 'w', exclusive create 'x',\n        or append 'a'.\"\"\"\n        if mode not in ('r', 'w', 'x', 'a'):\n            raise ValueError(\"ZipFile requires mode 'r', 'w', 'x', or 'a'\")\n    \n        _check_compression(compression)\n    \n        self._allowZip64 = allowZip64\n        self._didModify = False\n        self.debug = 0  # Level of printing: 0 through 3\n        self.NameToInfo = {}    # Find file info given name\n        self.filelist = []      # List of ZipInfo instances for archive\n        self.compression = compression  # Method of compression\n        self.compresslevel = compresslevel\n        self.mode = mode\n        self.pwd = None\n        self._comment = b''\n        self._strict_timestamps = strict_timestamps\n        self.metadata_encoding = metadata_encoding\n    \n        # Check that we don't try to write with nonconforming codecs\n        if self.metadata_encoding and mode != 'r':\n            raise ValueError(\n                \"metadata_encoding is only supported for reading files\")\n    \n        # Check if we were passed a file-like object\n        if isinstance(file, os.PathLike):\n            file = os.fspath(file)\n        if isinstance(file, str):\n            # No, it's a filename\n            self._filePassed = 0\n            self.filename = file\n            modeDict = {'r' : 'rb', 'w': 'w+b', 'x': 'x+b', 'a' : 'r+b',\n                        'r+b': 'w+b', 'w+b': 'wb', 'x+b': 'xb'}\n            filemode = modeDict[mode]\n            while True:\n                try:\n>                   self.fp = io.open(file, filemode)\n                              ^^^^^^^^^^^^^^^^^^^^^^^\nE                   FileNotFoundError: [Errno 2] No such file or directory: '/root/carrier_settlement_audit.xlsx'\n\n/usr/lib/python3.12/zipfile/__init__.py:1347: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002016540999989047,
+                "start": 1779937593.1552255,
+                "stop": 1779937593.1743112,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff909efd40>\n\n    def test_carrier_summary_columns(self):\n>       df = load_sheet(\"CarrierSummary\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:85: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'CarrierSummary'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0017267489999852614,
+                "start": 1779937593.175484,
+                "stop": 1779937593.1835446,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff909ee570>\n\n    def test_invoice_detail_columns(self):\n>       df = load_sheet(\"InvoiceDetail\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:93: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'InvoiceDetail'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_columns",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0014665830000097912,
+                "start": 1779937593.1841729,
+                "stop": 1779937593.1944938,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff7805fce0>\n\n    def test_variances_columns(self):\n>       df = load_sheet(\"Variances\")\n             ^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:102: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'Variances'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009729999999876782,
+                "start": 1779937593.1947587,
+                "stop": 1779937593.2001965,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d25d0>\n\n    def test_accessorial_breakdown_columns(self):\n>       df = load_sheet(\"AccessorialBreakdown\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:109: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'AccessorialBreakdown'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0014472500000124455,
+                "start": 1779937593.200692,
+                "stop": 1779937593.2142887,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d0ef0>\n\n    def test_variances_invoice_ids_set(self):\n        \"\"\"Variances sheet invoice_id set must match oracle exactly.\"\"\"\n>       df = load_sheet(\"Variances\")\n             ^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:117: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'Variances'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.001829333000017641,
+                "start": 1779937593.2149425,
+                "stop": 1779937593.2309105,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1040>\n\n    def test_variances_dispute_count(self):\n        \"\"\"Variances sheet must have exactly {EXPECTED_DISPUTE_COUNT} rows.\"\"\"\n>       df = load_sheet(\"Variances\")\n             ^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:127: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'Variances'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008985829999801354,
+                "start": 1779937593.2312365,
+                "stop": 1779937593.245986,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d11f0>\n\n    def test_carrier_summary_total_payable_per_carrier(self):\n        \"\"\"CarrierSummary total_payable per carrier must match oracle within \u00b10.02.\"\"\"\n>       df = load_sheet(\"CarrierSummary\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:134: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'CarrierSummary'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0022733740000120406,
+                "start": 1779937593.2465293,
+                "stop": 1779937593.2600622,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1340>\n\n    def test_accessorial_breakdown_totals(self):\n        \"\"\"AccessorialBreakdown total_charged per code must match oracle within \u00b10.02.\"\"\"\n>       df = load_sheet(\"AccessorialBreakdown\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:147: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'AccessorialBreakdown'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0013697079999843709,
+                "start": 1779937593.2628949,
+                "stop": 1779937593.2739522,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1490>\n\n    def test_invoice_detail_status_values(self):\n        \"\"\"status column must only contain 'DISPUTE' or 'SETTLED'.\"\"\"\n>       df = load_sheet(\"InvoiceDetail\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:160: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'InvoiceDetail'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010827079999984335,
+                "start": 1779937593.2754626,
+                "stop": 1779937593.2819936,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d15e0>\n\n    def test_invoice_detail_sorted_by_invoice_id(self):\n        \"\"\"InvoiceDetail must be sorted by invoice_id ascending.\"\"\"\n>       df = load_sheet(\"InvoiceDetail\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:169: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'InvoiceDetail'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.003522125999992909,
+                "start": 1779937593.2828345,
+                "stop": 1779937593.299156,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d17c0>\n\n    def test_variances_sorted_by_invoice_id(self):\n        \"\"\"Variances must be sorted by invoice_id ascending.\"\"\"\n>       df = load_sheet(\"Variances\")\n             ^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:175: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'Variances'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.001290374999996402,
+                "start": 1779937593.2997694,
+                "stop": 1779937593.3081584,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff77cfb530>\n\n    def test_carrier_summary_sorted_by_carrier_id(self):\n        \"\"\"CarrierSummary must be sorted by carrier_id ascending.\"\"\"\n>       df = load_sheet(\"CarrierSummary\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:181: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'CarrierSummary'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0033742090000004055,
+                "start": 1779937593.3084939,
+                "stop": 1779937593.3177402,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1730>\n\n    def test_accessorial_breakdown_sorted_by_code(self):\n        \"\"\"AccessorialBreakdown must be sorted by accessorial_code ascending.\"\"\"\n>       df = load_sheet(\"AccessorialBreakdown\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:187: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'AccessorialBreakdown'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010980410000058782,
+                "start": 1779937593.3182678,
+                "stop": 1779937593.3257623,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d11c0>\n\n    def test_all_carriers_present_in_summary(self):\n        \"\"\"All 10 carriers must appear in CarrierSummary.\"\"\"\n>       df = load_sheet(\"CarrierSummary\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:193: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'CarrierSummary'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010224580000084416,
+                "start": 1779937593.326253,
+                "stop": 1779937593.334097,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1970>\n\n    def test_monetary_values_are_numeric(self):\n        \"\"\"Monetary columns must contain numeric values, not strings.\"\"\"\n        for sheet, col in [\n            (\"CarrierSummary\",       \"total_payable\"),\n            (\"InvoiceDetail\",        \"total_payable\"),\n            (\"Variances\",            \"total_payable\"),\n            (\"AccessorialBreakdown\", \"total_charged\"),\n        ]:\n>           df = load_sheet(sheet)\n                 ^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:207: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'CarrierSummary'\n\n    def load_sheet(name: str) -> pd.DataFrame:\n>       assert WORKBOOK.exists(), f\"Missing output file: {WORKBOOK}\"\nE       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists\n\n/tests/test_outputs.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

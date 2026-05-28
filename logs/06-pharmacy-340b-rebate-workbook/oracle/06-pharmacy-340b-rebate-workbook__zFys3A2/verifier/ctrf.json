@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779941011.6141639,
+            "stop": 1779941012.660907
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_required_sheets_and_order",
+                "status": "passed",
+                "duration": 0.0513241240000184,
+                "start": 1779941012.2248778,
+                "stop": 1779941012.2766204,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_claim_eligibility_headers",
+                "status": "passed",
+                "duration": 0.054790001000014854,
+                "start": 1779941012.2778955,
+                "stop": 1779941012.334114,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_eligible_claim_set",
+                "status": "passed",
+                "duration": 0.09911174999999162,
+                "start": 1779941012.3343365,
+                "stop": 1779941012.4340754,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_carve_out_exception_set_and_count",
+                "status": "passed",
+                "duration": 0.09253554199997893,
+                "start": 1779941012.4348676,
+                "stop": 1779941012.5278585,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_top_volume_ndc_rebate",
+                "status": "passed",
+                "duration": 0.06767154099999573,
+                "start": 1779941012.5281503,
+                "stop": 1779941012.5962863,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_summary_sum_rebate",
+                "status": "passed",
+                "duration": 0.06250258400000064,
+                "start": 1779941012.597826,
+                "stop": 1779941012.6607752,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

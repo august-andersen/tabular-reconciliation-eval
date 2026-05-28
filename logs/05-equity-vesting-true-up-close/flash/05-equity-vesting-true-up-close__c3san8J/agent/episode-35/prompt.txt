@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); print(ga.head())"
+  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY
+2   G-1002      E-0717  2022-07-01        NSO           20000           NY
+3   G-1003      E-0803  2024-04-01        NSO            4000           CA
+4   G-1004      E-0359  2024-08-01        NSO            2000           MA
+root@9f4ff8d4b796:~#

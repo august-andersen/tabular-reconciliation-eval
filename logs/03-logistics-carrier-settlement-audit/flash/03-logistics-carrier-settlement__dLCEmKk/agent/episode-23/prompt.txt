@@ -1,0 +1,90 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 /root/verify_sheets.py
+Sheet Names: ['CarrierSummary', 'InvoiceDetail', 'Variances', 'AccessorialBreakdown']
+
+--- Checking Sheet: CarrierSummary ---
+Columns: ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']
+Row 1 cells: ['carrier_id', 'carrier_name', 'invoice_count', 'total_claimed', 'total_payable', 'net_variance']
+Row 2 cell values: ['C001', 'Apex Freight', 51, 95365.59, 95366.27, -0.68]
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 3 cell values: ['C002', 'BlueLine Logistics', 52, 97707.45, 97706.15, 1.3]
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 4 cell values: ['C003', 'Cascade Carriers', 42, 80728.76, 80728.52, 0.24]
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Data shape: (10, 6)
+  carrier_id        carrier_name  invoice_count  total_claimed  total_payable  net_variance
+0       C001        Apex Freight             51       95365.59       95366.27         -0.68
+1       C002  BlueLine Logistics             52       97707.45       97706.15          1.30
+2       C003    Cascade Carriers             42       80728.76       80728.52          0.24
+  carrier_id          carrier_name  invoice_count  total_claimed  total_payable  net_variance
+7       C008  Harbor Freight Lines             52       99424.18       99424.08          0.10
+8       C009      Interstate Cargo             46       81820.38       81819.39          0.99
+9       C010   Jetway Distribution             51       90999.07       90997.98          1.09
+
+--- Checking Sheet: InvoiceDetail ---
+Columns: ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance', 'st
+atus']
+Row 1 cells: ['invoice_id', 'carrier_id', 'service_code', 'claimed_amount', 'computed_base', 'fuel_surcharge', 'accessorial_total', 'total_payable', 'variance',
+ 'status']
+Row 2 cell values: ['INV-0001', 'C001', 'EXPRESS', 1085.79, 969.46, 116.34, 0, 1085.8, -0.01, 'SETTLED']
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'int'>, <class 'float'>, <class 'floa
+t'>, <class 'str'>]
+Row 3 cell values: ['INV-0002', 'C001', 'OVERNIGHT', 1189.93, 1031.02, 154.65, 4.26, 1189.93, 0, 'SETTLED']
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'in
+t'>, <class 'str'>]
+Row 4 cell values: ['INV-0003', 'C007', 'LTL', 2563.96, 2390.41, 173.3, 0, 2563.71, 0.25, 'DISPUTE']
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>, <class 'int'>, <class 'float'>, <class 'floa
+t'>, <class 'str'>]
+Data shape: (500, 10)
+  invoice_id carrier_id service_code  claimed_amount  computed_base  fuel_surcharge  accessorial_total  total_payable  variance   status
+0   INV-0001       C001      EXPRESS         1085.79         969.46          116.34               0.00        1085.80     -0.01  SETTLED
+1   INV-0002       C001    OVERNIGHT         1189.93        1031.02          154.65               4.26        1189.93      0.00  SETTLED
+2   INV-0003       C007          LTL         2563.96        2390.41          173.30               0.00        2563.71      0.25  DISPUTE
+    invoice_id carrier_id service_code  claimed_amount  computed_base  fuel_surcharge  accessorial_total  total_payable  variance   status
+497   INV-0498       C003      EXPRESS         1816.66        1622.02          194.64               0.00        1816.66      0.00  SETTLED
+498   INV-0499       C007       GROUND         3240.95        2974.10          252.80              14.06        3240.96     -0.01  SETTLED
+499   INV-0500       C006    OVERNIGHT        16537.69       14380.59         2157.09               0.00       16537.68      0.01  SETTLED
+
+--- Checking Sheet: Variances ---
+Columns: ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+Row 1 cells: ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+Row 2 cell values: ['INV-0003', 'C007', 2563.96, 2563.71, 0.25]
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 3 cell values: ['INV-0013', 'C005', 1289.66, 1289.86, -0.2]
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Row 4 cell values: ['INV-0024', 'C004', 1081.98, 1082.47, -0.49]
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'float'>, <class 'float'>, <class 'float'>]
+Data shape: (125, 5)
+  invoice_id carrier_id  claimed_amount  total_payable  variance
+0   INV-0003       C007         2563.96        2563.71      0.25
+1   INV-0013       C005         1289.66        1289.86     -0.20
+2   INV-0024       C004         1081.98        1082.47     -0.49
+    invoice_id carrier_id  claimed_amount  total_payable  variance
+122   INV-0483       C003         3705.58        3705.74     -0.16
+123   INV-0486       C008         4098.38        4098.14      0.24
+124   INV-0492       C004         3540.54        3540.14      0.40
+
+--- Checking Sheet: AccessorialBreakdown ---
+Columns: ['accessorial_code', 'description', 'line_count', 'total_charged']
+Row 1 cells: ['accessorial_code', 'description', 'line_count', 'total_charged']
+Row 2 cell values: ['AC-01', 'Residential Delivery', 40, 170.4]
+Row 2 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>]
+Row 3 cell values: ['AC-02', 'Lift Gate Service', 48, 376.32]
+Row 3 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>]
+Row 4 cell values: ['AC-03', 'Inside Delivery', 47, 570.58]
+Row 4 cell types:  [<class 'str'>, <class 'str'>, <class 'int'>, <class 'float'>]
+Data shape: (8, 4)
+  accessorial_code           description  line_count  total_charged
+0            AC-01  Residential Delivery          40         170.40
+1            AC-02     Lift Gate Service          48         376.32
+2            AC-03       Inside Delivery          47         570.58
+  accessorial_code         description  line_count  total_charged
+5            AC-06   Oversize Handling          31         192.82
+6            AC-07          Hazmat Fee          36         558.00
+7            AC-08  Address Correction          34         289.00
+
+All sheets verified successfully! No issues found.
+root@ff997fef558b:~# echo 'verification done'
+verification done
+root@ff997fef558b:~#

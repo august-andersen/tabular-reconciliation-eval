@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > test4.py
+> import pandas as pd
+> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+> events = pd.read_csv('data/event_log.csv')
+> term_events = events[events['event_type'] == 'termination']
+> print('Terminated employees:')
+> print(term_events)
+> term_grants = grants[grants['employee_id'].isin(term_events['employee_id'])]
+> print('Grants of terminated employees:')
+> print(term_grants)
+> EOF
+root@71679224fdc5:~# python3 test4.py
+

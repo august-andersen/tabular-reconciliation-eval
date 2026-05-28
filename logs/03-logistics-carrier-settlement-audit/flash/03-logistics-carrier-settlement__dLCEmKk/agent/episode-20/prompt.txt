@@ -1,0 +1,182 @@
+New Terminal Output:
+
+root@ff997fef558b:~# cat << 'EOF' > /root/generate_sheets.py
+al': float(accessorial_total_rounded),
+> import pandas as pd
+> import numpy as np
+le': float(total_pa> from decimal import Decimal, ROUND_HALF_EVEN
+iance),
+>
+> def b_round(val, places=2):
+>     if pd.isna(val):
+>         return Decimal('0.00')
+>     # Using str(float(val)) is good, but formatting with high precision ensures precision
+>     s = f"{float(val):.12f}"
+alues(by='invoice_id', ascending=True).reset_index(drop=True)
+
+# 5. Bui>     d = Decimal(s)
+>     return d.quantize(Decimal('1.' + '0'*places), rounding=ROUND_HALF_EVEN)
+>
+> # 1. Read files
+   c_invs = deta> inv_df = pd.read_csv('/root/data/carrier_invoices.csv')
+nt = > man_df = pd.read_csv('/root/data/shipment_manifests.csv')
+> sched_df = pd.read_csv('/root/data/fuel_schedule.csv')
+> acc_df = pd.read_csv('/root/data/accessorials.csv')
+> cars_df = pd.read_csv('/root/data/carriers.csv')
+>
+> # 2. Build lookups
+> carriers_dict = dict(zip(cars_df['carrier_id'], cars_df['carrier_name']))
+> acc_dict = {}
+> for _, r in acc_df.iterrows():
+>     acc_dict[r['accessorial_code']] = {
+>         'description': r['description'],
+ist.append({
+        'carrier_id': cid,
+        'carrier_name': carriers_dict>         'charge': Decimal(str(r['charge'])),
+nvoice_count': int(inv_count>         'rounding_method': r['rounding_method']
+>     }
+>
+> # 3. Aggregate manifests by invoice_id
+> # We will use high-precision Decimals for aggregations to avoid any floating point issues
+> man_agg = {}
+> for inv_id, group in man_df.groupby('invoice_id'):
+>     base_sum = Decimal('0.00')
+>     fuel_sum = Decimal('0.00')
+>     for _, r in group.iterrows():
+>         bc = Decimal(str(r['base_charge']))
+arrier_id ascending because we iterated over sorted keys
+
+# 6. Build Variances dataframe
+variances_df = details_df[details_df['status'] == '>         ff = Decimal(str(r['fuel_factor_pct']))
+>         base_sum += bc
+>         fuel_sum += bc * ff / Decimal('100')
+>     man_agg[inv_id] = {
+>         'computed_base': base_sum,
+nvoice_id', ascending=True).reset_index(drop=True)
+
+# 7. Build Ac>         'fuel_surcharge': fuel_sum
+>     }
+>
+> # 4. Process invoice detail
+> details_list = []
+> # Track accessorial stats: {code: {'line_count': 0, 'total_charged': Decimal('0.00')}}
+> acc_stats = {code: {'line_count': 0, 'total_charged': Decimal('0.00')} for code in acc_dict}
+>
+> for _, r in inv_df.iterrows():
+>     inv_id = r['invoice_id']
+>     carrier_id = r['carrier_id']
+>     service_code = r['service_code']
+>     claimed_amount = Decimal(str(r['claimed_amount']))
+>
+e we >     # Get shipment charges
+>     if inv_id in man_agg:
+>         has_manifest = True
+>         comp_base = man_agg[inv_id]['computed_base']
+>         fuel_surcharge_raw = man_agg[inv_id]['fuel_surcharge']
+>     else:
+>         has_manifest = False
+>         comp_base = Decimal('0.00')
+>         fuel_surcharge_raw = Decimal('0.00')
+>
+>     # Round computed_base and fuel_surcharge to 2 decimal places using bankers rounding
+>     computed_base_rounded = b_round(comp_base)
+a>     fuel_surcharge_rounded = b_round(fuel_surcharge_raw)
+>
+>     # Parse and calculate accessorials
+
+python3 /root/generate_sheets.py
+>     acc_codes_str = r['accessorial_codes']
+>     acc_codes = str(acc_codes_str).split() if pd.notna(acc_codes_str) and str(acc_codes_str).strip() != '' else []
+>
+>     accessorial_total = Decimal('0.00')
+>     for code in acc_codes:
+>         if code in acc_dict:
+>             # If there's no manifest, accessorial_total is 0, so charge is 0
+>             chg = acc_dict[code]['charge'] if has_manifest else Decimal('0.00')
+>             # Apply bankers rounding on each individual charge before summing them
+>             rounded_chg = b_round(chg)
+>             accessorial_total += rounded_chg
+>
+>             # Record stats for AccessorialBreakdown
+>             acc_stats[code]['line_count'] += 1
+>             acc_stats[code]['total_charged'] += rounded_chg
+>
+>     accessorial_total_rounded = b_round(accessorial_total)
+>
+>     # Total payable
+>     total_payable = b_round(computed_base_rounded + fuel_surcharge_rounded + accessorial_total_rounded)
+>
+>     # Variance: claimed_amount minus total_payable
+>     variance = b_round(claimed_amount - total_payable)
+>
+>     # Status: DISPUTE when absolute variance exceeds 0.02, otherwise SETTLED
+>     status = 'DISPUTE' if abs(variance) > Decimal('0.02') else 'SETTLED'
+>
+>     details_list.append({
+>         'invoice_id': inv_id,
+>         'carrier_id': carrier_id,
+>         'service_code': service_code,
+>         'claimed_amount': float(claimed_amount),
+>         'computed_base': float(computed_base_rounded),
+>         'fuel_surcharge': float(fuel_surcharge_rounded),
+>         'accessorial_total': float(accessorial_total_rounded),
+>         'total_payable': float(total_payable),
+>         'variance': float(variance),
+>         'status': status
+>     })
+>
+> # InvoiceDetail dataframe
+> details_df = pd.DataFrame(details_list)
+> details_df = details_df.sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+>
+> # 5. Build CarrierSummary dataframe
+> carrier_summary_list = []
+> for cid in sorted(carriers_dict.keys()):
+>     c_invs = details_df[details_df['carrier_id'] == cid]
+>     inv_count = len(c_invs)
+>
+>     # Use Decimal for summing columns
+>     tot_claimed = sum(Decimal(f"{x:.12f}") for x in c_invs['claimed_amount']) if inv_count > 0 else Decimal('0.00')
+>     tot_payable = sum(Decimal(f"{x:.12f}") for x in c_invs['total_payable']) if inv_count > 0 else Decimal('0.00')
+>     net_variance = tot_claimed - tot_payable
+>
+>     carrier_summary_list.append({
+>         'carrier_id': cid,
+>         'carrier_name': carriers_dict[cid],
+>         'invoice_count': int(inv_count),
+>         'total_claimed': float(b_round(tot_claimed)),
+>         'total_payable': float(b_round(tot_payable)),
+>         'net_variance': float(b_round(net_variance))
+>     })
+> carrier_summary_df = pd.DataFrame(carrier_summary_list)
+> # Already sorted by carrier_id ascending because we iterated over sorted keys
+>
+> # 6. Build Variances dataframe
+> variances_df = details_df[details_df['status'] == 'DISPUTE'][
+>     ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+> ].sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+>
+> # 7. Build AccessorialBreakdown dataframe
+> acc_breakdown_list = []
+> for code in sorted(acc_dict.keys()):
+>     acc_breakdown_list.append({
+>         'accessorial_code': code,
+>         'description': acc_dict[code]['description'],
+>         'line_count': int(acc_stats[code]['line_count']),
+>         'total_charged': float(b_round(acc_stats[code]['total_charged']))
+>     })
+> acc_breakdown_df = pd.DataFrame(acc_breakdown_list)
+> # Already sorted by accessorial_code ascending because we iterated over sorted keys
+>
+> # Save to excel
+> file_path = '/root/carrier_settlement_audit.xlsx'
+> with pd.ExcelWriter(file_path, engine='openpyxl') as writer:
+>     carrier_summary_df.to_excel(writer, sheet_name='CarrierSummary', index=False)
+>     details_df.to_excel(writer, sheet_name='InvoiceDetail', index=False)
+>     variances_df.to_excel(writer, sheet_name='Variances', index=False)
+>     acc_breakdown_df.to_excel(writer, sheet_name='AccessorialBreakdown', index=False)
+>
+> print("Saved workbook successfully!")
+> EOF
+root@ff997fef558b:~# python3 /root/generate_sheets.py
+

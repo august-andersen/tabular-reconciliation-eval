@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# find / -name '*test*' -name '*.py' 2>/dev/null | grep -v '/usr/lib' | grep -v '/usr/share' | grep -v '/usr/local' | grep -v '/proc' | grep
+-v '/sys'
+/tmp/reconcile_test.py
+root@9f4ff8d4b796:~#

@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> print(len(claims))
+> "
+

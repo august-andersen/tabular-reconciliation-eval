@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; print(pd.read_csv('/root/data/recognition_rules.csv'))"
+

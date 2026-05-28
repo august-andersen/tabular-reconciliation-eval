@@ -1,0 +1,101 @@
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 7.0 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 27.3 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 35.6 MB/s eta 0:00:00
+WARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 17 items
+
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists PASSED [  5%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_sheet_order PASSED [ 11%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns PASSED [ 17%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns PASSED [ 23%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_columns PASSED [ 29%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns PASSED [ 35%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set PASSED [ 41%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count PASSED [ 47%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier FAILED [ 52%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals PASSED [ 58%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values PASSED [ 64%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id PASSED [ 70%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id PASSED [ 76%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id PASSED [ 82%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code PASSED [ 88%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary PASSED [ 94%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric PASSED [100%]
+
+=================================== FAILURES ===================================
+__ TestCarrierSettlementAudit.test_carrier_summary_total_payable_per_carrier ___
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff848d1730>
+
+    def test_carrier_summary_total_payable_per_carrier(self):
+        """CarrierSummary total_payable per carrier must match oracle within ±0.02."""
+        df = load_sheet("CarrierSummary")
+        for _, row in df.iterrows():
+            cid = str(row["carrier_id"])
+            if cid not in EXPECTED_CARRIER_PAYABLE:
+                continue
+            expected = EXPECTED_CARRIER_PAYABLE[cid]
+            got = float(row["total_payable"])
+>           assert abs(got - expected) <= 0.02, (
+                f"CarrierSummary total_payable for {cid}: expected {expected}, got {got}"
+            )
+E           AssertionError: CarrierSummary total_payable for C002: expected 97706.18, got 97706.15
+E           assert 0.029999999998835847 <= 0.02
+E            +  where 0.029999999998835847 = abs((97706.15 - 97706.18))
+
+/tests/test_outputs.py:141: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_sheet_order
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_columns
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary
+PASSED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier
+========================= 1 failed, 16 passed in 1.79s =========================

@@ -1,0 +1,44 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat /root/data/reference/output_layout_hint.csv
+sheet_order,sheet_name,header_row_sample
+1,Claim Eligibility,"claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status"
+2,NDC Rebate Detail,"ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd"
+3,Duplicate Discount Exceptions,"claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name"
+4,Wholesaler Reconciliation,"metric,value"
+root@d91c1d8b6b96:~# cat /root/data/reference/disposition_codes.csv
+eligibility_status_token,definition
+eligible,"Patient on register within window, payer not in carve-out scope."
+ineligible_patient,Patient not on register or dispense_date outside patient window.
+carve_out_excluded,Payer program id falls inside the carve-out list scope.
+root@d91c1d8b6b96:~# cat /root/data/medicaid_carve_out_list.csv
+carve_out_program_id,plan_name,applies_when
+MED-MC-200,Statewide Medicaid Managed Care - Coastal,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer p
+rograms.
+MED-MC-201,Statewide Medicaid Managed Care - Inland,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer pr
+ograms.
+MED-MC-202,Northern Region Medicaid HMO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-203,Eastern Region Medicaid HMO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-204,Pediatric Medicaid Plus,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+MED-MC-205,Dual Eligible Medicaid MCO,Apply only to claims whose payer_program_id equals this carve_out_program_id; do not apply to other payer programs.
+root@d91c1d8b6b96:~# cat /root/data/wholesaler_invoices.csv
+ndc,ceiling_price_usd,wac_price_usd,invoice_id
+NDC-10000,10.76,20.87,INV-2026-04-100
+NDC-10001,202.12,306.47,INV-2026-04-101
+NDC-10002,111.53,256.34,INV-2026-04-102
+NDC-10003,57.63,81.74,INV-2026-04-103
+NDC-10004,79.82,131.45,INV-2026-04-104
+NDC-10005,159.11,308.54,INV-2026-04-105
+NDC-10006,114.09,164.75,INV-2026-04-106
+NDC-10007,108.51,200.52,INV-2026-04-107
+NDC-10008,121.7,223.92,INV-2026-04-108
+NDC-10009,57.31,113.2,INV-2026-04-109
+NDC-10010,71.61,127.09,INV-2026-04-110
+NDC-10011,156.12,202.46,INV-2026-04-111
+NDC-10012,200.06,281.67,INV-2026-04-112
+NDC-10013,13.88,18.93,INV-2026-04-113
+NDC-10014,100.44,139.35,INV-2026-04-114
+NDC-10015,127.64,297.36,INV-2026-04-115
+NDC-10016,33.67,55.11,INV-2026-04-116
+NDC-10017,210.76,305.22,INV-2026-04-117
+root@d91c1d8b6b96:~#

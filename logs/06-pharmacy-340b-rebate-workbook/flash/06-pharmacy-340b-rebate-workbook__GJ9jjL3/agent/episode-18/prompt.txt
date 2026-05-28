@@ -1,0 +1,91 @@
+New Terminal Output:
+
+root@66b764a95aae:~# cat << 'EOF' >> /root/reconcile.py
+>
+> # Join with wholesaler invoices
+> claims_with_invoice = claims_df.merge(invoices_df, on='ndc', how='left')
+>
+> # Calculate rebate per claim
+> claims_with_invoice['rebate_per_unit'] = claims_with_invoice['wac_price_usd'] - claims_with_invoice['ceiling_price_usd']
+> claims_with_invoice['claim_rebate'] = claims_with_invoice['rebate_per_unit'] * claims_with_invoice['dispensed_qty']
+>
+> # Only eligible claims contribute to NDC Rebate Detail
+> eligible_claims = claims_with_invoice[claims_with_invoice['eligibility_status'] == 'eligible']
+>
+> # Group by NDC
+> ndc_groups = eligible_claims.groupby('ndc')
+> ndc_rebates = ndc_groups.agg(
+>     eligible_claim_count=('claim_id', 'count'),
+>     total_dispensed_qty=('dispensed_qty', 'sum'),
+>     total_rebate_usd=('claim_rebate', 'sum')
+> ).reset_index()
+>
+> # Let's ensure all 18 NDCs from invoices are included
+> all_ndcs = invoices_df[['ndc']].copy()
+> ndc_detail = all_ndcs.merge(ndc_rebates, on='ndc', how='left').fillna({
+>     'eligible_claim_count': 0,
+>     'total_dispensed_qty': 0,
+>     'total_rebate_usd': 0.0
+> })
+> ndc_detail['eligible_claim_count'] = ndc_detail['eligible_claim_count'].astype(int)
+> ndc_detail['total_dispensed_qty'] = ndc_detail['total_dispensed_qty'].astype(int)
+> ndc_detail['total_rebate_usd'] = ndc_detail['total_rebate_usd'].round(2)
+>
+> # Sort NDC details alphabetically or by NDC number
+> ndc_detail = ndc_detail.sort_values('ndc').reset_index(drop=True)
+>
+> print("\nNDC Rebate Detail Sample:")
+> print(ndc_detail.head(20))
+> print("Total rebate USD:", ndc_detail['total_rebate_usd'].sum())
+>
+> # Calculate metrics
+> total_claims_processed = len(claims_df)
+> eligible_claim_count = len(eligible_claims)
+> count_duplicate_discount_exceptions = (claims_df['eligibility_status'] == 'carve_out_excluded').sum()
+> distinct_ndcs_earning_rebate = (ndc_detail['total_rebate_usd'] > 0).sum()
+> total_rebate_dollars = ndc_detail['total_rebate_usd'].sum().round(2)
+>
+> print("\nMetrics:")
+> print("Total claims processed:", total_claims_processed)
+> print("Eligible claim count:", eligible_claim_count)
+> print("Count of duplicate-discount exceptions:", count_duplicate_discount_exceptions)
+> print("Distinct NDCs earning a rebate:", distinct_ndcs_earning_rebate)
+> print("Total rebate dollars:", total_rebate_dollars)
+> EOF
+root@66b764a95aae:~# python3 /root/reconcile.py
+Eligibility Status Counts:
+eligibility_status
+eligible              819
+ineligible_patient    261
+carve_out_excluded     20
+Name: count, dtype: int64
+
+NDC Rebate Detail Sample:
+          ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0   NDC-10000                    45                 4246          42927.06
+1   NDC-10001                    43                 4191         437330.85
+2   NDC-10002                    48                 4783         692626.23
+3   NDC-10003                    50                 4535         109338.85
+4   NDC-10004                    55                 4971         256652.73
+5   NDC-10005                    43                 4405         658239.15
+6   NDC-10006                    29                 2767         140176.22
+7   NDC-10007                    42                 4192         385705.92
+8   NDC-10008                    31                 3337         341108.14
+9   NDC-10009                    48                 5136         287051.04
+10  NDC-10010                    42                 3840         213043.20
+11  NDC-10011                    39                 4177         193562.18
+12  NDC-10012                    49                 5067         413517.87
+13  NDC-10013                    57                 5963          30113.15
+14  NDC-10014                    42                 3997         155523.27
+15  NDC-10015                    64                 5930        1006439.60
+16  NDC-10016                    46                 4481          96072.64
+17  NDC-10017                    46                 4628         437160.88
+Total rebate USD: 5896588.9799999995
+
+Metrics:
+Total claims processed: 1100
+Eligible claim count: 819
+Count of duplicate-discount exceptions: 20
+Distinct NDCs earning a rebate: 18
+Total rebate dollars: 5896588.98
+root@66b764a95aae:~#

@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/process.py
+> import pandas as pd
+> import numpy as np
+>
+> # Read files
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> print("Loaded claims count:", len(claims))
+> print("Loaded register count:", len(register))
+> print("Loaded carve_out count:", len(carve_out))
+> print("Loaded invoices count:", len(invoices))
+>
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/process.py
+Loaded claims count: 1100
+Loaded register count: 260
+Loaded carve_out count: 6
+Loaded invoices count: 18
+root@96bb2ef8b6cf:~#

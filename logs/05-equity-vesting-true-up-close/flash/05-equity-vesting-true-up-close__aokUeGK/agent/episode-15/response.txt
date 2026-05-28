@@ -1,0 +1,148 @@
+{
+  "analysis": "Great. Now let's think about how to define the cumulative vesting function as of a target date.
+Let the target date be $D$.
+Let the vesting start date be $S$ (which is always the 1st of some month).
+How many months of vesting have completed as of $D$?
+Wait, if vesting happens monthly on the 1st of each month:
+Let's see. If the employee completes service for a month, they vest on the 1st of the next month.
+Wait, let's look at the example:
+`G-1000` has vesting start `2025-02-01`.
+If `cliff_months` is 12, then the cliff date is 12 months after `2025-02-01`, which is `2026-02-01`.
+Before `2026-02-01`, they have completed some months of service, but they haven't reached the cliff.
+On `2026-02-01`, they complete 12 months of service and meet the cliff. So on `2026-02-01`, they get 12 months of vesting in one lump sum.
+After the cliff, they continue vesting monthly.
+Wait, when is the next monthly vest?
+Is it on `2026-03-01`? That would be month 13.
+Yes, on `2026-03-01`, they complete month 13 of service and vest month 13.
+And on `2026-04-01`, they complete month 14 of service and vest month 14.
+So as of `2026-03-31` (which is the end of Q1 2026):
+Have they vested month 13? Yes, because `2026-03-01` is before or on `2026-03-31`.
+Have they vested month 14? No, because `2026-04-01` is after `2026-03-31`.
+So the number of vested months as of `2026-03-31` is 13.
+
+Wait, let's write a formula for the number of months completed as of any date $D$:
+If $D < S + \\text{cliff\\_months}$, then is the number of vested months 0?
+Wait, if $D$ is less than the cliff date, then cumulative vested shares is 0.
+Wait, what is the cliff date?
+Let $S$ be the `vesting_start` date.
+The cliff date is $S$ plus `cliff_months` calendar months.
+Wait! Is it exactly calendar months?
+Yes, for example, if $S = 2025-02-01$ and `cliff_months` = 12, the cliff date is `2026-02-01`.
+If $D < \\text{cliff date}$, then cumulative vested is 0.
+If $D \\ge \\text{cliff date}$, how many months have completed?
+Let's think. The vesting dates are $S + 1 \\text{ month}, S + 2 \\text{ months}, S + 3 \\text{ months}, \\dots$.
+Wait, the number of completed months as of $D$ is the maximum integer $M$ such that the vesting date $S + M \\text{ months} \\le D$.
+Let's test this!
+For $D = \\text{cliff date} = S + \\text{cliff\\_months}$, the vesting date is $S + \\text{cliff\\_months} \\le D$, which is true. So $M = \\text{cliff\\_months}$.
+Wait! If `cliff_months` is 0, then the cliff date is $S$, and on $S$, is there any vesting?
+Wait! If `cliff_months` is 0, does the first monthly vest happen on $S + 1 \\text{ month}$?
+Let's re-read:
+\"After the cliff, vesting continues straight-line per the schedule. Cap each grant at its total shares_granted. The cumulative column on the vesting detail sheet is the running total of shares vested from vesting start through quarter end, not just this quarter.\""
+Wait! If `cliff_months` is 0, then the cliff date is $S$.
+Before $S$, there is no vesting.
+On $S$, since $M$ is the number of completed months such that $S + M \\text{ months} \\le D$, and $D = S$, is $M=0$?
+Yes, 0 months completed.
+On $S + 1 \\text{ month}$, $M=1$ month completed.
+So indeed, if `cliff_months` is 0, then as of $D$, the number of completed months $M$ is the number of calendar months between $S$ and $D$.
+Let's verify this calendar month difference:
+Let $S$ be `2024-04-01`.
+If $D$ is `2024-04-01`, the months between $S$ and $D$ is 0.
+If $D$ is `2024-04-15`, the months is 0.
+If $D$ is `2024-05-01`, the months is 1.
+If $D$ is `2025-12-31`, the months completed is 20.
+Let's verify: $S + 20 \\text{ months} = 2024-04-01 + 20 \\text{ months} = 2025-12-01 \\le 2025-12-31$.
+But $S + 21 \\text{ months} = 2026-01-01 > 2025-12-31$.
+So yes, the number of completed months $M$ is indeed the integer division/count of full months between $S$ and $D$.
+Wait, is there any simpler way to compute the number of months between two dates $S$ and $D$?
+Let $Y_S, M_S, D_S$ be the year, month, day of $S$.
+Let $Y_D, M_D, D_D$ be the year, month, day of $D$.
+The number of full months completed between $S$ and $D$ (assuming $S$ is always on the 1st of the month) is:
+If $D_D \\ge D_S$:
+$M = (Y_D - Y_S) * 12 + (M_D - M_S)$
+If $D_D < D_S$:
+$M = (Y_D - Y_S) * 12 + (M_D - M_S) - 1$.
+Wait! Let's check:
+If $S = 2025-02-01$ and $D = 2026-02-23$ (termination date):
+Since $D_D = 23 \\ge D_S = 1$,
+$M = (2026 - 2025) * 12 + (2 - 2) = 12$.
+Is that correct?
+Yes! On `2026-02-01`, they completed 12 months.
+Their next vest is on `2026-03-01`. Since `2026-02-23 < 2026-03-01`, they haven't completed month 13 yet, so they only completed 12 months.
+What if $S = 2025-02-01$ and $D = 2026-01-19$ (termination date)?
+Since $D_D = 19 \\ge 1$,
+$M = (2026 - 2025) * 12 + (1 - 2) = 11$.
+But wait! For this grant, `cliff_months` is 12, so the cliff date is `2026-02-01`.
+Since $D = 2026-01-19 < 2026-02-01$, the cliff has not been met!
+So they have 0 cumulative vested shares!
+Wait! Let's check: is that correct?
+\"honoring the cliff (no shares credited before the cliff date; on the cliff date the full pre-cliff accrual credits in one lump)\"
+Yes! Since the employee terminated before the cliff date, they completed 0 vested shares, and all of their granted shares are forfeited!
+This is exactly how standard vesting works.
+
+Wait, let's write a python function to compute the number of completed months $M$:
+```python
+def get_completed_months(start_date, target_date):
+    # Both dates are pandas Timestamp or datetime objects
+    # since start_date is always day 1:
+    y_diff = target_date.year - start_date.year
+    m_diff = target_date.month - start_date.month
+    months = y_diff * 12 + m_diff
+    if target_date.day < start_date.day:
+        months -= 1
+    return max(0, months)
+```
+Let's double check this function with some dates:
+- If `start_date` = `2025-02-01`, `target_date` = `2026-02-01`:
+  `y_diff` = 1, `m_diff` = 0. `months` = 12. `target_date.day` (1) is not < `start_date.day` (1).
+  So `months` = 12. Correct!
+- If `start_date` = `2025-02-01`, `target_date` = `2026-01-31`:
+  `y_diff` = 1, `m_diff` = -1. `months` = 11. `target_date.day` (31) is not < `start_date.day` (1).
+  So `months` = 11. Correct!
+- If `start_date` = `2025-02-01`, `target_date` = `2025-12-31`:
+  `y_diff` = 0, `m_diff` = 10. `months` = 10. `target_date.day` (31) is not < `start_date.day` (1).
+  So `months` = 10. Correct!
+
+Let's check the vesting logic:
+Let `cliff_months` be the cliff.
+Let the `cliff_date` be `start_date` + `cliff_months` in calendar months.
+Since `start_date` is always on day 1 of the month, the `cliff_date` is always day 1 of the month `cliff_months` later.
+So `cliff_date` is exactly `start_date` with `months` shifted by `cliff_months`.
+Let's see: if `target_date` < `cliff_date`:
+then cumulative vested shares is 0!
+If `target_date` >= `cliff_date`:
+then the number of completed months $M$ is computed as above.
+Wait! Since $D \\ge \\text{cliff\\_date}$, and $\\text{cliff\\_date} = S + \\text{cliff\\_months}$, we must have $M \\ge \\text{cliff\\_months}$.
+Let's check: is this always true?
+Yes, because $D \\ge S + \\text{cliff\\_months} \\implies$ months between $S$ and $D$ is at least `cliff_months`.
+So $M \\ge \\text{cliff\\_months}$ is guaranteed.
+And the number of vested shares for those $M$ months is calculated as:
+Let's look at each `rate_basis`:
+1. `monthly_pct`:
+   Vested shares per month = `shares_granted * (vesting_rate / 100.0)`.
+   So cumulative vested shares = `shares_granted * (vesting_rate / 100.0) * M`.
+2. `annual_pct_bps`:
+   Let's check what `annual_pct_bps` means:
+   \"Stored as basis points per year (e.g., 2500 means 25.00 percent of shares_granted per year). Divide by 10000 for decimal.\"
+   Wait! If it is per year, how does it vest?
+   Let's read `vesting_basis_codes.csv`:
+   - Code: `annual_pct_bps`
+   - Unit: `basis_points`
+   - Period: `year`
+   - Interpretation: \"Stored as basis points per year (e.g., 2500 means 25.00 percent of shares_granted per year). Divide by 10000 for decimal.\""
+   Wait, is the vesting monthly or annual?
+   Let's think. \"After the cliff, vesting continues straight-line per the schedule.\"
+   If it is a yearly schedule, does it vest monthly or yearly?
+   Wait! The period is `year`.
+   Let's check if there's any other information. Let's see if there are standard assumptions for \"straight-line per the schedule\".
+   Wait, if it is \"straight-line per the schedule\", does it mean it vests daily, monthly, or yearly?
+   Let's look at the parameters in the CSV for `annual_pct_bps`.
+   Let's write a python script to inspect the `annual_pct_bps` records in `vesting_schedules.csv` to see what they look like, and see if there are other files or comments.
+   Wait, let's write a python script to search and display some grants with `annual_pct_bps`.",
+  "plan": "I will create and run a python command to show some examples of annual_pct_bps schedules to see what vesting rates they have.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; s=pd.read_csv('/root/data/vesting_schedules.csv'); print(s[s['rate_basis'] == 'annual_pct_bps'].head())\"\n",
+      "duration": 1.0
+    }
+  ]
+}

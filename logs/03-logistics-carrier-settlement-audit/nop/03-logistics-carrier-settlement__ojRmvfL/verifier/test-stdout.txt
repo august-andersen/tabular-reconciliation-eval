@@ -1,0 +1,490 @@
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 5.8 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 20.9 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 25.9 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 17 items
+
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists FAILED [  5%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_sheet_order FAILED [ 11%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns FAILED [ 17%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns FAILED [ 23%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_columns FAILED [ 29%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns FAILED [ 35%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set FAILED [ 41%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count FAILED [ 47%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier FAILED [ 52%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals FAILED [ 58%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values FAILED [ 64%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id FAILED [ 70%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id FAILED [ 76%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id FAILED [ 82%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code FAILED [ 88%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary FAILED [ 94%]
+../tests/test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ TestCarrierSettlementAudit.test_workbook_exists ________________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff78bb7d10>
+
+    def test_workbook_exists(self):
+>       assert WORKBOOK.exists(), f"Missing output: {WORKBOOK}"
+E       AssertionError: Missing output: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:74: AssertionError
+_________________ TestCarrierSettlementAudit.test_sheet_order __________________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff909e0770>
+
+    def test_sheet_order(self):
+        """Sheets must appear in the exact prescribed order."""
+        import openpyxl
+>       wb = openpyxl.load_workbook(WORKBOOK)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/excel.py:346: in load_workbook
+    reader = ExcelReader(filename, read_only, keep_vba,
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/excel.py:123: in __init__
+    self.archive = _validate_archive(fn)
+                   ^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/excel.py:95: in _validate_archive
+    archive = ZipFile(filename, 'r')
+              ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <zipfile.ZipFile [closed]>, file = '/root/carrier_settlement_audit.xlsx'
+mode = 'r', compression = 0, allowZip64 = True, compresslevel = None
+
+    def __init__(self, file, mode="r", compression=ZIP_STORED, allowZip64=True,
+                 compresslevel=None, *, strict_timestamps=True, metadata_encoding=None):
+        """Open the ZIP file with mode read 'r', write 'w', exclusive create 'x',
+        or append 'a'."""
+        if mode not in ('r', 'w', 'x', 'a'):
+            raise ValueError("ZipFile requires mode 'r', 'w', 'x', or 'a'")
+    
+        _check_compression(compression)
+    
+        self._allowZip64 = allowZip64
+        self._didModify = False
+        self.debug = 0  # Level of printing: 0 through 3
+        self.NameToInfo = {}    # Find file info given name
+        self.filelist = []      # List of ZipInfo instances for archive
+        self.compression = compression  # Method of compression
+        self.compresslevel = compresslevel
+        self.mode = mode
+        self.pwd = None
+        self._comment = b''
+        self._strict_timestamps = strict_timestamps
+        self.metadata_encoding = metadata_encoding
+    
+        # Check that we don't try to write with nonconforming codecs
+        if self.metadata_encoding and mode != 'r':
+            raise ValueError(
+                "metadata_encoding is only supported for reading files")
+    
+        # Check if we were passed a file-like object
+        if isinstance(file, os.PathLike):
+            file = os.fspath(file)
+        if isinstance(file, str):
+            # No, it's a filename
+            self._filePassed = 0
+            self.filename = file
+            modeDict = {'r' : 'rb', 'w': 'w+b', 'x': 'x+b', 'a' : 'r+b',
+                        'r+b': 'w+b', 'w+b': 'wb', 'x+b': 'xb'}
+            filemode = modeDict[mode]
+            while True:
+                try:
+>                   self.fp = io.open(file, filemode)
+                              ^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/root/carrier_settlement_audit.xlsx'
+
+/usr/lib/python3.12/zipfile/__init__.py:1347: FileNotFoundError
+___________ TestCarrierSettlementAudit.test_carrier_summary_columns ____________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff909efd40>
+
+    def test_carrier_summary_columns(self):
+>       df = load_sheet("CarrierSummary")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'CarrierSummary'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+____________ TestCarrierSettlementAudit.test_invoice_detail_columns ____________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff909ee570>
+
+    def test_invoice_detail_columns(self):
+>       df = load_sheet("InvoiceDetail")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'InvoiceDetail'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+______________ TestCarrierSettlementAudit.test_variances_columns _______________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff7805fce0>
+
+    def test_variances_columns(self):
+>       df = load_sheet("Variances")
+             ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Variances'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+________ TestCarrierSettlementAudit.test_accessorial_breakdown_columns _________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d25d0>
+
+    def test_accessorial_breakdown_columns(self):
+>       df = load_sheet("AccessorialBreakdown")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AccessorialBreakdown'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+__________ TestCarrierSettlementAudit.test_variances_invoice_ids_set ___________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d0ef0>
+
+    def test_variances_invoice_ids_set(self):
+        """Variances sheet invoice_id set must match oracle exactly."""
+>       df = load_sheet("Variances")
+             ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Variances'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+___________ TestCarrierSettlementAudit.test_variances_dispute_count ____________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1040>
+
+    def test_variances_dispute_count(self):
+        """Variances sheet must have exactly {EXPECTED_DISPUTE_COUNT} rows."""
+>       df = load_sheet("Variances")
+             ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Variances'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+__ TestCarrierSettlementAudit.test_carrier_summary_total_payable_per_carrier ___
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d11f0>
+
+    def test_carrier_summary_total_payable_per_carrier(self):
+        """CarrierSummary total_payable per carrier must match oracle within ±0.02."""
+>       df = load_sheet("CarrierSummary")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'CarrierSummary'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_________ TestCarrierSettlementAudit.test_accessorial_breakdown_totals _________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1340>
+
+    def test_accessorial_breakdown_totals(self):
+        """AccessorialBreakdown total_charged per code must match oracle within ±0.02."""
+>       df = load_sheet("AccessorialBreakdown")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AccessorialBreakdown'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_________ TestCarrierSettlementAudit.test_invoice_detail_status_values _________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1490>
+
+    def test_invoice_detail_status_values(self):
+        """status column must only contain 'DISPUTE' or 'SETTLED'."""
+>       df = load_sheet("InvoiceDetail")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'InvoiceDetail'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_____ TestCarrierSettlementAudit.test_invoice_detail_sorted_by_invoice_id ______
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d15e0>
+
+    def test_invoice_detail_sorted_by_invoice_id(self):
+        """InvoiceDetail must be sorted by invoice_id ascending."""
+>       df = load_sheet("InvoiceDetail")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'InvoiceDetail'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+________ TestCarrierSettlementAudit.test_variances_sorted_by_invoice_id ________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d17c0>
+
+    def test_variances_sorted_by_invoice_id(self):
+        """Variances must be sorted by invoice_id ascending."""
+>       df = load_sheet("Variances")
+             ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Variances'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_____ TestCarrierSettlementAudit.test_carrier_summary_sorted_by_carrier_id _____
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff77cfb530>
+
+    def test_carrier_summary_sorted_by_carrier_id(self):
+        """CarrierSummary must be sorted by carrier_id ascending."""
+>       df = load_sheet("CarrierSummary")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'CarrierSummary'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_____ TestCarrierSettlementAudit.test_accessorial_breakdown_sorted_by_code _____
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1730>
+
+    def test_accessorial_breakdown_sorted_by_code(self):
+        """AccessorialBreakdown must be sorted by accessorial_code ascending."""
+>       df = load_sheet("AccessorialBreakdown")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AccessorialBreakdown'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_______ TestCarrierSettlementAudit.test_all_carriers_present_in_summary ________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d11c0>
+
+    def test_all_carriers_present_in_summary(self):
+        """All 10 carriers must appear in CarrierSummary."""
+>       df = load_sheet("CarrierSummary")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'CarrierSummary'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+_________ TestCarrierSettlementAudit.test_monetary_values_are_numeric __________
+
+self = <test_outputs.TestCarrierSettlementAudit object at 0xffff779d1970>
+
+    def test_monetary_values_are_numeric(self):
+        """Monetary columns must contain numeric values, not strings."""
+        for sheet, col in [
+            ("CarrierSummary",       "total_payable"),
+            ("InvoiceDetail",        "total_payable"),
+            ("Variances",            "total_payable"),
+            ("AccessorialBreakdown", "total_charged"),
+        ]:
+>           df = load_sheet(sheet)
+                 ^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'CarrierSummary'
+
+    def load_sheet(name: str) -> pd.DataFrame:
+>       assert WORKBOOK.exists(), f"Missing output file: {WORKBOOK}"
+E       AssertionError: Missing output file: /root/carrier_settlement_audit.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/carrier_settlement_audit.xlsx').exists
+
+/tests/test_outputs.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_sheet_order
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_columns
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary
+FAILED ../tests/test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric
+============================== 17 failed in 0.72s ==============================

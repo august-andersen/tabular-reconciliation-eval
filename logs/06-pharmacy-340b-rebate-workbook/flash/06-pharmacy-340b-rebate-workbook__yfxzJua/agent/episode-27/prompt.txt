@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# rm -f /root/process.py /root/process2.py /root/process3.py /root/process4.py /root/reconcile.py /root/reconcile_check.py /root/calculate_me
+trics.py /root/generate_reconciliation.py /root/verify_reconciliation.py
+root@96bb2ef8b6cf:~# ls -la /root
+total 104
+drwx------ 1 root root  4096 May 28 04:06 .
+drwxr-xr-x 1 root root  4096 May 28 04:04 ..
+drwxr-xr-x 3 root root  4096 May 28 03:05 .agents
+-rw-r--r-- 1 root root  3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root  4096 May 27 01:54 .cache
+drwxr-xr-x 3 root root  4096 May 28 03:05 .claude
+drwxr-xr-x 3 root root  4096 May 28 03:05 .codex
+drwxr-xr-x 3 root root  4096 May 28 04:04 .config
+drwxr-xr-x 3 root root  4096 May 28 03:05 .factory
+drwxr-xr-x 3 root root  4096 May 28 03:05 .gemini
+drwxr-xr-x 3 root root  4096 May 28 03:05 .github
+drwxr-xr-x 3 root root  4096 May 28 03:05 .goose
+drwxr-xr-x 3 root root  4096 May 28 03:05 .opencode
+-rw-r--r-- 1 root root   161 Apr 22  2024 .profile
+drwxr-xr-x 3 root root  4096 May 28 03:05 data
+-rw-r--r-- 1 root root 41703 May 28 04:06 rebate_reconciliation.xlsx
+root@96bb2ef8b6cf:~#

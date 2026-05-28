@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 82 (char 83) | Content preview: '{\n  "analysis": "No other CSV files exist. Let\'s analyze the de minimis thresholds.\nThe countries ar'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,38 @@
+New Terminal Output:
+
+root@619b2352883f:~# head -n 5 data/*.csv
+==> data/accessorials.csv <==
+accessorial_code,description,charge,rounding_method
+AC-01,Residential Delivery,4.255,bankers
+AC-02,Lift Gate Service,7.835,bankers
+AC-03,Inside Delivery,12.145,bankers
+AC-04,Signature Required,3.565,bankers
+
+==> data/carrier_invoices.csv <==
+carrier_id,invoice_id,service_code,claimed_amount,accessorial_codes
+C001,INV-0001,EXPRESS,1085.79,
+C001,INV-0002,OVERNIGHT,1189.93,AC-01
+C007,INV-0003,LTL,2563.96,
+C001,INV-0004,LTL,2174.64,AC-07
+
+==> data/carriers.csv <==
+carrier_id,carrier_name
+C001,Apex Freight
+C002,BlueLine Logistics
+C003,Cascade Carriers
+C004,Delta Transport
+
+==> data/fuel_schedule.csv <==
+service_code,factor_pct
+GROUND,8.5
+EXPRESS,12.0
+FREIGHT,6.75
+LTL,7.25
+
+==> data/shipment_manifests.csv <==
+invoice_id,carrier_id,service_code,shipment_id,base_charge,fuel_factor_pct
+INV-0001,C001,EXPRESS,SHP-000001,342.11,12.0
+INV-0001,C001,EXPRESS,SHP-000002,627.35,12.0
+INV-0002,C001,OVERNIGHT,SHP-000003,757.06,15.0
+INV-0002,C001,OVERNIGHT,SHP-000004,273.96,15.0
+root@619b2352883f:~#

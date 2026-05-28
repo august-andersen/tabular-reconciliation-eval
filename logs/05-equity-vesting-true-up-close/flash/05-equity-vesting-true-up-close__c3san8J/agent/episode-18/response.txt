@@ -1,0 +1,10 @@
+{
+  "analysis": "These are the 6 grants for the terminated employees:\n1. G-1048 (E-0849) - NSO, 2000 shares, TX\n2. G-1126 (E-0707) - ISO, 20000 shares, WA\n3. G-1208 (E-0462) - NSO, 2000 shares, CA\n4. G-1236 (E-1153) - RSU, 4000 shares, MA\n5. G-1296 (E-0408) - RSU, 12000 shares, MA\n6. G-1300 (E-0906) - NSO, 8000 shares, MA\n\nWait, let's print the vesting schedules for these 6 grants to examine them in detail.",
+  "plan": "I will inspect the vesting schedules of these 6 grants.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); gids = ['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300']; print(vs[vs['grant_id'].isin(gids)])\"\n",
+      "duration": 0.5
+    }
+  ]
+}

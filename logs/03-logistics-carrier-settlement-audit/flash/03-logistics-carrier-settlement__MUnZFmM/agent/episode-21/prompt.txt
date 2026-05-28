@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@619b2352883f:~# python3 -c "import openpyxl; wb=openpyxl.load_workbook('/root/carrier_settlement_audit.xlsx'); ws=wb['AccessorialBreakdown']; [print([cell.
+value for cell in row]) for row in list(ws.iter_rows())[1:]]"
+['AC-01', 'Residential Delivery', 40, 170.4]
+['AC-02', 'Lift Gate Service', 48, 376.32]
+['AC-03', 'Inside Delivery', 47, 570.58]
+['AC-04', 'Signature Required', 44, 156.64]
+['AC-05', 'Saturday Delivery', 38, 375.44]
+['AC-06', 'Oversize Handling', 31, 192.82]
+['AC-07', 'Hazmat Fee', 36, 558]
+['AC-08', 'Address Correction', 34, 289]
+root@619b2352883f:~#

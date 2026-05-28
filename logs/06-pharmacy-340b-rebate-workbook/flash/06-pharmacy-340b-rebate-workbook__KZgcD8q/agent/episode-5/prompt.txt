@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/analyze.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> print("Claims shape:", claims.shape)
+> print("Register shape:", register.shape)
+> print("Carve-out shape:", carve_out.shape)
+> print("Invoices shape:", invoices.shape)
+>
+> # Unique NDCs
+> print("Unique NDCs in claims:", claims['ndc'].nunique())
+> print("Unique NDCs in invoices:", invoices['ndc'].nunique())
+>
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/analyze.py
+Claims shape: (1100, 9)
+Register shape: (260, 3)
+Carve-out shape: (6, 3)
+Invoices shape: (18, 4)
+Unique NDCs in claims: 18
+Unique NDCs in invoices: 18
+root@d91c1d8b6b96:~#

@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/billing_events.csv'); print(df.groupby('event_type')['amount'].agg(['min', 'max
+', 'sum', 'count']))"
+                min      max         sum  count
+event_type
+credit     -4795.52   -71.76  -283345.42    183
+invoice      526.94  9993.18  4442432.87    895
+refund     -1789.19   -48.54   -79572.43    122
+root@c8486129ebdd:~#

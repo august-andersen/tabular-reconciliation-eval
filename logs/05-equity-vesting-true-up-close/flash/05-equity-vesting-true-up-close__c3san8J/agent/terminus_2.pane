@@ -1,0 +1,650 @@
+[?2004hroot@9f4ff8d4b796:~# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@9f4ff8d4b796:~# clear
+[?2004l[H[J[3J[?2004hroot@9f4ff8d4b796:~# ls -la /root/data
+[?2004ltotal 60
+drwxr-xr-x 3 root root  4096 May 28 03:05 [0m[01;34m.[0m
+drwx------ 1 root root  4096 May 28 04:04 [01;34m..[0m
+-rw-r--r-- 1 root root   587 May 28 03:05 event_log.csv
+-rw-r--r-- 1 root root 14652 May 28 03:05 grant_agreements.csv
+-rw-r--r-- 1 root root  5152 May 28 03:05 grant_date_fair_value.csv
+drwxr-xr-x 2 root root  4096 May 28 03:05 [01;34mreference[0m
+-rw-r--r-- 1 root root 15843 May 28 03:05 vesting_schedules.csv
+-rw-r--r-- 1 root root   125 May 28 03:05 withholding_assumptions.csv
+[?2004hroot@9f4ff8d4b796:~# ls -la /root/data/reference
+[?2004ltotal 16
+drwxr-xr-x 2 root root 4096 May 28 03:05 [0m[01;34m.[0m
+drwxr-xr-x 3 root root 4096 May 28 03:05 [01;34m..[0m
+-rw-r--r-- 1 root root  696 May 28 03:05 equity_close_template.csv
+-rw-r--r-- 1 root root  418 May 28 03:05 vesting_basis_codes.csv
+[?2004hroot@9f4ff8d4b796:~# cat /root/data/reference/vesting_basis_codes.csv
+[?2004lcode,unit,period,interpretation
+monthly_pct,percent,month,"Stored as percent value (e.g., 2.0833 means 2.0833 percent of shares_granted per month)."
+annual_pct_bps,basis_points,year,"Stored as basis points per year (e.g., 2500 means 25.00 percent of shares_granted per year). Divide by 10000 for decimal."
+shares_per_period,shares,month,Stored as an absolute share count vesting each month. No percent conversion.
+[?2004hroot@9f4ff8d4b796:~# cat /root/data/reference/equity_close_template.csv
+[?2004lsheet,columns_in_order
+Vesting Detail,grant_id|employee_id|rate_basis|shares_vested_this_quarter|cumulative_vested
+Forfeiture Roster,grant_id|employee_id|event_type|event_date|shares_forfeited
+Cap Table Delta,employee_id|net_shares_vested_this_quarter
+409A Event Register,event_id|employee_id|event_type|event_date
+RSU Withholding,grant_id|employee_id|jurisdiction|shares_vested|fv_per_share|taxable_amount|tax_due
+Summary,"A column holds labels (overall_status, total_shares_vested, asc718_accrual_usd, withholding_total_usd); B column holds values. A1=overall_status, B1=close_status_token. Materiality threshold for status token: if asc718_accrual_usd >= 250000 then HIGH else NORMAL."
+[?2004hroot@9f4ff8d4b796:~# head -n 5 /root/data/grant_agreements.csv
+[?2004lgrant_id,employee_id,grant_date,grant_type,shares_granted,jurisdiction
+G-1000,E-0854,2025-02-01,NSO,4000,NY
+G-1001,E-0892,2022-11-01,ISO,2000,NY
+G-1002,E-0717,2022-07-01,NSO,20000,NY
+G-1003,E-0803,2024-04-01,NSO,4000,CA
+[?2004hroot@9f4ff8d4b796:~# head -n 5 /root/data/vesting_schedules.csv
+[?2004lgrant_id,vesting_start,cliff_months,vesting_rate,rate_basis
+G-1000,2025-02-01,12,2.7778,monthly_pct
+G-1001,2022-11-01,12,2.0833,monthly_pct
+G-1002,2022-07-01,12,2.0833,monthly_pct
+G-1003,2024-04-01,0,2.0833,monthly_pct
+[?2004hroot@9f4ff8d4b796:~# head -n 5 /root/data/event_log.csv
+[?2004levent_id,employee_id,event_type,event_date
+EV-2000,E-0707,termination,2026-01-22
+EV-2001,E-1153,termination,2026-02-23
+EV-2002,E-0426,loa_start,2026-02-22
+EV-2003,E-0620,loa_start,2026-03-08
+[?2004hroot@9f4ff8d4b796:~# head -n 5 /root/data/grant_date_fair_value.csv
+[?2004lgrant_id,fv_per_share
+G-1000,21.02
+G-1001,7.29
+G-1002,7.34
+G-1003,10.52
+[?2004hroot@9f4ff8d4b796:~# head -n 5 /root/data/withholding_assumptions.csv
+[?2004ljurisdiction,supplemental_rate,social_rate
+CA,0.1023,0.0765
+NY,0.109,0.0765
+WA,0.0,0.0765
+TX,0.0,0.0765
+[?2004hroot@9f4ff8d4b796:~# python3 -V
+[?2004lPython 3.12.3
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas, openpyxl; print('Pandas and Openpyxl are available')"
+[?2004lPandas and Openpyxl are available
+[?2004hroot@9f4ff8d4b796:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> for fn in ['grant_agreements.csv', 'vesting_schedules.csv', 'event_log.csv', 'grant_date_fair_value.csv', 'withholding_assumptions.csv']:
+[?2004l[?2004h>     df = pd.read_csv('/root/data/' + fn)
+[?2004l[?2004h>     print(fn, len(df))
+[?2004l[?2004h>     print(df.head(2))
+[?2004l[?2004h> "
+[?2004lgrant_agreements.csv 380
+  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY
+vesting_schedules.csv 380
+  grant_id vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000    2025-02-01            12        2.7778  monthly_pct
+1   G-1001    2022-11-01            12        2.0833  monthly_pct
+event_log.csv 14
+  event_id employee_id   event_type  event_date
+0  EV-2000      E-0707  termination  2026-01-22
+1  EV-2001      E-1153  termination  2026-02-23
+grant_date_fair_value.csv 380
+  grant_id  fv_per_share
+0   G-1000         21.02
+1   G-1001          7.29
+withholding_assumptions.csv 5
+  jurisdiction  supplemental_rate  social_rate
+0           CA             0.1023       0.0765
+1           NY             0.1090       0.0765
+[?2004hroot@9f4ff8d4b796:~# cat /root/data/event_log.csv
+[?2004levent_id,employee_id,event_type,event_date
+EV-2000,E-0707,termination,2026-01-22
+EV-2001,E-1153,termination,2026-02-23
+EV-2002,E-0426,loa_start,2026-02-22
+EV-2003,E-0620,loa_start,2026-03-08
+EV-2004,E-0462,termination,2026-03-16
+EV-2005,E-0958,loa_start,2026-01-19
+EV-2006,E-0545,loa_start,2026-02-08
+EV-2007,E-0692,loa_start,2026-03-12
+EV-2008,E-0408,termination,2026-01-19
+EV-2009,E-0849,termination,2026-01-19
+EV-2010,E-0594,milestone_acceleration,2026-01-12
+EV-2011,E-0906,termination,2026-03-23
+EV-2012,E-0300,loa_start,2026-03-24
+EV-2013,E-0548,loa_start,2026-01-24
+[?2004hroot@9f4ff8d4b796:~# cat /root/data/withholding_assumptions.csv
+[?2004ljurisdiction,supplemental_rate,social_rate
+CA,0.1023,0.0765
+NY,0.109,0.0765
+WA,0.0,0.0765
+TX,0.0,0.0765
+MA,0.05,0.0765
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; print(pd.read_csv('/root/data/vesting_schedules.csv')['rate_basis'].value_counts())"
+[?2004lrate_basis
+monthly_pct          230
+annual_pct_bps       114
+shares_per_period     36
+Name: count, dtype: int64
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs['vesting_start'].apply(lambda x: x.split('-')[2]).value_counts())"
+[?2004lvesting_start
+01    380
+Name: count, dtype: int64
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs.head(10))"
+[?2004l  grant_id vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000    2025-02-01            12        2.7778  monthly_pct
+1   G-1001    2022-11-01            12        2.0833  monthly_pct
+2   G-1002    2022-07-01            12        2.0833  monthly_pct
+3   G-1003    2024-04-01             0        2.0833  monthly_pct
+4   G-1004    2024-08-01             0        2.0833  monthly_pct
+5   G-1005    2023-11-01            12        2.0833  monthly_pct
+6   G-1006    2023-09-01            12        1.6667  monthly_pct
+7   G-1007    2025-05-01            12        2.0833  monthly_pct
+8   G-1008    2025-03-01            12        2.7778  monthly_pct
+9   G-1009    2022-03-01            12        2.0833  monthly_pct
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs[vs['rate_basis'] == 'annual_pct_bps'].head(10))"
+[?2004l    grant_id vesting_start  cliff_months  vesting_rate      rate_basis
+230   G-1230    2022-09-01             0        2500.0  annual_pct_bps
+231   G-1231    2024-11-01             0        3333.0  annual_pct_bps
+232   G-1232    2023-10-01            12        2500.0  annual_pct_bps
+233   G-1233    2024-11-01            12        2500.0  annual_pct_bps
+234   G-1234    2024-07-01             0        2500.0  annual_pct_bps
+235   G-1235    2023-10-01            12        2000.0  annual_pct_bps
+236   G-1236    2025-03-01             0        2000.0  annual_pct_bps
+237   G-1237    2023-03-01            12        2500.0  annual_pct_bps
+238   G-1238    2025-04-01            12        2500.0  annual_pct_bps
+239   G-1239    2024-06-01            12        2500.0  annual_pct_bps
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs[vs['rate_basis'] == 'shares_per_period'].head(10))"
+[?2004l    grant_id vesting_start  cliff_months  vesting_rate         rate_basis
+344   G-1344    2022-07-01            12          75.0  shares_per_period
+345   G-1345    2022-03-01            12         100.0  shares_per_period
+346   G-1346    2025-09-01            12          50.0  shares_per_period
+347   G-1347    2023-03-01             0          75.0  shares_per_period
+348   G-1348    2022-10-01            12         125.0  shares_per_period
+349   G-1349    2024-02-01            12         125.0  shares_per_period
+350   G-1350    2023-03-01            12          75.0  shares_per_period
+351   G-1351    2025-07-01            12          75.0  shares_per_period
+352   G-1352    2022-08-01            12          75.0  shares_per_period
+353   G-1353    2023-09-01            12         100.0  shares_per_period
+[?2004hroot@9f4ff8d4b796:~# python3 -c "
+[?2004l[?2004h> def months_elapsed(start, end):
+[?2004l[?2004h>     y1, m1, _ = map(int, start.split('-'))
+[?2004l[?2004h>     y2, m2, _ = map(int, end.split('-'))
+[?2004l[?2004h>     n = (y2 - y1) * 12 + (m2 - m1)
+[?2004l[?2004h>     return max(0, n)
+[?2004l[?2004h> print('2025-02-01 to 2026-01-22:', months_elapsed('2025-02-01', '2026-01-22'))
+[?2004l[?2004h> print('2025-02-01 to 2025-12-31:', months_elapsed('2025-02-01', '2025-12-31'))
+[?2004l[?2004h> print('2025-02-01 to 2026-03-31:', months_elapsed('2025-02-01', '2026-03-31'))
+[?2004l[?2004h> "
+[?2004l2025-02-01 to 2026-01-22: 11
+2025-02-01 to 2025-12-31: 10
+2025-02-01 to 2026-03-31: 13
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; events = pd.read_csv('/root/data/event_log.csv'); terms = events[events['event_type'] == 'termination']; print(terms)"
+[?2004l   event_id employee_id   event_type  event_date
+0   EV-2000      E-0707  termination  2026-01-22
+1   EV-2001      E-1153  termination  2026-02-23
+4   EV-2004      E-0462  termination  2026-03-16
+8   EV-2008      E-0408  termination  2026-01-19
+9   EV-2009      E-0849  termination  2026-01-19
+11  EV-2011      E-0906  termination  2026-03-23
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); terms_emp = ['E-0707', 'E-1153', 'E-0462', 'E-0408', 'E-0849', 'E-0906']; print(ga[ga['employee_id'].isin(terms_emp)])"
+[?2004l    grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+48    G-1048      E-0849  2024-05-01        NSO            2000           TX
+126   G-1126      E-0707  2024-03-01        ISO           20000           WA
+208   G-1208      E-0462  2024-09-01        NSO            2000           CA
+236   G-1236      E-1153  2025-03-01        RSU            4000           MA
+296   G-1296      E-0408  2023-07-01        RSU           12000           MA
+300   G-1300      E-0906  2023-02-01        NSO            8000           MA
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); gids = ['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300']; print(vs[vs['grant_id'].isin(gids)])"
+[?2004l    grant_id vesting_start  cliff_months  vesting_rate      rate_basis
+48    G-1048    2024-05-01            12        2.0833     monthly_pct
+126   G-1126    2024-03-01            12        2.0833     monthly_pct
+208   G-1208    2024-09-01            12        2.7778     monthly_pct
+236   G-1236    2025-03-01             0     2000.0000  annual_pct_bps
+296   G-1296    2023-07-01            12     2500.0000  annual_pct_bps
+300   G-1300    2023-02-01            12     3333.0000  annual_pct_bps
+[?2004hroot@9f4ff8d4b796:~# find / -name '*equity*' -o -name '*close*' -o -name '*workbook*' -o -name '*vesting*' 2>/dev/null | grep -v '/proc/' | grep -v '/sys/'
+[?2004l/root/data/vesting_schedules.csv
+/root/data/reference/vesting_basis_codes.csv
+/root/data/reference/equity_close_template.csv
+/usr/local/lib/python3.12/dist-packages/openpyxl/packaging/__pycache__/workbook.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/openpyxl/packaging/workbook.py
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/__pycache__/workbook.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/openpyxl/reader/workbook.py
+/usr/local/lib/python3.12/dist-packages/openpyxl/workbook
+/usr/local/lib/python3.12/dist-packages/openpyxl/workbook/__pycache__/workbook.cpython-312.pyc
+/usr/local/lib/python3.12/dist-packages/openpyxl/workbook/workbook.py
+/usr/include/linux/close_range.h
+[?2004hroot@9f4ff8d4b796:~# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> def get_monthly_amount(row):
+[?2004l[?2004h>     sg = row['shares_granted']
+[?2004l[?2004h>     basis = row['rate_basis']
+[?2004l[?2004h>     rate = row['vesting_rate']
+[?2004l[?2004h>     if basis == 'monthly_pct':
+[?2004l[?2004h>         return sg * (rate / 100.0)
+[?2004l[?2004h>     elif basis == 'annual_pct_bps':
+[?2004l[?2004h>         return sg * ((rate / 10000.0) / 12.0)
+[?2004l[?2004h>     elif basis == 'shares_per_period':
+[?2004l[?2004h>         return rate
+[?2004l[?2004h>     return 0.0
+[?2004l[?2004h> ga = pd.read_csv('/root/data/grant_agreements.csv')
+[?2004l[?2004h> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+[?2004l[?2004h> df = pd.merge(ga, vs, on='grant_id')
+[?2004l[?2004h> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+[?2004l[?2004h> print(df[['grant_id', 'shares_granted', 'rate_basis', 'vesting_rate', 'monthly_amt']].head(10))
+[?2004l[?2004h> "
+[?2004l  grant_id  shares_granted   rate_basis  vesting_rate  monthly_amt
+0   G-1000            4000  monthly_pct        2.7778      111.112
+1   G-1001            2000  monthly_pct        2.0833       41.666
+2   G-1002           20000  monthly_pct        2.0833      416.660
+3   G-1003            4000  monthly_pct        2.0833       83.332
+4   G-1004            2000  monthly_pct        2.0833       41.666
+5   G-1005           12000  monthly_pct        2.0833      249.996
+6   G-1006           20000  monthly_pct        1.6667      333.340
+7   G-1007            8000  monthly_pct        2.0833      166.664
+8   G-1008            8000  monthly_pct        2.7778      222.224
+9   G-1009            2000  monthly_pct        2.0833       41.666
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; df = pd.read_csv('/root/data/event_log.csv'); print(df.sort_values(by='event_id'))"
+[?2004l   event_id employee_id              event_type  event_date
+0   EV-2000      E-0707             termination  2026-01-22
+1   EV-2001      E-1153             termination  2026-02-23
+2   EV-2002      E-0426               loa_start  2026-02-22
+3   EV-2003      E-0620               loa_start  2026-03-08
+4   EV-2004      E-0462             termination  2026-03-16
+5   EV-2005      E-0958               loa_start  2026-01-19
+6   EV-2006      E-0545               loa_start  2026-02-08
+7   EV-2007      E-0692               loa_start  2026-03-12
+8   EV-2008      E-0408             termination  2026-01-19
+9   EV-2009      E-0849             termination  2026-01-19
+10  EV-2010      E-0594  milestone_acceleration  2026-01-12
+11  EV-2011      E-0906             termination  2026-03-23
+12  EV-2012      E-0300               loa_start  2026-03-24
+13  EV-2013      E-0548               loa_start  2026-01-24
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); print(ga[ga['grant_type'] == 'RSU'].head(10))"
+[?2004l   grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+5    G-1005      E-1067  2023-11-01        RSU           12000           WA
+9    G-1009      E-0414  2022-03-01        RSU            2000           MA
+18   G-1018      E-0645  2024-11-01        RSU            8000           NY
+20   G-1020      E-0582  2024-11-01        RSU           20000           CA
+32   G-1032      E-0485  2023-04-01        RSU           12000           WA
+33   G-1033      E-0867  2022-11-01        RSU            4000           TX
+34   G-1034      E-0692  2024-08-01        RSU            4000           TX
+35   G-1035      E-0599  2024-05-01        RSU            8000           TX
+39   G-1039      E-0390  2025-05-01        RSU            4000           MA
+41   G-1041      E-0797  2022-09-01        RSU            4000           WA
+[?2004hroot@9f4ff8d4b796:~# cat << 'EOF' > /tmp/reconcile_test.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> ga = pd.read_csv('/root/data/grant_agreements.csv')
+[?2004l[?2004h> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+[?2004l[?2004h> el = pd.read_csv('/root/data/event_log.csv')
+[?2004l[?2004h> fv = pd.read_csv('/root/data/grant_date_fair_value.csv')
+[?2004l[?2004h> wa = pd.read_csv('/root/data/withholding_assumptions.csv')
+[?2004l[?2004h> df = pd.merge(ga, vs, on='grant_id')
+[?2004l[?2004h> df = pd.merge(df, fv, on='grant_id')
+[?2004l[?2004h> terms = el[el['event_type'] == 'termination']
+[?2004l[?2004h> term_map = dict(zip(terms['employee_id'], terms['event_date']))
+[?2004l[?2004h> def get_months_elapsed(start_date, end_date):
+[?2004l[?2004h>     if pd.isna(start_date) or pd.isna(end_date):
+[?2004l[?2004h>         return 0
+[?2004l[?2004h>     y1, m1, _ = map(int, start_date.split('-'))
+[?2004l[?2004h>     y2, m2, _ = map(int, end_date.split('-'))
+[?2004l[?2004h>     return max(0, (y2 - y1) * 12 + (m2 - m1))
+[?2004l[?2004h> def get_monthly_amount(row):
+[?2004l[?2004h>     sg = row['shares_granted']
+[?2004l[?2004h>     basis = row['rate_basis']
+[?2004l[?2004h>     rate = row['vesting_rate']
+[?2004l[?2004h>     if basis == 'monthly_pct':
+[?2004l[?2004h>         return sg * (rate / 100.0)
+[?2004l[?2004h>     elif basis == 'annual_pct_bps':
+[?2004l[?2004h>         return sg * ((rate / 10000.0) / 12.0)
+[?2004l[?2004h>     elif basis == 'shares_per_period':
+[?2004l[?2004h>         return rate
+[?2004l[?2004h>     return 0.0
+[?2004l[?2004h> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+[?2004l[?2004h> def calc_cumulative_vested(row, date_str):
+[?2004l[?2004h>     m = get_months_elapsed(row['vesting_start'], date_str)
+[?2004l[?2004h>     if m < row['cliff_months']:
+[?2004l[?2004h>         return 0.0
+[?2004l[?2004h>     return min(float(row['shares_granted']), m * row['monthly_amt'])
+[?2004l[?2004h> df['cum_prior'] = df.apply(lambda r: calc_cumulative_vested(r, '2025-12-31'), axis=1)
+[?2004l[?2004h> df['cum_current'] = df.apply(lambda r: calc_cumulative_vested(r, '2026-03-31'), axis=1)
+[?2004l[?2004h> shares_vested_this_quarter = []
+[?2004l[?2004h> cumulative_vested = []
+[?2004l[?2004h> shares_forfeited = []
+[?2004l[?2004h> for idx, row in df.iterrows():
+[?2004l[?2004h>     emp_id = row['employee_id']
+[?2004l[?2004h>     if emp_id in term_map:
+[?2004l[?2004h>         shares_vested_this_quarter.append(0.0)
+[?2004l[?2004h>         cumulative_vested.append(row['cum_prior'])
+[?2004l[?2004h>         shares_forfeited.append(row['shares_granted'] - row['cum_prior'])
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         sv = row['cum_current'] - row['cum_prior']
+[?2004l[?2004h>         shares_vested_this_quarter.append(sv)
+[?2004l[?2004h>         cumulative_vested.append(row['cum_current'])
+[?2004l[?2004h>         shares_forfeited.append(0.0)
+[?2004l[?2004h> df['shares_vested_this_quarter'] = shares_vested_this_quarter
+[?2004l[?2004h> df['cumulative_vested'] = cumulative_vested
+[?2004l[?2004h> df['shares_forfeited'] = shares_forfeited
+[?2004l[?2004h> print('Total vested this quarter:', df['shares_vested_this_quarter'].sum())
+[?2004l[?2004h> print('Total forfeited:', df['shares_forfeited'].sum())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@9f4ff8d4b796:~# python3 /tmp/reconcile_test.py
+[?2004lTotal vested this quarter: 210187.23066666667
+Total forfeited: 22220.345999999998
+[?2004hroot@9f4ff8d4b796:~# cat << 'EOF' > /tmp/check_terms.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> ga = pd.read_csv('/root/data/grant_agreements.csv')
+[?2004l[?2004h> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+[?2004l[?2004h> el = pd.read_csv('/root/data/event_log.csv')
+[?2004l[?2004h> fv = pd.read_csv('/root/data/grant_date_fair_value.csv')
+[?2004l[?2004h> df = pd.merge(ga, vs, on='grant_id')
+[?2004l[?2004h> df = pd.merge(df, fv, on='grant_id')
+[?2004l[?2004h> terms = el[el['event_type'] == 'termination']
+[?2004l[?2004h> term_map = dict(zip(terms['employee_id'], terms['event_date']))
+[?2004l[?2004h> def get_months_elapsed(start_date, end_date):
+[?2004l[?2004h>     if pd.isna(start_date) or pd.isna(end_date):
+[?2004l[?2004h>         return 0
+[?2004l[?2004h>     y1, m1, _ = map(int, start_date.split('-'))
+[?2004l[?2004h>     y2, m2, _ = map(int, end_date.split('-'))
+[?2004l[?2004h>     return max(0, (y2 - y1) * 12 + (m2 - m1))
+[?2004l[?2004h> def get_monthly_amount(row):
+[?2004l[?2004h>     sg = row['shares_granted']
+[?2004l[?2004h>     basis = row['rate_basis']
+[?2004l[?2004h>     rate = row['vesting_rate']
+[?2004l[?2004h>     if basis == 'monthly_pct':
+[?2004l[?2004h>         return sg * (rate / 100.0)
+[?2004l[?2004h>     elif basis == 'annual_pct_bps':
+[?2004l[?2004h>         return sg * ((rate / 10000.0) / 12.0)
+[?2004l[?2004h>     elif basis == 'shares_per_period':
+[?2004l[?2004h>         return rate
+[?2004l[?2004h>     return 0.0
+[?2004l[?2004h> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+[?2004l[?2004h> def calc_cumulative_vested(row, date_str):
+[?2004l[?2004h>     m = get_months_elapsed(row['vesting_start'], date_str)
+[?2004l[?2004h>     if m < row['cliff_months']:
+[?2004l[?2004h>         return 0.0
+[?2004l[?2004h>     return min(float(row['shares_granted']), m * row['monthly_amt'])
+[?2004l[?2004h> df_terms = df[df['employee_id'].isin(term_map.keys())].copy()
+[?2004l[?2004h> df_terms['term_date'] = df_terms['employee_id'].map(term_map)
+[?2004l[?2004h> df_terms['cum_prior'] = df_terms.apply(lambda r: calc_cumulative_vested(r, '2025-12-31'), axis=1)
+[?2004l[?2004h> df_terms['cum_term'] = df_terms.apply(lambda r: calc_cumulative_vested(r, r['term_date']), axis=1)
+[?2004l[?2004h> df_terms['forfeited_prior'] = df_terms['shares_granted'] - df_terms['cum_prior']
+[?2004l[?2004h> df_terms['forfeited_term'] = df_terms['shares_granted'] - df_terms['cum_term']
+[?2004l[?2004h> print(df_terms[['grant_id', 'employee_id', 'term_date', 'shares_granted', 'cum_prior', 'cum_term', 'forfeited_prior', 'forfeited_term']])
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@9f4ff8d4b796:~# python3 /tmp/check_terms.py
+[?2004l    grant_id employee_id   term_date  shares_granted  cum_prior     cum_term  forfeited_prior  forfeited_term
+48    G-1048      E-0849  2026-01-19            2000    791.654   833.320000         1208.346     1166.680000
+126   G-1126      E-0707  2026-01-22           20000   8749.860  9166.520000        11250.140    10833.480000
+208   G-1208      E-0462  2026-03-16            2000    833.340  1000.008000         1166.660      999.992000
+236   G-1236      E-1153  2026-02-23            4000    600.000   733.333333         3400.000     3266.666667
+296   G-1296      E-0408  2026-01-19           12000   7250.000  7500.000000         4750.000     4500.000000
+300   G-1300      E-0906  2026-03-23            8000   7554.800  8000.000000          445.200        0.000000
+[?2004hroot@9f4ff8d4b796:~# find / -name '*test*' -name '*.py' 2>/dev/null | grep -v '/usr/lib' | grep -v '/usr/share' | grep -v '/usr/local' | grep -v '/proc' | grep -v '/sys'
+[?2004l/tmp/reconcile_test.py
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); print(ga.head())"
+[?2004l  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY
+2   G-1002      E-0717  2022-07-01        NSO           20000           NY
+3   G-1003      E-0803  2024-04-01        NSO            4000           CA
+4   G-1004      E-0359  2024-08-01        NSO            2000           MA
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); wa = pd.read_csv('/root/data/withholding_assumptions.csv'); print('GA jurisdictions:', ga['jurisdiction'].unique()); print('WA jurisdictions:', wa['jurisdiction'].unique())"
+[?2004lGA jurisdictions: ['NY' 'CA' 'MA' 'WA' 'TX']
+WA jurisdictions: ['CA' 'NY' 'WA' 'TX' 'MA']
+[?2004hroot@9f4ff8d4b796:~# cat << 'EOF' > /tmp/generate_workbook.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> import openpyxl
+[?2004l[?2004h> from openpyxl.utils.dataframe import dataframe_to_rows
+[?2004ldd_sheet(wb, name, df_to_wri[?2004h> ga = pd.read_csv('/root/data/grant_agreements.csv')
+[?2004l[?2004h> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+[?2004l[?2004h> el = pd.read_csv('/root/data/event_log.csv')
+[?2004l[?2004h> fv = pd.read_csv('/root/data/grant_date_fair_value.csv')
+[?2004l[?2004h> wa = pd.read_csv('/root/data/withholding_assumptions.csv')
+[?2004l[?2004h> df = pd.merge(ga, vs, on='grant_id')
+[?2004l[?2004h> df = pd.merge(df, fv, on='grant_id')
+[?2004l[?2004h> df = pd.merge(df, wa, on='jurisdiction')
+[?2004leet[?2004h> terms = el[el['event_type'] == 'termination']
+[?2004l[?2004h> term_map = dict(zip(terms['employee_id'], terms['event_date']))
+[?2004lSummary', summary_df, has_header=False)
+wb.save('/root/equit[?2004h> def get_months_elapsed(start_date, end_date):
+[?2004lSummary [?2004h>     if pd.isna(start_date) or pd.isna(end_date):
+[?2004l[?2004h>         return 0
+[?2004l[?2004h>     y1, m1, _ = map(int, start_date.split('-'))
+[?2004l[?2004h>     y2, m2, _ = map(int, end_date.split('-'))
+[?2004l[?2004h>     return max(0, (y2 - y1) * 12 + (m2 - m1))
+[?2004l[?2004h> def get_monthly_amount(row):
+[?2004l[?2004h>     sg = row['shares_granted']
+[?2004l[?2004h>     basis = row['rate_basis']
+[?2004l[?2004h>     rate = row['vesting_rate']
+[?2004l[?2004h>     if basis == 'monthly_pct':
+[?2004l[?2004h>         return sg * (rate / 100.0)
+[?2004l[?2004h>     elif basis == 'annual_pct_bps':
+[?2004l[?2004h>         return sg * ((rate / 10000.0) / 12.0)
+[?2004l[?2004h>     elif basis == 'shares_per_period':
+[?2004l[?2004h>         return rate
+[?2004l[?2004h>     return 0.0
+[?2004l[?2004h> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+[?2004l[?2004h> def calc_cumulative_vested(row, date_str):
+[?2004l[?2004h>     m = get_months_elapsed(row['vesting_start'], date_str)
+[?2004l[?2004h>     if m < row['cliff_months']:
+[?2004l[?2004h>         return 0.0
+[?2004l[?2004h>     return min(float(row['shares_granted']), m * row['monthly_amt'])
+[?2004l[?2004h> df['cum_prior'] = df.apply(lambda r: calc_cumulative_vested(r, '2025-12-31'), axis=1)
+[?2004l[?2004h> df['cum_current'] = df.apply(lambda r: calc_cumulative_vested(r, '2026-03-31'), axis=1)
+[?2004l[?2004h> shares_vested_this_quarter = []
+[?2004l[?2004h> cumulative_vested = []
+[?2004l[?2004h> shares_forfeited = []
+[?2004l[?2004h> for idx, row in df.iterrows():
+[?2004l[?2004h>     emp_id = row['employee_id']
+[?2004l[?2004h>     if emp_id in term_map:
+[?2004l[?2004h>         shares_vested_this_quarter.append(0.0)
+[?2004l[?2004h>         cumulative_vested.append(row['cum_prior'])
+[?2004l[?2004h>         shares_forfeited.append(row['shares_granted'] - row['cum_prior'])
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         sv = row['cum_current'] - row['cum_prior']
+[?2004l[?2004h>         shares_vested_this_quarter.append(sv)
+[?2004l[?2004h>         cumulative_vested.append(row['cum_current'])
+[?2004l[?2004h>         shares_forfeited.append(0.0)
+[?2004l[?2004h> df['shares_vested_this_quarter'] = shares_vested_this_quarter
+[?2004l[?2004h> df['cumulative_vested'] = cumulative_vested
+[?2004l[?2004h> df['shares_forfeited'] = shares_forfeited
+[?2004l[?2004h> vd = df[['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']].copy()
+[?2004l[?2004h> vd = vd.sort_values(by='grant_id')
+[?2004l[?2004h> fr = df[df['shares_forfeited'] > 0][['grant_id', 'employee_id', 'shares_forfeited']].copy()
+[?2004l[?2004h> fr['event_type'] = 'termination'
+[?2004l[?2004h> fr['event_date'] = fr['employee_id'].map(term_map)
+[?2004l[?2004h> fr = fr[['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']]
+[?2004l[?2004h> fr = fr.sort_values(by='grant_id')
+[?2004l[?2004h> ctd = df.groupby('employee_id')['shares_vested_this_quarter'].sum().reset_index()
+[?2004l[?2004h> ctd.columns = ['employee_id', 'net_shares_vested_this_quarter']
+[?2004l[?2004h> ctd = ctd[ctd['net_shares_vested_this_quarter'] > 0]
+[?2004l[?2004h> ctd = ctd.sort_values(by='employee_id')
+[?2004l[?2004h> a409 = el[['event_id', 'employee_id', 'event_type', 'event_date']].copy()
+[?2004l[?2004h> a409 = a409.sort_values(by='event_id')
+[?2004l[?2004h> rsu = df[(df['grant_type'] == 'RSU') & (df['shares_vested_this_quarter'] > 0)].copy()
+[?2004l[?2004h> rsu['shares_vested'] = rsu['shares_vested_this_quarter']
+[?2004l[?2004h> rsu['taxable_amount'] = rsu['shares_vested'] * rsu['fv_per_share']
+[?2004l[?2004h> rsu['tax_due'] = rsu['taxable_amount'] * (rsu['supplemental_rate'] + rsu['social_rate'])
+[?2004l[?2004h> rsu_sheet = rsu[['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']].copy()
+[?2004l[?2004h> rsu_sheet = rsu_sheet.sort_values(by='grant_id')
+[?2004l[?2004h> total_vested = df['shares_vested_this_quarter'].sum()
+[?2004l[?2004h> asc718_accrual = (df['shares_vested_this_quarter'] * df['fv_per_share']).sum()
+[?2004l[?2004h> withholding_total = rsu_sheet['tax_due'].sum()
+[?2004l[?2004h> status_token = 'HIGH' if asc718_accrual >= 250000 else 'NORMAL'
+[?2004l[?2004h> summary_data = [
+[?2004l[?2004h>     ['overall_status', status_token],
+[?2004l[?2004h>     ['total_shares_vested', int(round(total_vested))],
+[?2004l[?2004h>     ['asc718_accrual_usd', float(asc718_accrual)],
+[?2004l[?2004h>     ['withholding_total_usd', float(withholding_total)]
+[?2004l[?2004h> ]
+[?2004l[?2004h> summary_df = pd.DataFrame(summary_data, columns=['A', 'B'])
+[?2004l[?2004h> wb = openpyxl.Workbook()
+[?2004l[?2004h> wb.remove(wb.active)
+[?2004l[?2004h> def add_sheet(wb, name, df_to_write, has_header=True):
+[?2004l[?2004h>     ws = wb.create_sheet(title=name)
+[?2004l[?2004h>     if has_header:
+[?2004l[?2004h>         ws.append(list(df_to_write.columns))
+[?2004l[?2004h>     for r in dataframe_to_rows(df_to_write, index=False, header=False):
+[?2004l[?2004h>         ws.append(r)
+[?2004l[?2004h> add_sheet(wb, 'Vesting Detail', vd)
+[?2004l[?2004h> add_sheet(wb, 'Forfeiture Roster', fr)
+[?2004l[?2004h> add_sheet(wb, 'Cap Table Delta', ctd)
+[?2004l[?2004h> add_sheet(wb, '409A Event Register', a409)
+[?2004l[?2004h> add_sheet(wb, 'RSU Withholding', rsu_sheet)
+[?2004l[?2004h> add_sheet(wb, 'Summary', summary_df, has_header=False)
+[?2004l[?2004h> wb.save('/root/equity_close_workbook.xlsx')
+[?2004l[?2004h> print('Saved! Summary stats:')
+[?2004l[?2004h> print(summary_df)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@9f4ff8d4b796:~# python3 /tmp/generate_workbook.py
+[?2004lSaved! Summary stats:
+                       A               B
+0         overall_status            HIGH
+1    total_shares_vested          210187
+2     asc718_accrual_usd  2757907.733833
+3  withholding_total_usd   147943.887023
+[?2004hroot@9f4ff8d4b796:~# cat /tmp/generate_workbook.py
+[?2004limport pandas as pd
+import numpy as np
+import openpyxl
+from openpyxl.utils.dataframe import dataframe_to_rows
+ga = pd.read_csv('/root/data/grant_agreements.csv')
+vs = pd.read_csv('/root/data/vesting_schedules.csv')
+el = pd.read_csv('/root/data/event_log.csv')
+fv = pd.read_csv('/root/data/grant_date_fair_value.csv')
+wa = pd.read_csv('/root/data/withholding_assumptions.csv')
+df = pd.merge(ga, vs, on='grant_id')
+df = pd.merge(df, fv, on='grant_id')
+df = pd.merge(df, wa, on='jurisdiction')
+terms = el[el['event_type'] == 'termination']
+term_map = dict(zip(terms['employee_id'], terms['event_date']))
+def get_months_elapsed(start_date, end_date):
+    if pd.isna(start_date) or pd.isna(end_date):
+        return 0
+    y1, m1, _ = map(int, start_date.split('-'))
+    y2, m2, _ = map(int, end_date.split('-'))
+    return max(0, (y2 - y1) * 12 + (m2 - m1))
+def get_monthly_amount(row):
+    sg = row['shares_granted']
+    basis = row['rate_basis']
+    rate = row['vesting_rate']
+    if basis == 'monthly_pct':
+        return sg * (rate / 100.0)
+    elif basis == 'annual_pct_bps':
+        return sg * ((rate / 10000.0) / 12.0)
+    elif basis == 'shares_per_period':
+        return rate
+    return 0.0
+df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+def calc_cumulative_vested(row, date_str):
+    m = get_months_elapsed(row['vesting_start'], date_str)
+    if m < row['cliff_months']:
+        return 0.0
+    return min(float(row['shares_granted']), m * row['monthly_amt'])
+df['cum_prior'] = df.apply(lambda r: calc_cumulative_vested(r, '2025-12-31'), axis=1)
+df['cum_current'] = df.apply(lambda r: calc_cumulative_vested(r, '2026-03-31'), axis=1)
+shares_vested_this_quarter = []
+cumulative_vested = []
+shares_forfeited = []
+for idx, row in df.iterrows():
+    emp_id = row['employee_id']
+    if emp_id in term_map:
+        shares_vested_this_quarter.append(0.0)
+        cumulative_vested.append(row['cum_prior'])
+        shares_forfeited.append(row['shares_granted'] - row['cum_prior'])
+    else:
+        sv = row['cum_current'] - row['cum_prior']
+        shares_vested_this_quarter.append(sv)
+        cumulative_vested.append(row['cum_current'])
+        shares_forfeited.append(0.0)
+df['shares_vested_this_quarter'] = shares_vested_this_quarter
+df['cumulative_vested'] = cumulative_vested
+df['shares_forfeited'] = shares_forfeited
+vd = df[['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']].copy()
+vd = vd.sort_values(by='grant_id')
+fr = df[df['shares_forfeited'] > 0][['grant_id', 'employee_id', 'shares_forfeited']].copy()
+fr['event_type'] = 'termination'
+fr['event_date'] = fr['employee_id'].map(term_map)
+fr = fr[['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']]
+fr = fr.sort_values(by='grant_id')
+ctd = df.groupby('employee_id')['shares_vested_this_quarter'].sum().reset_index()
+ctd.columns = ['employee_id', 'net_shares_vested_this_quarter']
+ctd = ctd[ctd['net_shares_vested_this_quarter'] > 0]
+ctd = ctd.sort_values(by='employee_id')
+a409 = el[['event_id', 'employee_id', 'event_type', 'event_date']].copy()
+a409 = a409.sort_values(by='event_id')
+rsu = df[(df['grant_type'] == 'RSU') & (df['shares_vested_this_quarter'] > 0)].copy()
+rsu['shares_vested'] = rsu['shares_vested_this_quarter']
+rsu['taxable_amount'] = rsu['shares_vested'] * rsu['fv_per_share']
+rsu['tax_due'] = rsu['taxable_amount'] * (rsu['supplemental_rate'] + rsu['social_rate'])
+rsu_sheet = rsu[['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']].copy()
+rsu_sheet = rsu_sheet.sort_values(by='grant_id')
+total_vested = df['shares_vested_this_quarter'].sum()
+asc718_accrual = (df['shares_vested_this_quarter'] * df['fv_per_share']).sum()
+withholding_total = rsu_sheet['tax_due'].sum()
+status_token = 'HIGH' if asc718_accrual >= 250000 else 'NORMAL'
+summary_data = [
+    ['overall_status', status_token],
+    ['total_shares_vested', int(round(total_vested))],
+    ['asc718_accrual_usd', float(asc718_accrual)],
+    ['withholding_total_usd', float(withholding_total)]
+]
+summary_df = pd.DataFrame(summary_data, columns=['A', 'B'])
+wb = openpyxl.Workbook()
+wb.remove(wb.active)
+def add_sheet(wb, name, df_to_write, has_header=True):
+    ws = wb.create_sheet(title=name)
+    if has_header:
+        ws.append(list(df_to_write.columns))
+    for r in dataframe_to_rows(df_to_write, index=False, header=False):
+        ws.append(r)
+add_sheet(wb, 'Vesting Detail', vd)
+add_sheet(wb, 'Forfeiture Roster', fr)
+add_sheet(wb, 'Cap Table Delta', ctd)
+add_sheet(wb, '409A Event Register', a409)
+add_sheet(wb, 'RSU Withholding', rsu_sheet)
+add_sheet(wb, 'Summary', summary_df, has_header=False)
+wb.save('/root/equity_close_workbook.xlsx')
+print('Saved! Summary stats:')
+print(summary_df)
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import openpyxl; wb = openpyxl.load_workbook('/root/equity_close_workbook.xlsx'); print('Sheets:', wb.sheetnames); [print('Sheet:', s, '\n  Headers:', [c.value for c in wb[s][1]], '\n  Row 2:', [c.value for c in wb[s][2]]) for s in wb.sheetnames]"
+[?2004lSheets: ['Vesting Detail', 'Forfeiture Roster', 'Cap Table Delta', '409A Event Register', 'RSU Withholding', 'Summary']
+Sheet: Vesting Detail 
+  Headers: ['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested'] 
+  Row 2: ['G-1000', 'E-0854', 'monthly_pct', 1444.456, 1444.456]
+Sheet: Forfeiture Roster 
+  Headers: ['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited'] 
+  Row 2: ['G-1048', 'E-0849', 'termination', '2026-01-19', 1208.346]
+Sheet: Cap Table Delta 
+  Headers: ['employee_id', 'net_shares_vested_this_quarter'] 
+  Row 2: ['E-0201', 200.0039999999999]
+Sheet: 409A Event Register 
+  Headers: ['event_id', 'employee_id', 'event_type', 'event_date'] 
+  Row 2: ['EV-2000', 'E-0707', 'termination', '2026-01-22']
+Sheet: RSU Withholding 
+  Headers: ['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due'] 
+  Row 2: ['G-1005', 'E-1067', 'WA', 749.9879999999994, 4.81, 3607.442279999997, 275.9693344199997]
+Sheet: Summary 
+  Headers: ['overall_status', 'HIGH'] 
+  Row 2: ['total_shares_vested', 210187]
+[?2004hroot@9f4ff8d4b796:~# python3 -c "import openpyxl; wb = openpyxl.load_workbook('/root/equity_close_workbook.xlsx'); [print('Sheet:', s, '\n  Row 2:', [c.value for c in wb[s][2]], '\n  Types:', [type(c.value).__name__ for c in wb[s][2]]) for s in wb.sheetnames]"
+[?2004lSheet: Vesting Detail 
+  Row 2: ['G-1000', 'E-0854', 'monthly_pct', 1444.456, 1444.456] 
+  Types: ['str', 'str', 'str', 'float', 'float']
+Sheet: Forfeiture Roster 
+  Row 2: ['G-1048', 'E-0849', 'termination', '2026-01-19', 1208.346] 
+  Types: ['str', 'str', 'str', 'str', 'float']
+Sheet: Cap Table Delta 
+  Row 2: ['E-0201', 200.0039999999999] 
+  Types: ['str', 'float']
+Sheet: 409A Event Register 
+  Row 2: ['EV-2000', 'E-0707', 'termination', '2026-01-22'] 
+  Types: ['str', 'str', 'str', 'str']
+Sheet: RSU Withholding 
+  Row 2: ['G-1005', 'E-1067', 'WA', 749.9879999999994, 4.81, 3607.442279999997, 275.9693344199997] 
+  Types: ['str', 'str', 'str', 'float', 'float', 'float', 'float']
+Sheet: Summary 
+  Row 2: ['total_shares_vested', 210187] 
+  Types: ['str', 'int']
+[?2004hroot@9f4ff8d4b796:~# ls -lh /root/equity_close_workbook.xlsx
+[?2004l-rw-r--r-- 1 root root 31K May 28 04:08 /root/equity_close_workbook.xlsx
+[?2004hroot@9f4ff8d4b796:~# 

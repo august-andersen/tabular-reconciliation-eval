@@ -1,0 +1,116 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# cat << 'EOF' > /tmp/generate_workbook.py
+> import pandas as pd
+> import numpy as np
+> import openpyxl
+> from openpyxl.utils.dataframe import dataframe_to_rows
+dd_sheet(wb, name, df_to_wri> ga = pd.read_csv('/root/data/grant_agreements.csv')
+> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+> el = pd.read_csv('/root/data/event_log.csv')
+> fv = pd.read_csv('/root/data/grant_date_fair_value.csv')
+> wa = pd.read_csv('/root/data/withholding_assumptions.csv')
+> df = pd.merge(ga, vs, on='grant_id')
+> df = pd.merge(df, fv, on='grant_id')
+> df = pd.merge(df, wa, on='jurisdiction')
+eet> terms = el[el['event_type'] == 'termination']
+> term_map = dict(zip(terms['employee_id'], terms['event_date']))
+Summary', summary_df, has_header=False)
+wb.save('/root/equit> def get_months_elapsed(start_date, end_date):
+Summary >     if pd.isna(start_date) or pd.isna(end_date):
+>         return 0
+>     y1, m1, _ = map(int, start_date.split('-'))
+>     y2, m2, _ = map(int, end_date.split('-'))
+>     return max(0, (y2 - y1) * 12 + (m2 - m1))
+> def get_monthly_amount(row):
+>     sg = row['shares_granted']
+>     basis = row['rate_basis']
+>     rate = row['vesting_rate']
+>     if basis == 'monthly_pct':
+>         return sg * (rate / 100.0)
+>     elif basis == 'annual_pct_bps':
+>         return sg * ((rate / 10000.0) / 12.0)
+>     elif basis == 'shares_per_period':
+>         return rate
+>     return 0.0
+> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+> def calc_cumulative_vested(row, date_str):
+>     m = get_months_elapsed(row['vesting_start'], date_str)
+>     if m < row['cliff_months']:
+>         return 0.0
+>     return min(float(row['shares_granted']), m * row['monthly_amt'])
+> df['cum_prior'] = df.apply(lambda r: calc_cumulative_vested(r, '2025-12-31'), axis=1)
+> df['cum_current'] = df.apply(lambda r: calc_cumulative_vested(r, '2026-03-31'), axis=1)
+> shares_vested_this_quarter = []
+> cumulative_vested = []
+> shares_forfeited = []
+> for idx, row in df.iterrows():
+>     emp_id = row['employee_id']
+>     if emp_id in term_map:
+>         shares_vested_this_quarter.append(0.0)
+>         cumulative_vested.append(row['cum_prior'])
+>         shares_forfeited.append(row['shares_granted'] - row['cum_prior'])
+>     else:
+>         sv = row['cum_current'] - row['cum_prior']
+>         shares_vested_this_quarter.append(sv)
+>         cumulative_vested.append(row['cum_current'])
+>         shares_forfeited.append(0.0)
+> df['shares_vested_this_quarter'] = shares_vested_this_quarter
+> df['cumulative_vested'] = cumulative_vested
+> df['shares_forfeited'] = shares_forfeited
+> vd = df[['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']].copy()
+> vd = vd.sort_values(by='grant_id')
+> fr = df[df['shares_forfeited'] > 0][['grant_id', 'employee_id', 'shares_forfeited']].copy()
+> fr['event_type'] = 'termination'
+> fr['event_date'] = fr['employee_id'].map(term_map)
+> fr = fr[['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']]
+> fr = fr.sort_values(by='grant_id')
+> ctd = df.groupby('employee_id')['shares_vested_this_quarter'].sum().reset_index()
+> ctd.columns = ['employee_id', 'net_shares_vested_this_quarter']
+> ctd = ctd[ctd['net_shares_vested_this_quarter'] > 0]
+> ctd = ctd.sort_values(by='employee_id')
+> a409 = el[['event_id', 'employee_id', 'event_type', 'event_date']].copy()
+> a409 = a409.sort_values(by='event_id')
+> rsu = df[(df['grant_type'] == 'RSU') & (df['shares_vested_this_quarter'] > 0)].copy()
+> rsu['shares_vested'] = rsu['shares_vested_this_quarter']
+> rsu['taxable_amount'] = rsu['shares_vested'] * rsu['fv_per_share']
+> rsu['tax_due'] = rsu['taxable_amount'] * (rsu['supplemental_rate'] + rsu['social_rate'])
+> rsu_sheet = rsu[['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']].copy()
+> rsu_sheet = rsu_sheet.sort_values(by='grant_id')
+> total_vested = df['shares_vested_this_quarter'].sum()
+> asc718_accrual = (df['shares_vested_this_quarter'] * df['fv_per_share']).sum()
+> withholding_total = rsu_sheet['tax_due'].sum()
+> status_token = 'HIGH' if asc718_accrual >= 250000 else 'NORMAL'
+> summary_data = [
+>     ['overall_status', status_token],
+>     ['total_shares_vested', int(round(total_vested))],
+>     ['asc718_accrual_usd', float(asc718_accrual)],
+>     ['withholding_total_usd', float(withholding_total)]
+> ]
+> summary_df = pd.DataFrame(summary_data, columns=['A', 'B'])
+> wb = openpyxl.Workbook()
+> wb.remove(wb.active)
+> def add_sheet(wb, name, df_to_write, has_header=True):
+>     ws = wb.create_sheet(title=name)
+>     if has_header:
+>         ws.append(list(df_to_write.columns))
+>     for r in dataframe_to_rows(df_to_write, index=False, header=False):
+>         ws.append(r)
+> add_sheet(wb, 'Vesting Detail', vd)
+> add_sheet(wb, 'Forfeiture Roster', fr)
+> add_sheet(wb, 'Cap Table Delta', ctd)
+> add_sheet(wb, '409A Event Register', a409)
+> add_sheet(wb, 'RSU Withholding', rsu_sheet)
+> add_sheet(wb, 'Summary', summary_df, has_header=False)
+> wb.save('/root/equity_close_workbook.xlsx')
+> print('Saved! Summary stats:')
+> print(summary_df)
+> EOF
+root@9f4ff8d4b796:~# python3 /tmp/generate_workbook.py
+Saved! Summary stats:
+                       A               B
+0         overall_status            HIGH
+1    total_shares_vested          210187
+2     asc718_accrual_usd  2757907.733833
+3  withholding_total_usd   147943.887023
+root@9f4ff8d4b796:~#

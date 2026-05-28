@@ -1,0 +1,52 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# cat << 'EOF' > /tmp/check_terms.py
+> import pandas as pd
+> ga = pd.read_csv('/root/data/grant_agreements.csv')
+> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+> el = pd.read_csv('/root/data/event_log.csv')
+> fv = pd.read_csv('/root/data/grant_date_fair_value.csv')
+> df = pd.merge(ga, vs, on='grant_id')
+> df = pd.merge(df, fv, on='grant_id')
+> terms = el[el['event_type'] == 'termination']
+> term_map = dict(zip(terms['employee_id'], terms['event_date']))
+> def get_months_elapsed(start_date, end_date):
+>     if pd.isna(start_date) or pd.isna(end_date):
+>         return 0
+>     y1, m1, _ = map(int, start_date.split('-'))
+>     y2, m2, _ = map(int, end_date.split('-'))
+>     return max(0, (y2 - y1) * 12 + (m2 - m1))
+> def get_monthly_amount(row):
+>     sg = row['shares_granted']
+>     basis = row['rate_basis']
+>     rate = row['vesting_rate']
+>     if basis == 'monthly_pct':
+>         return sg * (rate / 100.0)
+>     elif basis == 'annual_pct_bps':
+>         return sg * ((rate / 10000.0) / 12.0)
+>     elif basis == 'shares_per_period':
+>         return rate
+>     return 0.0
+> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+> def calc_cumulative_vested(row, date_str):
+>     m = get_months_elapsed(row['vesting_start'], date_str)
+>     if m < row['cliff_months']:
+>         return 0.0
+>     return min(float(row['shares_granted']), m * row['monthly_amt'])
+> df_terms = df[df['employee_id'].isin(term_map.keys())].copy()
+> df_terms['term_date'] = df_terms['employee_id'].map(term_map)
+> df_terms['cum_prior'] = df_terms.apply(lambda r: calc_cumulative_vested(r, '2025-12-31'), axis=1)
+> df_terms['cum_term'] = df_terms.apply(lambda r: calc_cumulative_vested(r, r['term_date']), axis=1)
+> df_terms['forfeited_prior'] = df_terms['shares_granted'] - df_terms['cum_prior']
+> df_terms['forfeited_term'] = df_terms['shares_granted'] - df_terms['cum_term']
+> print(df_terms[['grant_id', 'employee_id', 'term_date', 'shares_granted', 'cum_prior', 'cum_term', 'forfeited_prior', 'forfeited_term']])
+> EOF
+root@9f4ff8d4b796:~# python3 /tmp/check_terms.py
+    grant_id employee_id   term_date  shares_granted  cum_prior     cum_term  forfeited_prior  forfeited_term
+48    G-1048      E-0849  2026-01-19            2000    791.654   833.320000         1208.346     1166.680000
+126   G-1126      E-0707  2026-01-22           20000   8749.860  9166.520000        11250.140    10833.480000
+208   G-1208      E-0462  2026-03-16            2000    833.340  1000.008000         1166.660      999.992000
+236   G-1236      E-1153  2026-02-23            4000    600.000   733.333333         3400.000     3266.666667
+296   G-1296      E-0408  2026-01-19           12000   7250.000  7500.000000         4750.000     4500.000000
+300   G-1300      E-0906  2026-03-23            8000   7554.800  8000.000000          445.200        0.000000
+root@9f4ff8d4b796:~#

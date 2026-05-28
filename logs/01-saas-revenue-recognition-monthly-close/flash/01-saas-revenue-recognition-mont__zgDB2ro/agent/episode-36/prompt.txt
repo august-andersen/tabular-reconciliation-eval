@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; import numpy as np; df=pd.DataFrame({'a': [2630680.10], 'b': [880980.01], 'c': [436874.29]}); df['d'] = df
+['a'] + df['b'] - df['c']; df['d'] = df['d'].round(2); print(df['d'][0]); print(df['a'][0] + df['b'][0] - df['c'][0]); print(df['a'][0] + df['b'][0] - df['c'][0
+] == df['d'][0])"
+3074785.82
+3074785.8200000003
+False
+root@c8486129ebdd:~#

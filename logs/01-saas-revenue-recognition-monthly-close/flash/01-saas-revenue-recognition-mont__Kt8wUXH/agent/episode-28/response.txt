@@ -1,0 +1,10 @@
+{
+  "analysis": "My previous JSON had newline formatting issues again. I will keep it strictly one single line. Let's run the query for SUB-00303, SUB-00380, SUB-00157, SUB-00374.",
+  "plan": "Print the amendments for the selected multi-amended subscriptions.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; amends = pd.read_csv('/root/data/amendments.csv'); print(amends[amends['subscription_id'].isin(['SUB-00303', 'SUB-00380', 'SUB-00157', 'SUB-00374'])].sort_values(['subscription_id', 'amendment_date']))\"\n",
+      "duration": 0.5
+    }
+  ]
+}

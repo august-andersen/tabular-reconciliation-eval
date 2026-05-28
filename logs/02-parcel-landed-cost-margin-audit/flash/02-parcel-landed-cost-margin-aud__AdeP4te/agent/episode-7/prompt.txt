@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# python3 -c "
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> print(parcels.groupby('destination_country')['declared_value_usd'].describe())
+> "
+

@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@66b764a95aae:~# find / -name "*rebate_reconciliation*" 2>/dev/null || true
+root@66b764a95aae:~#

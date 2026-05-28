@@ -1,0 +1,62 @@
+schema_version = "1.0"
+
+[metadata]
+author_name = "August Andersen"
+category = "pharmacy-340b-compliance"
+tags = ["finance", "compliance", "reconciliation", "xlsx", "csv", "healthcare", "audit"]
+difficulty_explanation = """
+Targets a senior 340B compliance / pharmacy reconciliation analyst paired with an LLM agent. The
+load-bearing trap is carve-out scoping: the `medicaid_carve_out_list.csv` is NOT a blanket
+deny-list — it only scopes to claims paid through the named Medicaid managed-care plan IDs, and
+agents that naively exclude every Medicaid-flagged claim will under-count `eligible` rows and
+mis-route claims to the duplicate-discount exception sheet. Stacked on top is FM-2 schema
+strictness: the verifier keys on the literal `"eligible"` disposition token, the `sum_rebate_usd`
+metric label, exact sheet names/order driven by `output_layout_hint.csv`, and a sub-cent rebate
+tolerance — small label drift fails the test. Inputs are synthetic, deterministic-seed, and span
+~1100 claims joined to a patient register, wholesaler invoice WAC/ceiling rows, and the carve-out
+plan list. In production this is a monthly close deliverable for a 340B compliance manager at a
+covered-entity hospital network reconciling contract-pharmacy dispensing before a wholesaler
+clawback meeting.
+"""
+solution_explanation = """
+The oracle in `solution/solve.sh` joins `dispensing_claims.csv` to `eligible_patient_register.csv`
+on `patient_id`, then checks that the dispense date falls within the patient's effective window.
+Carve-out scoping is applied narrowly: only claims whose `payer_program_id` appears in
+`medicaid_carve_out_list.csv` are routed to the duplicate-discount exception sheet; everything else
+on-register and in-window becomes `eligible`. For the rebate roll-up, eligible claims are joined to
+`wholesaler_invoices.csv` on NDC, per-claim rebate is `(wac_price_usd − ceiling_price_usd) ×
+dispensed_qty`, and totals are summed per NDC and rounded to the cent. The four output sheets
+(Claim Eligibility, NDC Rebate Detail, Duplicate Discount Exceptions, Wholesaler Reconciliation)
+are written via openpyxl in the order and with the headers dictated by `output_layout_hint.csv`,
+and the summary table emits the exact metric labels the verifier expects.
+"""
+verification_explanation = """
+`tests/test_outputs.py` re-derives ground truth from `/root/data` using the same logic as the
+oracle and then checks six narrow invariants: (1) the first four sheet names match
+`output_layout_hint.csv` in order, (2) the Claim Eligibility header row matches the layout sample,
+(3) the set of `claim_id` values flagged `eligible` equals the truth set, (4) the set of
+`claim_id` values on the Duplicate Discount Exceptions sheet equals the carve-out-excluded set and
+its count matches, (5) the top-volume NDC row in the rollup matches its expected
+`total_rebate_usd` within 1 cent, and (6) the Wholesaler Reconciliation summary contains a
+`sum_rebate_usd` row matching the truth total within 1 cent. The deliberately narrow verifier is
+the FM-2 mechanism: a small number of exact-match string labels and set-equality checks give the
+agent no slack to paper over a carve-out misinterpretation. The 1-cent tolerance on
+`sum_rebate_usd` absorbs benign floating-point rounding from the WAC/ceiling subtraction without
+forgiving a single misclassified claim, which would shift the total by far more than a cent.
+"""
+expert_time_estimate_hours = 2.0
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+
+[environment.env]
+GEMINI_CLI_TRUST_WORKSPACE = "true"

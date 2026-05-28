@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# ls -la /root/landed_cost_audit.xlsx
+-rw-r--r-- 1 root root 220478 May 28 03:12 /root/landed_cost_audit.xlsx
+root@f5eb24cbe8aa:~#

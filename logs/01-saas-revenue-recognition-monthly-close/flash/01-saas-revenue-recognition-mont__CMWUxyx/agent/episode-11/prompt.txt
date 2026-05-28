@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 266 (char 267) | Content preview: '{\n  "analysis": "All 12 amendments for paused subscriptions fall strictly within both the inclusive '...
+
+Please fix these issues and provide a proper JSON response.

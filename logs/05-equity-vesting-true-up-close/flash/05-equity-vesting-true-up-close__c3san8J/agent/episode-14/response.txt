@@ -1,0 +1,10 @@
+{
+  "analysis": "Apologies for the JSON issues. I will keep my analysis brief and avoid double-nested single quotes inside the double-quoted string. I'll execute the python snippet to verify the months_elapsed function.",
+  "plan": "Verify the months_elapsed function.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"\ndef months_elapsed(start, end):\n    y1, m1, _ = map(int, start.split('-'))\n    y2, m2, _ = map(int, end.split('-'))\n    n = (y2 - y1) * 12 + (m2 - m1)\n    return max(0, n)\nprint('2025-02-01 to 2026-01-22:', months_elapsed('2025-02-01', '2026-01-22'))\nprint('2025-02-01 to 2025-12-31:', months_elapsed('2025-02-01', '2025-12-31'))\nprint('2025-02-01 to 2026-03-31:', months_elapsed('2025-02-01', '2026-03-31'))\n\"\n",
+      "duration": 0.5
+    }
+  ]
+}

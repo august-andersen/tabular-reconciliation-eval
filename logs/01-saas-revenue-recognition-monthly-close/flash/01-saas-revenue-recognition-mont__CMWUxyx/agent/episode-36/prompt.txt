@@ -1,0 +1,44 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# python3 sim_revrec.py
+Total recognized: 2003165.593369863
+Exceptions count: 8
+root@f575f3076f3e:~# cat << 'EOF' > test_amend_overlap.py
+> import pandas as pd
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> sub_pause = sub[['subscription_id', 'pause_date', 'resume_date']].dropna()
+> pause_dict = {}
+> for _, row in sub_pause.iterrows():
+>     pause_dict[row['subscription_id']] = (pd.Timestamp(row['pause_date']), pd.Timestamp(row['resume_date']))
+> overlaps = []
+> for idx, row in amend.iterrows():
+>     sub_id = row['subscription_id']
+>     am_date = pd.Timestamp(row['amendment_date'])
+>     if sub_id in pause_dict:
+>         p_start, p_end = pause_dict[sub_id]
+>         overlap_inc = p_start <= am_date <= p_end
+>         overlap_exc = p_start <= am_date < p_end
+>         overlaps.append((row['amendment_id'], sub_id, am_date, p_start, p_end, overlap_inc, overlap_exc))
+> overlaps_df = pd.DataFrame(overlaps, columns=['amendment_id', 'subscription_id', 'amendment_date', 'pause_start', 'pause_end', 'inc', 'exc'])
+> print("Overlapping amendments:")
+> print(overlaps_df.to_string())
+> print("Number of overlapping amendments:", len(overlaps_df))
+> EOF
+root@f575f3076f3e:~# python3 test_amend_overlap.py
+Overlapping amendments:
+   amendment_id subscription_id amendment_date pause_start  pause_end   inc   exc
+0      AMD-0004       SUB-00347     2024-11-16  2024-11-16 2024-11-19  True  True
+1      AMD-0005       SUB-00380     2024-11-21  2024-11-18 2024-11-23  True  True
+2      AMD-0008       SUB-00303     2024-11-17  2024-11-15 2024-11-22  True  True
+3      AMD-0010       SUB-00017     2024-11-19  2024-11-16 2024-11-22  True  True
+4      AMD-0038       SUB-00303     2024-11-17  2024-11-15 2024-11-22  True  True
+5      AMD-0044       SUB-00058     2024-11-07  2024-11-06 2024-11-08  True  True
+6      AMD-0047       SUB-00045     2024-11-06  2024-11-06 2024-11-08  True  True
+7      AMD-0048       SUB-00380     2024-11-20  2024-11-18 2024-11-23  True  True
+8      AMD-0050       SUB-00141     2024-11-15  2024-11-13 2024-11-17  True  True
+9      AMD-0053       SUB-00378     2024-11-13  2024-11-12 2024-11-19  True  True
+10     AMD-0057       SUB-00303     2024-11-16  2024-11-15 2024-11-22  True  True
+11     AMD-0058       SUB-00347     2024-11-16  2024-11-16 2024-11-19  True  True
+Number of overlapping amendments: 12
+root@f575f3076f3e:~#

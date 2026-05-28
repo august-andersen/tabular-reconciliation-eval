@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@cb66690a1767:~# python3 /tmp/test_exemptions.py
+Exempt counts: {'GB': 13, 'AU': 94, 'JP': 127, 'DE': 13, 'US': 83, 'CA': 0}
+root@cb66690a1767:~#
+root@cb66690a1767:~#

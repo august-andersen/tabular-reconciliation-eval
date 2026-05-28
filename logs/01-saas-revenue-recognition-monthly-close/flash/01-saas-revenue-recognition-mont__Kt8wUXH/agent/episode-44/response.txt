@@ -1,0 +1,22 @@
+{
+  "analysis": "Wait, SUB-00366 has AMD-0003 and AMD-0015 on the same day 2024-11-23. Why?
+Is there any subscription in the database that has multiple amendments where one amendment is an upgrade and another is a downgrade on the same date?
+Wait, are there other subscriptions that have multiple amendments on the same day?
+Let's look at the result of:
+`amends.groupby(['subscription_id', 'amendment_date']).filter(lambda x: len(x) > 1)`
+We saw:
+- `SUB-00366`: AMD-0003 (downgrade to 38336.61), AMD-0015 (upgrade to 63111.25) on 2024-11-23.
+- `SUB-00347`: AMD-0004 (upgrade to 93952.51), AMD-0058 (upgrade to 104820.85) on 2024-11-16.
+- `SUB-00303`: AMD-0008 (downgrade to 66145.96), AMD-0038 (downgrade to 58623.05) on 2024-11-17.
+
+Wait! Both `SUB-00347` and `SUB-00303` are paused subscriptions whose amendment dates fall inside their pause windows.
+Wait! Let's check: are there other paused subscriptions with amendments?
+Let's check which paused subscriptions have amendments at all.",
+  "plan": "Print all amendments for paused subscriptions.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; subs = pd.read_csv('/root/data/subscriptions.csv'); amends = pd.read_csv('/root/data/amendments.csv'); paused_subs = subs[subs['status'] == 'paused']['subscription_id']; print(amends[amends['subscription_id'].isin(paused_subs)].sort_values(['subscription_id', 'amendment_date']))\"\n",
+      "duration": 0.5
+    }
+  ]
+}

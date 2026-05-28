@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); open_bal=pd.read_csv('/root/data/deferred_balance_openin
+g.csv'); print('Subs count:', len(subs)); print('Open bal count:', len(open_bal)); print('Unmatched open bal:', len(subs[~subs.subscription_id.isin(open_bal.sub
+scription_id)]))"
+Subs count: 400
+Open bal count: 400
+Unmatched open bal: 0
+root@c8486129ebdd:~#

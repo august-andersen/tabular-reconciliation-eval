@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@66b764a95aae:~# ls -la /tmp
+total 16
+drwxrwxrwt 1 root root    4096 May 28 04:04 .
+drwxr-xr-x 1 root root    4096 May 28 04:04 ..
+-rw-r--r-- 1  501 dialout  923 May 26 22:47 get-asciinema-timestamp.sh
+drwx------ 2 root root    4096 May 28 04:04 tmux-0
+root@66b764a95aae:~#

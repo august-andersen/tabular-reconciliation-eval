@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs['vesting_start'].apply(lambda x: x.split('-
+')[2]).value_counts())"
+vesting_start
+01    380
+Name: count, dtype: int64
+root@9f4ff8d4b796:~#

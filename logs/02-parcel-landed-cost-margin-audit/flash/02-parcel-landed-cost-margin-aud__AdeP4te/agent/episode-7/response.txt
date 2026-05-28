@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, again my python execution was cut because I sent it with some weird spacing or didn't get output yet. Let me hit Enter or write a script.",
+  "plan": "I will run a python command to print the grouped describe of parcels by destination country.",
+  "commands": [
+    {
+      "keystrokes": "\n",
+      "duration": 0.5
+    }
+  ]
+}

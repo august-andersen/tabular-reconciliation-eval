@@ -1,0 +1,12 @@
+New Terminal Output:
+
+> "
+  subscription_id  billed_in_period
+0       SUB-00001          -1222.71
+1       SUB-00002           6673.90
+2       SUB-00003           6285.62
+3       SUB-00004           9419.34
+4       SUB-00005           7545.35
+Min billed: -10015.539999999999 Max billed: 61476.4
+root@c8486129ebdd:~#
+root@c8486129ebdd:~#

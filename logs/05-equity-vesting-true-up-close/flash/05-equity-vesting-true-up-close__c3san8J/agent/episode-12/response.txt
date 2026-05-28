@@ -1,0 +1,10 @@
+{
+  "analysis": "Let's check shares_per_period too.",
+  "plan": "Inspect vesting schedules with shares_per_period rate basis.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; vs = pd.read_csv('/root/data/vesting_schedules.csv'); print(vs[vs['rate_basis'] == 'shares_per_period'].head(10))\"\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# python3 /tmp/check_exempt.py
+python3: can't open file '/tmp/check_exempt.py': [Errno 2] No such file or directory
+root@1aa3286d6b36:~#

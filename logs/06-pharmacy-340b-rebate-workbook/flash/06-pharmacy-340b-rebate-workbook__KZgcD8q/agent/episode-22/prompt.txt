@@ -1,0 +1,154 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/generate_reconciliation.py
+> import pandas as pd
+> import numpy as np
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> carve_out_map = carve_out.set_index('carve_out_program_id')[['plan_name']]
+>
+> register_dict = {}
+> for idx, row in register.iterrows():
+>     register_dict[row['patient_id']] = (row['eligibility_start_date'], row['eligibility_end_date'])
+>
+> status_list = []
+> for idx, row in claims.iterrows():
+>     payer = row['payer_program_id']
+>     patient = row['patient_id']
+>     date = row['dispense_date']
+>
+>     if payer in carve_out_map.index:
+>         status_list.append('carve_out_excluded')
+>     else:
+>         if patient in register_dict:
+>             start, end = register_dict[patient]
+>             if start <= date <= end:
+>                 status_list.append('eligible')
+>             else:
+>                 status_list.append('ineligible_patient')
+>         else:
+>             status_list.append('ineligible_patient')
+>
+> claims['eligibility_status'] = status_list
+>
+> sheet1 = claims[['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']]
+>
+> eligible_claims = claims[claims['eligibility_status'] == 'eligible'].copy()
+> invoices_map = invoices.set_index('ndc')[['ceiling_price_usd', 'wac_price_usd']]
+> eligible_claims = eligible_claims.merge(invoices_map, left_on='ndc', right_index=True, how='left')
+> eligible_claims['rebate_usd'] = (eligible_claims['wac_price_usd'] - eligible_claims['ceiling_price_usd']) * eligible_claims['dispensed_qty']
+>
+> ndc_groups = eligible_claims.groupby('ndc').agg(
+>     eligible_claim_count=('claim_id', 'count'),
+>     total_dispensed_qty=('dispensed_qty', 'sum'),
+>     total_rebate_usd=('rebate_usd', 'sum')
+> ).reset_index()
+>
+> all_ndcs = pd.DataFrame({'ndc': invoices['ndc']})
+> sheet2 = all_ndcs.merge(ndc_groups, on='ndc', how='left')
+> sheet2['eligible_claim_count'] = sheet2['eligible_claim_count'].fillna(0).astype(int)
+> sheet2['total_dispensed_qty'] = sheet2['total_dispensed_qty'].fillna(0).astype(int)
+> sheet2['total_rebate_usd'] = sheet2['total_rebate_usd'].fillna(0.0).round(2)
+>
+> exceptions = claims[claims['eligibility_status'] == 'carve_out_excluded'].copy()
+> exceptions['carve_out_program_id'] = exceptions['payer_program_id']
+> exceptions = exceptions.merge(carve_out_map, left_on='carve_out_program_id', right_index=True, how='left')
+> sheet3 = exceptions[['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']]
+>
+> total_claims_processed = len(claims)
+> eligible_claim_count = len(eligible_claims)
+> count_of_duplicate_discount_exceptions = len(sheet3)
+> distinct_ndcs_that_earned_a_rebate = int(sheet2[sheet2['total_rebate_usd'] > 0]['ndc'].nunique())
+> total_rebate_dollars_across_all_ndcs = float(round(sheet2['total_rebate_usd'].sum(), 2))
+>
+> reconciliation_data = [
+>     {"metric": "total claims processed", "value": int(total_claims_processed)},
+>     {"metric": "eligible claim count", "value": int(eligible_claim_count)},
+>     {"metric": "count of duplicate-discount exceptions", "value": int(count_of_duplicate_discount_exceptions)},
+>     {"metric": "distinct NDCs that earned a rebate", "value": int(distinct_ndcs_that_earned_a_rebate)},
+>     {"metric": "total rebate dollars across all NDCs", "value": float(total_rebate_dollars_across_all_ndcs)}
+> ]
+> sheet4 = pd.DataFrame(reconciliation_data)
+>
+> with pd.ExcelWriter('/root/rebate_reconciliation.xlsx', engine='openpyxl') as writer:
+>     sheet1.to_excel(writer, sheet_name='Claim Eligibility', index=False)
+>     sheet2.to_excel(writer, sheet_name='NDC Rebate Detail', index=False)
+>     sheet3.to_excel(writer, sheet_name='Duplicate Discount Exceptions', index=False)
+>     sheet4.to_excel(writer, sheet_name='Wholesaler Reconciliation', index=False)
+>
+> print("Excel file created successfully.")
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/generate_reconciliation.py
+Excel file created successfully.
+root@d91c1d8b6b96:~# python3 /tmp/verify_output.py
+Sheet Names: ['Claim Eligibility', 'NDC Rebate Detail', 'Duplicate Discount Exceptions', 'Wholesaler Reconciliation']
+
+Sheet: Claim Eligibility
+Columns: ['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']
+Shape: (1100, 6)
+Data types:
+ claim_id              object
+dispense_date         object
+ndc                   object
+patient_id            object
+payer_program_id      object
+eligibility_status    object
+dtype: object
+         claim_id dispense_date        ndc patient_id payer_program_id  eligibility_status
+0  CLM-2026040426    2026-04-21  NDC-10005     P-1163      MED-FFS-501  ineligible_patient
+1  CLM-2026041090    2026-04-01  NDC-10001     P-1231      MED-FFS-501            eligible
+2  CLM-2026040175    2026-04-23  NDC-10015     P-1146      MED-FFS-500            eligible
+3  CLM-2026040030    2026-04-23  NDC-10002     P-1225          COM-303            eligible
+4  CLM-2026040948    2026-04-07  NDC-10013     P-1186          MCR-401  ineligible_patient
+
+Sheet: NDC Rebate Detail
+Columns: ['ndc', 'eligible_claim_count', 'total_dispensed_qty', 'total_rebate_usd']
+Shape: (18, 4)
+Data types:
+ ndc                      object
+eligible_claim_count      int64
+total_dispensed_qty       int64
+total_rebate_usd        float64
+dtype: object
+         ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0  NDC-10000                    45                 4246          42927.06
+1  NDC-10001                    43                 4191         437330.85
+2  NDC-10002                    48                 4783         692626.23
+3  NDC-10003                    50                 4535         109338.85
+4  NDC-10004                    55                 4971         256652.73
+
+Sheet: Duplicate Discount Exceptions
+Columns: ['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']
+Shape: (20, 5)
+Data types:
+ claim_id                object
+patient_id              object
+payer_program_id        object
+carve_out_program_id    object
+plan_name               object
+dtype: object
+         claim_id patient_id payer_program_id carve_out_program_id                                  plan_name
+0  CLM-2026040016     P-1097       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+1  CLM-2026040001     P-1035       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+2  CLM-2026040019     P-1151       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+3  CLM-2026040017     P-1100       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+4  CLM-2026040002     P-1004       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+
+Sheet: Wholesaler Reconciliation
+Columns: ['metric', 'value']
+Shape: (5, 2)
+Data types:
+ metric     object
+value     float64
+dtype: object
+                                   metric       value
+0                  total claims processed     1100.00
+1                    eligible claim count      819.00
+2  count of duplicate-discount exceptions       20.00
+3      distinct NDCs that earned a rebate       18.00
+4    total rebate dollars across all NDCs  5896588.98
+root@d91c1d8b6b96:~#

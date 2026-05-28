@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@cb66690a1767:~# wc -l /root/data/fx_rates.csv
+91 /root/data/fx_rates.csv
+root@cb66690a1767:~#

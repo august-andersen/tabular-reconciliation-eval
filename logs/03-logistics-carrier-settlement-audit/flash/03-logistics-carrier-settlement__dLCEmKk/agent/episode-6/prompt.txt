@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "from decimal import Decimal, ROUND_HALF_EVEN
+> def b_round(val, places=2):
+>     d = Decimal(str(val))
+>     return d.quantize(Decimal('1.' + '0'*places), rounding=ROUND_HALF_EVEN)
+> for v in [4.255, 7.835, 12.145, 3.565, 9.875, 6.225, 15.495, 8.505]:
+>     print(f'{v} -> {b_round(v)}')
+> "
+4.255 -> 4.26
+7.835 -> 7.84
+12.145 -> 12.14
+3.565 -> 3.56
+9.875 -> 9.88
+6.225 -> 6.22
+15.495 -> 15.50
+8.505 -> 8.50
+root@ff997fef558b:~#

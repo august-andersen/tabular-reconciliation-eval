@@ -1,0 +1,117 @@
+New Terminal Output:
+
+Name: count, dtype: int64
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/test_sheets.py
+> import pandas as pd
+> import numpy as np
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> carve_out_map = carve_out.set_index('carve_out_program_id')[['plan_name']]
+>
+> register_dict = {}
+> for idx, row in register.iterrows():
+>     register_dict[row['patient_id']] = (row['eligibility_start_date'], row['eligibility_end_date'])
+>
+> status_list = []
+> for idx, row in claims.iterrows():
+>     payer = row['payer_program_id']
+>     patient = row['patient_id']
+>     date = row['dispense_date']
+>
+>     if payer in carve_out_map.index:
+>         status_list.append('carve_out_excluded')
+>     else:
+>         if patient in register_dict:
+>             start, end = register_dict[patient]
+>             if start <= date <= end:
+>                 status_list.append('eligible')
+>             else:
+>                 status_list.append('ineligible_patient')
+>         else:
+>             status_list.append('ineligible_patient')
+>
+> claims['eligibility_status'] = status_list
+>
+> # Sheet 1: Claim Eligibility
+> sheet1 = claims[['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']]
+> print("Sheet 1 sample:")
+> print(sheet1.head())
+>
+> # Sheet 3: Duplicate Discount Exceptions
+> exceptions = claims[claims['eligibility_status'] == 'carve_out_excluded'].copy()
+> exceptions['carve_out_program_id'] = exceptions['payer_program_id']
+> # Merge to get plan_name
+> exceptions = exceptions.merge(carve_out_map, left_on='carve_out_program_id', right_index=True, how='left')
+> sheet3 = exceptions[['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']]
+> print("Sheet 3 sample:")
+> print(sheet3.head())
+>
+> # Sheet 2: NDC Rebate Detail
+> # Only eligible claims count.
+> # The rebate on a claim is (WAC price - ceiling price) * dispensed quantity, summed per NDC.
+> eligible_claims = claims[claims['eligibility_status'] == 'eligible'].copy()
+>
+> invoices_map = invoices.set_index('ndc')[['ceiling_price_usd', 'wac_price_usd']]
+>
+> eligible_claims = eligible_claims.merge(invoices_map, left_on='ndc', right_index=True, how='left')
+> eligible_claims['rebate_usd'] = (eligible_claims['wac_price_usd'] - eligible_claims['ceiling_price_usd']) * eligible_claims['dispensed_qty']
+>
+> # Group by ndc
+> ndc_groups = eligible_claims.groupby('ndc').agg(
+>     eligible_claim_count=('claim_id', 'count'),
+>     total_dispensed_qty=('dispensed_qty', 'sum'),
+>     total_rebate_usd=('rebate_usd', 'sum')
+> ).reset_index()
+>
+> # Wait, should NDCs with 0 eligible claims be in this sheet or not?
+> # Let's see if there are NDCs with 0 eligible claims.
+> all_ndcs = pd.DataFrame({'ndc': invoices['ndc']})
+> sheet2 = all_ndcs.merge(ndc_groups, on='ndc', how='left')
+> sheet2['eligible_claim_count'] = sheet2['eligible_claim_count'].fillna(0).astype(int)
+> sheet2['total_dispensed_qty'] = sheet2['total_dispensed_qty'].fillna(0).astype(int)
+> sheet2['total_rebate_usd'] = sheet2['total_rebate_usd'].fillna(0.0).round(2)
+> print("Sheet 2 full list:")
+> print(sheet2)
+>
+> # Let's check if the NDCs that had no eligible claims should be listed. Let's check with standard practice or if they want all unique NDCs
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/test_sheets.py
+Sheet 1 sample:
+         claim_id dispense_date        ndc patient_id payer_program_id  eligibility_status
+0  CLM-2026040426    2026-04-21  NDC-10005     P-1163      MED-FFS-501  ineligible_patient
+1  CLM-2026041090    2026-04-01  NDC-10001     P-1231      MED-FFS-501            eligible
+2  CLM-2026040175    2026-04-23  NDC-10015     P-1146      MED-FFS-500            eligible
+3  CLM-2026040030    2026-04-23  NDC-10002     P-1225          COM-303            eligible
+4  CLM-2026040948    2026-04-07  NDC-10013     P-1186          MCR-401  ineligible_patient
+Sheet 3 sample:
+           claim_id patient_id payer_program_id carve_out_program_id                                  plan_name
+7    CLM-2026040016     P-1097       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+48   CLM-2026040001     P-1035       MED-MC-201           MED-MC-201   Statewide Medicaid Managed Care - Inland
+152  CLM-2026040019     P-1151       MED-MC-203           MED-MC-203                Eastern Region Medicaid HMO
+222  CLM-2026040017     P-1100       MED-MC-205           MED-MC-205                 Dual Eligible Medicaid MCO
+223  CLM-2026040002     P-1004       MED-MC-200           MED-MC-200  Statewide Medicaid Managed Care - Coastal
+Sheet 2 full list:
+          ndc  eligible_claim_count  total_dispensed_qty  total_rebate_usd
+0   NDC-10000                    45                 4246          42927.06
+1   NDC-10001                    43                 4191         437330.85
+2   NDC-10002                    48                 4783         692626.23
+3   NDC-10003                    50                 4535         109338.85
+4   NDC-10004                    55                 4971         256652.73
+5   NDC-10005                    43                 4405         658239.15
+6   NDC-10006                    29                 2767         140176.22
+7   NDC-10007                    42                 4192         385705.92
+8   NDC-10008                    31                 3337         341108.14
+9   NDC-10009                    48                 5136         287051.04
+10  NDC-10010                    42                 3840         213043.20
+11  NDC-10011                    39                 4177         193562.18
+12  NDC-10012                    49                 5067         413517.87
+13  NDC-10013                    57                 5963          30113.15
+14  NDC-10014                    42                 3997         155523.27
+15  NDC-10015                    64                 5930        1006439.60
+16  NDC-10016                    46                 4481          96072.64
+17  NDC-10017                    46                 4628         437160.88
+root@d91c1d8b6b96:~#

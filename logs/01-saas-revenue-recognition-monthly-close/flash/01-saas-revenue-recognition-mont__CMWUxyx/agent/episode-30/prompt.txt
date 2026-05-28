@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > test_rollforward.py
+> import pandas as pd
+> import numpy as np
+> sub = pd.read_csv('/root/data/subscriptions.csv')
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> amend = pd.read_csv('/root/data/amendments.csv')
+> def_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')
+> def_bal_dict = dict(zip(def_bal['subscription_id'], def_bal['opening_deferred_balance']))
+> missing_def = [s for s in sub['subscription_id'] if s not in def_bal_dict]
+> print("Missing deferred balance:", missing_def)
+> EOF
+root@f575f3076f3e:~# python3 test_rollforward.py
+Missing deferred balance: []
+root@f575f3076f3e:~#

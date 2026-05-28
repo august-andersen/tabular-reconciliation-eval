@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@cb66690a1767:~# python3 /tmp/inspect_fx.py
+Currencies: ['GBP' 'EUR' 'CAD']
+Min date: 2025-04-01 Max date: 2025-04-30
+root@cb66690a1767:~#
+root@cb66690a1767:~#

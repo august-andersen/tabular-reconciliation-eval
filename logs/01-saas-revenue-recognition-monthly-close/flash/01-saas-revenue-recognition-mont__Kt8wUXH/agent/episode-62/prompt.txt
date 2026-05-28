@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@38116bf68749:~# cat << 'EOF' > test_calc.py
+> import pandas as pd
+> import numpy as np
+>
+> subs = pd.read_csv('/root/data/subscriptions.csv')
+> amends = pd.read_csv('/root/data/amendments.csv')
+>
+> # Convert dates
+> subs['pause_date'] = pd.to_datetime(subs['pause_date'])
+> subs['resume_date'] = pd.to_datetime(subs['resume_date'])
+> amends['amendment_date'] = pd.to_datetime(amends['amendment_date'])
+>
+> # Find exception subscriptions
+> merged = amends.merge(subs, on='subscription_id', how='inner')
+> merged['overlaps'] = (merged['amendment_date'] >= merged['pause_date']) & (merged['amendment_date'] <= merged['resume_date'])
+> exception_subs = set(merged[merged['overlaps']]['subscription_id'])
+> print('Exception subscriptions:', sorted(list(exception_subs)))
+> EOF
+root@38116bf68749:~# python3 test_calc.py
+Exception subscriptions: ['SUB-00017', 'SUB-00045', 'SUB-00058', 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']
+root@38116bf68749:~#

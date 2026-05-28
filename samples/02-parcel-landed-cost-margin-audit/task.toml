@@ -1,0 +1,31 @@
+schema_version = "1.0"
+
+[metadata]
+author_name = "August Andersen"
+category = "logistics-finance"
+tags = ["landed-cost", "fx", "dim-weight", "de-minimis", "surcharge-allocation", "ecommerce", "pandas", "openpyxl"]
+difficulty_explanation = """
+The task forces the agent to reconcile five heterogeneous inputs (parcels, parcel_lines, carrier_surcharges, fx_rates, landed_cost_config) into a strict four-sheet workbook whose contents are derived through a chain of dependent calculations: billable-weight selection (max of actual vs dim), country-keyed de-minimis lookup that zeroes the duty for exempt parcels, per-parcel surcharge aggregation, and a proportional allocation of total landed cost down to ~700 SKU lines by each line's share of unit_cost * quantity. The fx_rates table is a deliberate distractor — declared values, surcharges, and thresholds are already USD-denominated, and an agent that "helpfully" converts via fx_rates will silently corrupt every downstream number. The dataset is synthetic but realistic, generated programmatically inside the environment from seeded CSVs so the oracle and verifier re-derive identical ground truth. This mirrors the work of an ecommerce operations/finance analyst doing monthly cross-border landed-cost and margin reporting for a DTC brand or 3PL.
+"""
+solution_explanation = """
+The oracle loads all five CSVs, parses landed_cost_config into a duty rate plus a country-keyed de-minimis threshold dict, and ignores fx_rates entirely since every monetary column is already USD. ParcelLanded is built by taking the row-wise max of actual vs dim weight, flagging is_deminimis_exempt where declared_value_usd is strictly below the destination threshold, applying duty_rate_default only to non-exempt parcels, summing carrier_surcharges per parcel_id, and totaling declared+duty+surcharge. SKUMargin then allocates each parcel's total_landed_cost_usd to its lines in proportion to line_cost_basis (unit_cost * quantity) over the parcel's cost basis, computes net_margin_usd = (sale - cost) * qty − allocated_cost, and margin_pct against gross sale value. DeMinimisExempt filters ParcelLanded and joins back the threshold; Summary emits the eight required metrics in fixed order.
+"""
+verification_explanation = """
+The verifier re-derives the entire oracle from the same CSVs and compares the agent's workbook against it. Structural checks confirm the file exists, the four sheets appear in the exact required order, and each sheet has the required columns and row count. Per-row numeric checks cover total_landed_cost_usd, billable_weight_kg, duty_usd, allocated_landed_cost_usd, and net_margin_usd at ±0.01 USD tolerance — tight enough to catch the fx-conversion trap or a wrong allocation denominator, loose enough to absorb float rounding and openpyxl write-back drift. margin_pct and overall_margin_pct use ±1e-4, appropriate for ratios stored as floats. The exempt parcel_id set must match exactly (boolean correctness, not a tolerance question), and Summary metrics are checked both for presence and required ordering. Together these gate sheet structure, per-row math, aggregate totals, and the de-minimis boolean — covering every reasoning step in the spec.
+"""
+expert_time_estimate_hours = 3
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+
+[environment.env]
+GEMINI_CLI_TRUST_WORKSPACE = "true"

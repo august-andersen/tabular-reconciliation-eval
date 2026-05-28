@@ -1,0 +1,27 @@
+New Terminal Output:
+
+> "
+['GBP' 'EUR' 'CAD']
+    rate_date currency_code  usd_per_unit
+0  2025-04-01           GBP      1.276971
+1  2025-04-01           EUR      1.066251
+2  2025-04-01           CAD      0.728751
+3  2025-04-02           GBP      1.256161
+4  2025-04-02           EUR      1.101824
+5  2025-04-02           CAD      0.748835
+6  2025-04-03           GBP      1.289609
+7  2025-04-03           EUR      1.069347
+8  2025-04-03           CAD      0.736096
+9  2025-04-04           GBP      1.246490
+root@f5eb24cbe8aa:~# cat << 'EOF' > explore.py
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> print("Unique countries in parcels:", parcels['destination_country'].unique())
+> print("Unique currencies in fx:", fx['currency_code'].unique())
+> print("Config entries:")
+> print(config)
+> EOF
+root@f5eb24cbe8aa:~# python3 explore.py
+

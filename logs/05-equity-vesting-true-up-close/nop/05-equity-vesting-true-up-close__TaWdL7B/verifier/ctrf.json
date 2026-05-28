@@ -1,0 +1,92 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 0,
+            "failed": 6,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779941012.948387,
+            "stop": 1779941013.1845043
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_required_sheets_exist",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000592541000017377,
+                "start": 1779941013.149931,
+                "stop": 1779941013.1628382,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff71904410>\n\n    def test_required_sheets_exist(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:34: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/equity_close_workbook.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_vesting_detail_samples_across_cohorts",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00042641599998205493,
+                "start": 1779941013.163041,
+                "stop": 1779941013.1663725,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bed2e0>\n\n    def test_vesting_detail_samples_across_cohorts(self):\n        \"\"\"Float-equality (\u00b10.001 share) on shares_vested_this_quarter for 12\n        grants spanning monthly_pct, annual_pct_bps, shares_per_period cohorts.\"\"\"\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:42: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/equity_close_workbook.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_summary_totals",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0016013750000070104,
+                "start": 1779941013.1665616,
+                "stop": 1779941013.1734774,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff85580e30>\n\n    def test_summary_totals(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:78: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/equity_close_workbook.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_forfeiture_roster_grant_set_and_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006829179999954249,
+                "start": 1779941013.1737099,
+                "stop": 1779941013.1775534,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bd8bc0>\n\n    def test_forfeiture_roster_grant_set_and_values(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:102: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/equity_close_workbook.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_cap_table_delta_row_count_and_total",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00041037399999765967,
+                "start": 1779941013.1778314,
+                "stop": 1779941013.1814618,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bd2810>\n\n    def test_cap_table_delta_row_count_and_total(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:131: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/equity_close_workbook.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestEquityCloseWorkbook::test_withholding_total",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00032491699998615786,
+                "start": 1779941013.1816185,
+                "stop": 1779941013.1844423,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestEquityCloseWorkbook object at 0xffff77bd0cb0>\n\n    def test_withholding_total(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:149: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/equity_close_workbook.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/equity_close_workbook.xlsx').exists\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

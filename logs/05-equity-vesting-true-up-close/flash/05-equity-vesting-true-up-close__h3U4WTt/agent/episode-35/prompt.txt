@@ -1,0 +1,120 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > fix_script.py
+> with open('create_workbook.py', 'w') as f:
+>     f.write('''import pandas as pd
+> import numpy as np
+are']
+asc718_accrua> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+> events = pd.read_csv('data/event_log.csv')
+u_withhol> fv = pd.read_csv('data/grant_date_fair_value.csv')
+> withholding = pd.read_csv('data/withholding_assumptions.csv')
+ > df = pd.merge(grants, schedules, on='grant_id')
+en],
+    ['total_sh> term_events = events[events['event_type'] == 'termination']
+> term_employee_ids = set(term_events['employee_id'])
+'> def calculate_vesting(row, target_date):
+.D>     start = pd.to_datetime(row['vesting_start'])
+>     granted = row['shares_granted']
+>     cliff = row['cliff_months']
+>     rate = row['vesting_rate']
+>     basis = row['rate_basis']
+>     if basis == 'monthly_pct':
+al>         m_rate = granted * (rate / 100.0)
+>     elif basis == 'annual_pct_bps':
+name='Forfeiture Roster', index=Fals>         m_rate = granted * (rate / 10000.0) / 12.0
+p T>     elif basis == 'shares_per_period':
+r.>         m_rate = rate
+>     else:
+>         raise ValueError(f'Unknown basis {basis}')
+g>     if start > target_date:
+>         return 0.0
+>     vested = 0.0
+>     i = 1
+>     while True:
+r, >         y = start.year + (start.month - 1 + i) // 12
+sheet_name='Summary', index=False, header=False)
+prin>         m = (start.month - 1 + i) % 12 + 1
+py &>         anniversary_date = pd.Timestamp(year=y, month=m, day=1)
+>         if anniversary_date > target_date:
+>             break
+>         if i >= cliff:
+>             if i == cliff:
+>                 vested += cliff * m_rate
+>             else:
+>                 vested += m_rate
+>         i += 1
+>     return min(vested, granted)
+> prior_date = pd.Timestamp('2025-12-31')
+> end_date = pd.Timestamp('2026-03-31')
+> results = []
+> for idx, row in df.iterrows():
+>     gid = row['grant_id']
+>     emp_id = row['employee_id']
+>     basis = row['rate_basis']
+>     granted = row['shares_granted']
+>     prior_vested = calculate_vesting(row, prior_date)
+>     if emp_id in term_employee_ids:
+>         vested_this_quarter = 0.0
+>         cumulative_vested = prior_vested
+>         shares_forfeited = granted - prior_vested
+>     else:
+>         end_vested = calculate_vesting(row, end_date)
+>         vested_this_quarter = end_vested - prior_vested
+>         cumulative_vested = end_vested
+>         shares_forfeited = 0.0
+>     results.append({
+>         'grant_id': gid,
+>         'employee_id': emp_id,
+>         'rate_basis': basis,
+>         'shares_vested_this_quarter': vested_this_quarter,
+>         'cumulative_vested': cumulative_vested,
+>         'shares_forfeited': shares_forfeited,
+>         'grant_type': row['grant_type'],
+>         'jurisdiction': row['jurisdiction']
+>     })
+> res_df = pd.DataFrame(results)
+> vesting_detail = res_df[['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']].sort_values('grant_id')
+> forfeiture = pd.merge(res_df[res_df['shares_forfeited'] > 0], term_events, on='employee_id')
+> forfeiture = forfeiture[['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']].sort_values('grant_id')
+> forfeiture['event_date'] = pd.to_datetime(forfeiture['event_date']).dt.strftime('%Y-%m-%d')
+> cap_table = res_df.groupby('employee_id')['shares_vested_this_quarter'].sum().reset_index()
+> cap_table.rename(columns={'shares_vested_this_quarter': 'net_shares_vested_this_quarter'}, inplace=True)
+> cap_table = cap_table[cap_table['net_shares_vested_this_quarter'] > 0].sort_values('employee_id')
+> register = events[['event_id', 'employee_id', 'event_type', 'event_date']].sort_values('event_id')
+> register['event_date'] = pd.to_datetime(register['event_date']).dt.strftime('%Y-%m-%d')
+> rsu = res_df[(res_df['grant_type'] == 'RSU') & (res_df['shares_vested_this_quarter'] > 0)].copy()
+> rsu = pd.merge(rsu, fv, on='grant_id')
+> rsu = pd.merge(rsu, withholding, on='jurisdiction')
+> rsu['shares_vested'] = rsu['shares_vested_this_quarter']
+> rsu['taxable_amount'] = rsu['shares_vested'] * rsu['fv_per_share']
+> rsu['tax_due'] = rsu['taxable_amount'] * (rsu['supplemental_rate'] + rsu['social_rate'])
+> rsu_withholding = rsu[['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']].sort_values('grant_id')
+> merged_fv = pd.merge(res_df, fv, on='grant_id')
+> merged_fv['accrual'] = merged_fv['shares_vested_this_quarter'] * merged_fv['fv_per_share']
+> asc718_accrual_usd = merged_fv['accrual'].sum()
+> total_shares_vested = int(round(res_df['shares_vested_this_quarter'].sum()))
+> withholding_total_usd = rsu_withholding['tax_due'].sum()
+> status_token = 'HIGH' if asc718_accrual_usd >= 250000.0 else 'NORMAL'
+> summary_data = [
+>     ['overall_status', status_token],
+>     ['total_shares_vested', total_shares_vested],
+>     ['asc718_accrual_usd', asc718_accrual_usd],
+>     ['withholding_total_usd', withholding_total_usd]
+> ]
+> summary = pd.DataFrame(summary_data)
+> output_path = '/root/equity_close_workbook.xlsx'
+> with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
+>     vesting_detail.to_excel(writer, sheet_name='Vesting Detail', index=False)
+>     forfeiture.to_excel(writer, sheet_name='Forfeiture Roster', index=False)
+>     cap_table.to_excel(writer, sheet_name='Cap Table Delta', index=False)
+>     register.to_excel(writer, sheet_name='409A Event Register', index=False)
+>     rsu_withholding.to_excel(writer, sheet_name='RSU Withholding', index=False)
+>     summary.to_excel(writer, sheet_name='Summary', index=False, header=False)
+> print("Done!")
+> ''')
+> EOF
+root@71679224fdc5:~# python3 fix_script.py && python3 create_workbook.py
+Done!
+root@71679224fdc5:~#

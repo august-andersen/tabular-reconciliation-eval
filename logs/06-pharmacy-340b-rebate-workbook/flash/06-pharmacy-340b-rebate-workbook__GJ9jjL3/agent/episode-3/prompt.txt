@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 64 (char 65) | Content preview: '{\n  "analysis": "The output layout hints give us the four sheets:\n1. Claim Eligibility: header is: `'...
+
+Please fix these issues and provide a proper JSON response.

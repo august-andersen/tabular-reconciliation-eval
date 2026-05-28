@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# ls -l /root/data
+total 156
+-rw-r--r-- 1 root root 18518 May 27 13:10 carrier_surcharges.csv
+-rw-r--r-- 1 root root  2275 May 27 13:10 fx_rates.csv
+-rw-r--r-- 1 root root   264 May 27 13:10 landed_cost_config.csv
+-rw-r--r-- 1 root root 90739 May 27 13:10 parcel_lines.csv
+-rw-r--r-- 1 root root 34623 May 27 13:10 parcels.csv
+root@1aa3286d6b36:~#

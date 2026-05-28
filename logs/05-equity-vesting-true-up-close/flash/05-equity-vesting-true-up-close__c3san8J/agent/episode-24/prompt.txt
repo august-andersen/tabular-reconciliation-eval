@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 3005 (char 3006) | Content preview: '{\n  "analysis": "Wait! Let\'s examine the monthly_amt calculations.\\nFor G-1000:\\n- `shares_granted ='...
+
+Please fix these issues and provide a proper JSON response.

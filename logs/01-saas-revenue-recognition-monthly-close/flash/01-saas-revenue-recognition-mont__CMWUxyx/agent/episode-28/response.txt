@@ -1,0 +1,63 @@
+{
+  "analysis": "Opening deferred balance is 11,839,835.04. Billed in November is 4,079,515.02. Now, let's understand how deferred-revenue rollforward works at the product line level.
+Sheet 3 — DeferredWaterfall:
+Column headers in this order:
+`product_line, opening_deferred, billed_in_period, recognized_in_period, closing_deferred`
+All values are floats rounded to 2 decimal places.
+The row-level invariant must hold: `opening_deferred + billed_in_period - recognized_in_period = closing_deferred`.
+
+Wait, how are these aggregated?
+For each subscription, we have:
+- `product_line` from `subscriptions.csv`.
+- `opening_deferred`: from `deferred_balance_opening.csv` (by `subscription_id`).
+- `billed_in_period`: from `billing_events.csv` (all billing events for the subscription in the period 2024-11-01 to 2024-11-30). Let's verify if there are any events outside November. Yes, the description says 'billing_events.csv — ~1,200 invoice, credit, and refund events during November'. Let's verify if all billing events in the file are in November, or if we should filter them.
+- `recognized_in_period`: this is the amount recognized in November for this subscription.
+- `closing_deferred`: calculated as `opening_deferred + billed_in_period - recognized_in_period`.
+Wait, are there any other factors?
+Let's see: is the product-line level DeferredWaterfall just the sum of the subscription-level values?
+If so, then:
+For each product line $P$:
+- `opening_deferred` = sum of opening deferred for all subscriptions in $P$.
+- `billed_in_period` = sum of billing event amounts in November for all subscriptions in $P$.
+- `recognized_in_period` = sum of recognized revenue in November for all subscriptions in $P$.
+- `closing_deferred` = `opening_deferred + billed_in_period - recognized_in_period`.
+Wait, is this invariant automatically satisfied if it is satisfied at the subscription level?
+Yes! If for each subscription $s$:
+`opening_deferred_s + billed_in_period_s - recognized_in_period_s = closing_deferred_s`
+And we sum them up, then:
+`sum(opening_deferred_s) + sum(billed_in_period_s) - sum(recognized_in_period_s) = sum(closing_deferred_s)`
+This is mathematically guaranteed to be exact.
+But wait, what about rounding?
+'All values are floats rounded to 2 decimal places. The row-level invariant must hold: opening_deferred + billed_in_period − recognized_in_period = closing_deferred.'
+If we round each component first, or do we round `closing_deferred`?
+Normally, to ensure `opening_deferred + billed_in_period - recognized_in_period = closing_deferred` holds exactly after rounding, we should round each aggregated column to 2 decimal places, and then calculate `closing_deferred` as `opening_deferred + billed_in_period - recognized_in_period`.
+Wait, let's check:
+If we do:
+`opening_deferred` = round(sum of subscription opening deferred, 2)
+`billed_in_period` = round(sum of subscription billing, 2)
+`recognized_in_period` = round(sum of subscription recognized, 2)
+`closing_deferred` = `opening_deferred + billed_in_period - recognized_in_period` (which will be a float rounded to 2 decimal places).
+This guarantees the row-level invariant holds exactly!
+Wait! Let's check: does the subscription-level recognized revenue need to be rounded to 2 decimal places as well?
+'recognized_revenue is the amount recognized in November (float, 2 dp)' in Sheet 2.
+So for Sheet 2, `recognized_revenue` for each subscription is rounded to 2 decimal places.
+Let's check if there are any other specific constraints on recognized revenue.
+Let's analyze the recognition formulas again.
+Let's see:
+Is the daily recognized revenue `arr / 365`?
+Yes, `daily_straight_line: arr/365`.
+Wait, how should we handle the division and rounding for daily recognized revenue?
+Should we calculate the daily recognized revenue with high precision, sum them up for the 30 days of November, and then round the sum to 2 decimal places?
+Yes, standard practice is to sum up the precise daily amounts for the period, and then round the period sum to 2 decimal places.
+Let's check if there is any other way.
+Wait, let's look at the pause and resume dates.
+If a subscription is paused, the daily recognized revenue is 0 on paused days.
+Let's write a python script to calculate the recognized revenue of all subscriptions, and see if there are any other specific conditions.",
+  "plan": "I will run a python script to calculate the recognized revenue and check if we can get a clean rollforward.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > test_rollforward.py\nimport pandas as pd\nimport numpy as np\n\nsub = pd.read_csv('/root/data/subscriptions.csv')\nbill = pd.read_csv('/root/data/billing_events.csv')\namend = pd.read_csv('/root/data/amendments.csv')\ndef_bal = pd.read_csv('/root/data/deferred_balance_opening.csv')\n\n# Let's map out each day of November 2024 (from 1 to 30)\ndays = [pd.Timestamp(f'2024-11-{i:02d}') for i in range(1, 31)]\n\ndef_bal_dict = dict(zip(def_bal['subscription_id'], def_bal['opening_deferred_balance']))\n\n# Let's verify all subscriptions are in deferred_balance_opening.csv\nmissing_def = [s for s in sub['subscription_id'] if s not in def_bal_dict]\nprint(\"Missing deferred balance:\", missing_def)\nEOF\npython3 test_rollforward.py\n",
+      "duration": 1.0
+    }
+  ]
+}

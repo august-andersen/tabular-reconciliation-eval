@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; amends = pd.read_csv('/root/data/amendments.csv'); print(amends[amends['subscription_id'] == 'SUB-00366'])
+"
+   amendment_id subscription_id amendment_type   old_arr   new_arr amendment_date
+2      AMD-0003       SUB-00366      downgrade  48055.87  38336.61     2024-11-23
+14     AMD-0015       SUB-00366        upgrade  48055.87  63111.25     2024-11-23
+root@38116bf68749:~#

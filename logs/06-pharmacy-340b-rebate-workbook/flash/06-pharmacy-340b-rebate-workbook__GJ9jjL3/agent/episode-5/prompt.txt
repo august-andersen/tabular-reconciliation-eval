@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> df = pd.read_csv('/root/data/eligible_patient_register.csv')
+> print('Total patients:', len(df))
+> print('Unique patients:', df['patient_id'].nunique())
+> "
+Total patients: 260
+Unique patients: 260
+root@66b764a95aae:~#

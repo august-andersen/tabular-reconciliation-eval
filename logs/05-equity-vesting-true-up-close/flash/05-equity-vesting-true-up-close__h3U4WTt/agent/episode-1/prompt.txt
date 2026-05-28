@@ -1,0 +1,41 @@
+New Terminal Output:
+root@71679224fdc5:~# ls -la
+total 60
+drwx------ 1 root root 4096 May 28 04:04 .
+drwxr-xr-x 1 root root 4096 May 28 04:04 ..
+drwxr-xr-x 3 root root 4096 May 28 03:05 .agents
+-rw-r--r-- 1 root root 3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root 4096 May 27 16:31 .cache
+drwxr-xr-x 3 root root 4096 May 28 03:05 .claude
+drwxr-xr-x 3 root root 4096 May 28 03:05 .codex
+drwxr-xr-x 3 root root 4096 May 28 04:04 .config
+drwxr-xr-x 3 root root 4096 May 28 03:05 .factory
+drwxr-xr-x 3 root root 4096 May 28 03:05 .gemini
+drwxr-xr-x 3 root root 4096 May 28 03:05 .github
+drwxr-xr-x 3 root root 4096 May 28 03:05 .goose
+drwxr-xr-x 3 root root 4096 May 28 03:05 .opencode
+-rw-r--r-- 1 root root  161 Apr 22  2024 .profile
+drwxr-xr-x 3 root root 4096 May 28 03:05 data
+root@71679224fdc5:~# ls -la data
+total 60
+drwxr-xr-x 3 root root  4096 May 28 03:05 .
+drwx------ 1 root root  4096 May 28 04:04 ..
+-rw-r--r-- 1 root root   587 May 28 03:05 event_log.csv
+-rw-r--r-- 1 root root 14652 May 28 03:05 grant_agreements.csv
+-rw-r--r-- 1 root root  5152 May 28 03:05 grant_date_fair_value.csv
+drwxr-xr-x 2 root root  4096 May 28 03:05 reference
+-rw-r--r-- 1 root root 15843 May 28 03:05 vesting_schedules.csv
+-rw-r--r-- 1 root root   125 May 28 03:05 withholding_assumptions.csv
+root@71679224fdc5:~# ls -la data/reference
+total 16
+drwxr-xr-x 2 root root 4096 May 28 03:05 .
+drwxr-xr-x 3 root root 4096 May 28 03:05 ..
+-rw-r--r-- 1 root root  696 May 28 03:05 equity_close_template.csv
+-rw-r--r-- 1 root root  418 May 28 03:05 vesting_basis_codes.csv
+root@71679224fdc5:~#
+
+
+
+
+
+

@@ -1,0 +1,74 @@
+New Terminal Output:
+
+'method': 'bankers', 'description': 'Hazmat Fee'}, 'AC-08': {'charge': Decimal('8.505'), 'method': 'bankers', 'description': 'Address Correction'}}
+root@d0d1a4eac83d:~# cat << 'EOF' > /root/solve.py
+> import pandas as pd
+> from decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP
+>
+> def to_d(val):
+>     return Decimal(str(val)) if pd.notna(val) else Decimal('0')
+>
+> def round_bankers(val):
+>     return val.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
+>
+> accessorials_df = pd.read_csv('/root/data/accessorials.csv')
+> accessorial_map = {}
+> for _, row in accessorials_df.iterrows():
+>     code = row['accessorial_code']
+>     charge = Decimal(str(row['charge']))
+>     method = row['rounding_method']
+>     accessorial_map[code] = {'charge': charge, 'method': method, 'description': row['description']}
+>
+> invoices_df = pd.read_csv('/root/data/carrier_invoices.csv')
+> shipments_df = pd.read_csv('/root/data/shipment_manifests.csv')
+>
+> shipment_groups = shipments_df.groupby('invoice_id')
+>
+> for _, inv in invoices_df.iterrows():
+>     invoice_id = inv['invoice_id']
+>     carrier_id = inv['carrier_id']
+>     service_code = inv['service_code']
+>     claimed_amount = to_d(inv['claimed_amount'])
+>     accessorial_codes_str = inv['accessorial_codes']
+>
+>     accessorial_total = Decimal('0')
+>     if pd.notna(accessorial_codes_str) and str(accessorial_codes_str).strip():
+>         codes = str(accessorial_codes_str).strip().split()
+>         for code in codes:
+>             if code in accessorial_map:
+>                 item = accessorial_map[code]
+>                 ch = item['charge']
+>                 meth = item['method']
+>                 if meth == 'bankers':
+>                     r_ch = ch.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
+>                 else:
+>                     r_ch = ch.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+>                 accessorial_total += r_ch
+>
+>     if invoice_id in shipment_groups.groups:
+>         sh_group = shipment_groups.get_group(invoice_id)
+>         computed_base = Decimal('0')
+>         fuel_surcharge = Decimal('0')
+>         for _, sh in sh_group.iterrows():
+>             bc = to_d(sh['base_charge'])
+>             ff = to_d(sh['fuel_factor_pct'])
+>             computed_base += bc
+>             fuel_surcharge += bc * ff / Decimal('100')
+>     else:
+>         computed_base = Decimal('0')
+>         fuel_surcharge = Decimal('0')
+>         accessorial_total = Decimal('0')
+>
+>     total_payable_unrounded = round_bankers(computed_base + fuel_surcharge + accessorial_total)
+>     fuel_surcharge_rounded = round_bankers(fuel_surcharge)
+>     total_payable_rounded = round_bankers(computed_base + fuel_surcharge_rounded + accessorial_total)
+>
+>     if total_payable_unrounded != total_payable_rounded:
+>         print(f"Diff in {invoice_id}: unrounded={total_payable_unrounded}, rounded={total_payable_rounded}, base={computed_base}, fuel={fuel_surcharge} ({fuel
+_surcharge_rounded}), acc={accessorial_total}")
+>
+> print("Comparison complete.")
+> EOF
+root@d0d1a4eac83d:~# python3 /root/solve.py
+Comparison complete.
+root@d0d1a4eac83d:~#

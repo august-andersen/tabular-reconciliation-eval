@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "
+> import pandas as pd
+> inv = pd.read_csv('/root/data/carrier_invoices.csv')
+> print('Total lines:', len(inv))
+> print('Min invoice_id:', inv['invoice_id'].min())
+> print('Max invoice_id:', inv['invoice_id'].max())
+> print('Sample of invoice_ids:', inv['invoice_id'].head().tolist())
+> "
+Total lines: 500
+Min invoice_id: INV-0001
+Max invoice_id: INV-0500
+Sample of invoice_ids: ['INV-0001', 'INV-0002', 'INV-0003', 'INV-0004', 'INV-0005']
+

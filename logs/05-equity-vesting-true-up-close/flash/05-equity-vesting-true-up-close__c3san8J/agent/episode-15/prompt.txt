@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "
+> def months_elapsed(start, end):
+>     y1, m1, _ = map(int, start.split('-'))
+>     y2, m2, _ = map(int, end.split('-'))
+>     n = (y2 - y1) * 12 + (m2 - m1)
+>     return max(0, n)
+> print('2025-02-01 to 2026-01-22:', months_elapsed('2025-02-01', '2026-01-22'))
+> print('2025-02-01 to 2025-12-31:', months_elapsed('2025-02-01', '2025-12-31'))
+> print('2025-02-01 to 2026-03-31:', months_elapsed('2025-02-01', '2026-03-31'))
+> "
+2025-02-01 to 2026-01-22: 11
+2025-02-01 to 2025-12-31: 10
+2025-02-01 to 2026-03-31: 13
+root@9f4ff8d4b796:~#

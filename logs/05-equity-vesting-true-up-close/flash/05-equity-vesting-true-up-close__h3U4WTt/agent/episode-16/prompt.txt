@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@71679224fdc5:~# python3 test5.py
+Number of unique grants: 380
+Number of unique employees in grants: 321
+root@71679224fdc5:~# cat << 'EOF' > test6.py
+> import pandas as pd
+> import numpy as np
+> from datetime import datetime
+>
+> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+>
+> # Join grants and schedules
+> df = pd.merge(grants, schedules, on='grant_id')
+>
+> print(df.head(2))
+> EOF
+root@71679224fdc5:~# python3 test6.py
+

@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/reconcile_check.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+>
+> # check patient registry duplicates
+> print("Register row count:", len(register))
+> print("Unique patient IDs in register:", register['patient_id'].nunique())
+> # Are there patients with multiple rows?
+> print("Duplicate patient rows:", register[register.duplicated(subset=['patient_id'], keep=False)])
+>
+> # check carve out IDs
+> print("Carve out IDs:", carve_out['carve_out_program_id'].tolist())
+>
+> # check payer program IDs in claims
+> print("Unique payer programs in claims:", claims['payer_program_id'].unique())
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/reconcile_check.py
+Register row count: 260
+Unique patient IDs in register: 260
+Duplicate patient rows: Empty DataFrame
+Columns: [patient_id, eligibility_start_date, eligibility_end_date]
+Index: []
+Carve out IDs: ['MED-MC-200', 'MED-MC-201', 'MED-MC-202', 'MED-MC-203', 'MED-MC-204', 'MED-MC-205']
+Unique payer programs in claims: ['MED-FFS-501' 'MED-FFS-500' 'COM-303' 'MCR-401' 'COM-307' 'MCR-402'
+ 'MED-MC-203' 'COM-306' 'COM-301' 'MCR-400' 'COM-304' 'COM-300' 'CASH-001'
+ 'COM-305' 'COM-302' 'MED-MC-201' 'MED-MC-205' 'MED-MC-200' 'MED-MC-202']
+root@96bb2ef8b6cf:~#

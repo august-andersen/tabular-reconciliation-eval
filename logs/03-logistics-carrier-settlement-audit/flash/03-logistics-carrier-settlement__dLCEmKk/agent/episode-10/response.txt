@@ -1,0 +1,10 @@
+{
+  "analysis": "Ah! The set of missing invoices is actually empty. That means every single invoice in `carrier_invoices.csv` has at least one matching shipment row in `shipment_manifests.csv`. This is a huge simplification! It means we don't need to worry about the zeroing out of accessorials or computed base for missing shipments in practice, but we should still implement the logic correctly just in case.",
+  "plan": "Let's perform some more data integrity checks. Let's see if there are any invoices that have empty `accessorial_codes` but are not NaN, and check the unique values of `service_code` in both files.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"\nimport pandas as pd\ninv = pd.read_csv('/root/data/carrier_invoices.csv')\nman = pd.read_csv('/root/data/shipment_manifests.csv')\nprint('inv service codes:', inv['service_code'].unique())\nprint('man service codes:', man['service_code'].unique())\n\"\n",
+      "duration": 0.5
+    }
+  ]
+}

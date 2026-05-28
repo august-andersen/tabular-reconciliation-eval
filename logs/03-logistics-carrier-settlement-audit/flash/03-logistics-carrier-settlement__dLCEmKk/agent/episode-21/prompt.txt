@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 /root/generate_sheets.py
+Saved workbook successfully!
+root@ff997fef558b:~# ls -l /root/carrier_settlement_audit.xlsx
+-rw-r--r-- 1 root root 38893 May 28 03:12 /root/carrier_settlement_audit.xlsx
+root@ff997fef558b:~#

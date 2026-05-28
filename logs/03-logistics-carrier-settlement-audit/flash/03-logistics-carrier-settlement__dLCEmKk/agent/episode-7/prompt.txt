@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@ff997fef558b:~# python3 -c "import pandas as pd; df = pd.read_csv('/root/data/accessorials.csv'); print(df['rounding_method'].unique())"
+

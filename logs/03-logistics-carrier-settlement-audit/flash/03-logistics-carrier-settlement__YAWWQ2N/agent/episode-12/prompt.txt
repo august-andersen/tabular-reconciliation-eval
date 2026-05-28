@@ -1,0 +1,31 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# cat << 'EOF' > /root/solve.py
+> import pandas as pd
+> from decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP
+>
+> # Helper to convert to Decimal
+> def to_d(val):
+>     return Decimal(str(val)) if pd.notna(val) else Decimal('0')
+>
+> def round_bankers(val):
+>     return val.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
+>
+> # Rounding lookup
+> accessorials_df = pd.read_csv('/root/data/accessorials.csv')
+> accessorial_map = {}
+> for _, row in accessorials_df.iterrows():
+>     code = row['accessorial_code']
+>     charge = Decimal(str(row['charge']))
+>     method = row['rounding_method']
+>     accessorial_map[code] = {'charge': charge, 'method': method, 'description': row['description']}
+>
+> print("Loaded accessorials:", accessorial_map)
+> EOF
+root@d0d1a4eac83d:~# python3 /root/solve.py
+Loaded accessorials: {'AC-01': {'charge': Decimal('4.255'), 'method': 'bankers', 'description': 'Residential Delivery'}, 'AC-02': {'charge': Decimal('7.835'), '
+method': 'bankers', 'description': 'Lift Gate Service'}, 'AC-03': {'charge': Decimal('12.145'), 'method': 'bankers', 'description': 'Inside Delivery'}, 'AC-04':
+ {'charge': Decimal('3.565'), 'method': 'bankers', 'description': 'Signature Required'}, 'AC-05': {'charge': Decimal('9.875'), 'method': 'bankers', 'description
+': 'Saturday Delivery'}, 'AC-06': {'charge': Decimal('6.225'), 'method': 'bankers', 'description': 'Oversize Handling'}, 'AC-07': {'charge': Decimal('15.495'),
+'method': 'bankers', 'description': 'Hazmat Fee'}, 'AC-08': {'charge': Decimal('8.505'), 'method': 'bankers', 'description': 'Address Correction'}}
+

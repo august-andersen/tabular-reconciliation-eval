@@ -1,0 +1,91 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# cat << 'EOF' > test_summary.py
+> import pandas as pd
+> from test_parcel_landed import df_landed
+> from test_sku_margin import lines
+>
+> # Metrics
+> total_parcels = len(df_landed)
+> total_sku_lines = len(lines)
+> exempt_parcel_count = df_landed['is_deminimis_exempt'].sum()
+> total_duty_usd = df_landed['duty_usd'].sum()
+> total_surcharge_usd = df_landed['surcharge_usd'].sum()
+> total_landed_cost_usd = df_landed['total_landed_cost_usd'].sum()
+> total_net_margin_usd = lines['net_margin_usd'].sum()
+>
+> total_revenue_usd = (lines['sale_price_usd'] * lines['quantity']).sum()
+> overall_margin_pct = total_net_margin_usd / total_revenue_usd
+>
+> print("total_parcels:", total_parcels)
+> print("total_sku_lines:", total_sku_lines)
+> print("exempt_parcel_count:", exempt_parcel_count)
+> print("total_duty_usd:", total_duty_usd)
+> print("total_surcharge_usd:", total_surcharge_usd)
+> print("total_landed_cost_usd:", total_landed_cost_usd)
+> print("total_net_margin_usd:", total_net_margin_usd)
+> print("overall_margin_pct:", overall_margin_pct)
+> EOF
+root@f5eb24cbe8aa:~# python3 test_summary.py
+  parcel_id shipment_date destination_country carrier  declared_value_usd  ...  duty_usd  surcharge_usd  total_landed_cost_usd  is_deminimis_exempt  threshold_u
+sd
+0  PCL-0001    2025-04-04                  GB   FedEx              951.53  ...   76.1224           0.00              1027.6524                False      168.276
+15
+1  PCL-0002    2025-04-15                  AU     UPS             1165.44  ...   93.2352          26.47              1285.1452                False     1000.000
+00
+2  PCL-0003    2025-04-22                  AU     UPS              923.48  ...    0.0000           0.00               923.4800                 True     1000.000
+00
+3  PCL-0004    2025-04-01                  JP     UPS             1166.41  ...    0.0000          19.99              1186.4000                 True    10000.000
+00
+4  PCL-0005    2025-04-21                  DE   FedEx              187.64  ...   15.0112           9.29               211.9412                False      164.550
+00
+5  PCL-0006    2025-04-17                  US     UPS              588.88  ...    0.0000          11.55               600.4300                 True      800.000
+00
+6  PCL-0007    2025-04-26                  DE   FedEx               74.22  ...    0.0000           0.00                74.2200                 True      166.609
+05
+7  PCL-0008    2025-04-16                  US   FedEx              158.43  ...    0.0000          15.08               173.5100                 True      800.000
+00
+8  PCL-0009    2025-04-28                  AU  PostNL             1157.41  ...   92.5928           5.34              1255.3428                False     1000.000
+00
+9  PCL-0010    2025-04-23                  DE  PostNL             1194.20  ...   95.5360          27.01              1316.7460                False      159.990
+75
+
+[10 rows x 11 columns]
+Exempt count by country:
+destination_country  is_deminimis_exempt
+AU                   True                    94
+                     False                   25
+CA                   False                  120
+DE                   False                   96
+                     True                    13
+GB                   False                   89
+                     True                    13
+JP                   True                   127
+US                   True                    83
+                     False                   40
+Name: count, dtype: int64
+Number of parcels with 0 cost: 0
+    line_id parcel_id       sku  quantity  unit_cost_usd  ...  parcel_total_cost  total_landed_cost_usd  allocated_landed_cost_usd  net_margin_usd  margin_pct
+0  LN-00001  PCL-0001  SKU-0119         1          50.88  ...             323.36              1027.6524                 161.698893      -52.808893   -0.330531
+1  LN-00002  PCL-0001  SKU-0038         1          41.44  ...             323.36              1027.6524                 131.698155      -86.008155   -0.987124
+2  LN-00003  PCL-0001  SKU-0140         8          28.88  ...             323.36              1027.6524                 734.255352     -212.095352   -0.281592
+3  LN-00004  PCL-0002  SKU-0098         1          20.05  ...             864.51              1285.1452                  29.805510        9.624490    0.161811
+4  LN-00005  PCL-0002  SKU-0064         7         116.14  ...             864.51              1285.1452                1208.542810     -217.692810   -0.120684
+5  LN-00006  PCL-0002  SKU-0189         1          31.48  ...             864.51              1285.1452                  46.796880       12.743120    0.140004
+6  LN-00007  PCL-0003  SKU-0134         4          71.98  ...             440.74               923.4800                 603.277128      -94.437128   -0.118526
+7  LN-00008  PCL-0003  SKU-0080         6          25.47  ...             440.74               923.4800                 320.202872      -33.702872   -0.076716
+8  LN-00009  PCL-0004  SKU-0141         2          39.49  ...            1311.63              1186.4000                  71.439256       60.340744    0.286301
+9  LN-00010  PCL-0004  SKU-0051         6         133.35  ...            1311.63              1186.4000                 723.709156     1025.650844    0.402301
+
+[10 rows x 12 columns]
+Sum of allocated: 453823.42319999996
+Sum of landed: 453823.42319999996
+total_parcels: 700
+total_sku_lines: 2120
+exempt_parcel_count: 330
+total_duty_usd: 21325.5232
+total_surcharge_usd: 8327.439999999999
+total_landed_cost_usd: 453823.42319999996
+total_net_margin_usd: 556781.2968
+overall_margin_pct: 0.3189997230602087
+root@f5eb24cbe8aa:~#

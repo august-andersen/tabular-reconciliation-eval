@@ -1,0 +1,14 @@
+New Terminal Output:
+
+> "
+['metric', 'value']
+['total_parcels', 700]
+['total_sku_lines', 2120]
+['exempt_parcel_count', 330]
+['total_duty_usd', 21325.5232]
+['total_surcharge_usd', 8327.439999999999]
+['total_landed_cost_usd', 453823.4232]
+['total_net_margin_usd', 556781.2968]
+['overall_margin_pct', 0.3189997230602087]
+root@f5eb24cbe8aa:~#
+root@f5eb24cbe8aa:~#

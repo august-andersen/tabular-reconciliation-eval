@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); counts=df.groupby('subscription_id').size(); print(df[df.subs
+cription_id.isin(counts[counts > 1].index)].sort_values('subscription_id'))"
+

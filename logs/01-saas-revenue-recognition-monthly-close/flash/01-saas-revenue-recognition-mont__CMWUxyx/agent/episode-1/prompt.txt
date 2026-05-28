@@ -1,0 +1,41 @@
+New Terminal Output:
+root@f575f3076f3e:~# ls -la /root/data
+total 116
+drwxr-xr-x 2 root root  4096 May 27 13:09 .
+drwx------ 1 root root  4096 May 28 03:08 ..
+-rw-r--r-- 1 root root  3568 May 27 13:09 amendments.csv
+-rw-r--r-- 1 root root 58516 May 27 13:09 billing_events.csv
+-rw-r--r-- 1 root root   115 May 27 13:09 chart_of_accounts.csv
+-rw-r--r-- 1 root root  7900 May 27 13:09 deferred_balance_opening.csv
+-rw-r--r-- 1 root root  1182 May 27 13:09 recognition_rules.csv
+-rw-r--r-- 1 root root 27244 May 27 13:09 subscriptions.csv
+root@f575f3076f3e:~#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+New Terminal Output:
+
+cription_id.isin(counts[counts > 1].index)].sort_values('subscription_id'))"
+   amendment_id subscription_id amendment_type   old_arr    new_arr amendment_date
+27     AMD-0028       SUB-00108      downgrade  59115.37   37242.27     2024-11-20
+36     AMD-0037       SUB-00108      downgrade  59115.37   37606.39     2024-11-03
+5      AMD-0006       SUB-00157      downgrade  29687.82   23555.67     2024-11-02
+44     AMD-0045       SUB-00157      downgrade  29687.82   20927.34     2024-11-26
+7      AMD-0008       SUB-00303      downgrade  73834.70   66145.96     2024-11-17
+37     AMD-0038       SUB-00303      downgrade  73834.70   58623.05     2024-11-17
+56     AMD-0057       SUB-00303      downgrade  73834.70   53733.60     2024-11-16
+3      AMD-0004       SUB-00347        upgrade  81344.79   93952.51     2024-11-16
+57     AMD-0058       SUB-00347        upgrade  81344.79  104820.85     2024-11-16
+2      AMD-0003       SUB-00366      downgrade  48055.87   38336.61     2024-11-23
+14     AMD-0015       SUB-00366        upgrade  48055.87   63111.25     2024-11-23
+16     AMD-0017       SUB-00374        upgrade  78396.51   97790.66     2024-11-19
+31     AMD-0032       SUB-00374        upgrade  78396.51  102611.57     2024-11-11
+4      AMD-0005       SUB-00380        upgrade  84501.95   91492.39     2024-11-21
+47     AMD-0048       SUB-00380      downgrade  84501.95   53864.95     2024-11-20
+root@c8486129ebdd:~# python3 -c "import pandas as pd; df=pd.read_csv('/root/data/amendments.csv'); counts=df.groupby('subscription_id').size(); print('Max count
+:', counts.max()); print(counts[counts > 1])"
+Max count: 3
+subscription_id
+SUB-00108    2
+SUB-00157    2
+SUB-00303    3
+SUB-00347    2
+SUB-00366    2
+SUB-00374    2
+SUB-00380    2
+dtype: int64
+

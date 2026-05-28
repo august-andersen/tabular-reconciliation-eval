@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > check_sub366_billing.py
+> import pandas as pd
+> bill = pd.read_csv('/root/data/billing_events.csv')
+> print(bill[bill['subscription_id'] == 'SUB-00366'])
+> EOF
+root@f575f3076f3e:~# python3 check_sub366_billing.py
+        event_id subscription_id event_type  event_date   amount
+174   EVT-000175       SUB-00366    invoice  2024-11-14  4004.66
+324   EVT-000325       SUB-00366    invoice  2024-11-19  4004.66
+1182  EVT-001183       SUB-00366     credit  2024-11-26 -1255.03
+1196  EVT-001197       SUB-00366     credit  2024-11-11 -1291.34
+root@f575f3076f3e:~#

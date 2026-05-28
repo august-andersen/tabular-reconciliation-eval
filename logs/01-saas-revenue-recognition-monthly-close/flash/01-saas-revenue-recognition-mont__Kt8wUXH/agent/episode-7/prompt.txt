@@ -1,0 +1,16 @@
+New Terminal Output:
+
+'pause_date'].notna()].head())"
+status
+active    382
+paused     18
+Name: count, dtype: int64
+   subscription_id customer_id        arr product_line billing_frequency contract_start  status  pause_date resume_date
+12       SUB-00013   CUST-0098   36774.05    Analytics            annual     2024-06-01  paused  2024-11-04  2024-11-07
+15       SUB-00016   CUST-0102  106853.88      Support           monthly     2024-05-01  paused  2024-11-07  2024-11-10
+16       SUB-00017   CUST-0191   69995.97   Enterprise            annual     2024-10-01  paused  2024-11-16  2024-11-22
+44       SUB-00045   CUST-0072   58739.60         Core         quarterly     2024-09-01  paused  2024-11-06  2024-11-08
+47       SUB-00048   CUST-0016   24768.63         Core         quarterly     2024-05-01  paused  2024-11-17  2024-11-21
+root@38116bf68749:~# python3 -c "import pandas as pd; subs = pd.read_csv('/root/data/subscriptions.csv'); print('Total rows:', len(subs)); print('Non-null pause
+_date count:', subs['pause_date'].notna().sum()); print('Non-null resume_date count:', subs['resume_date'].notna().sum())"
+

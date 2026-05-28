@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; amends = pd.read_csv('/root/data/amendments.csv'); exception_subs = ['SUB-00017', 'SUB-00045', 'SUB-00058'
+, 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']; print(amends[~amends['subscription_id'].isin(exception_subs)]['subscription_id'].value_count
+s())"
+

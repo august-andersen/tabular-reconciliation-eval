@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@38116bf68749:~# python3 -c "import pandas as pd; subs = pd.read_csv('/root/data/subscriptions.csv'); print(subs['status'].value_counts()); print(subs[subs[
+'pause_date'].notna()].head())"
+

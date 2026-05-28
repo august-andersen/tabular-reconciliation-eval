@@ -1,0 +1,155 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# cat /root/generate_sheets.py
+import pandas as pd
+from decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP
+
+def to_d(val):
+    return Decimal(str(val)) if pd.notna(val) else Decimal('0')
+
+def round_bankers(val):
+    return val.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
+
+carriers_df = pd.read_csv('/root/data/carriers.csv')
+invoices_df = pd.read_csv('/root/data/carrier_invoices.csv')
+shipments_df = pd.read_csv('/root/data/shipment_manifests.csv')
+accessorials_df = pd.read_csv('/root/data/accessorials.csv')
+
+accessorial_map = {}
+for _, row in accessorials_df.iterrows():
+    code = row['accessorial_code']
+    charge = Decimal(str(row['charge']))
+    method = row['rounding_method']
+    accessorial_map[code] = {
+        'charge': charge,
+        'method': method,
+        'description': row['description']
+    }
+
+shipment_groups = shipments_df.groupby('invoice_id')
+invoice_detail_rows = []
+accessorial_counts = {}
+
+for _, inv in invoices_df.iterrows():
+    invoice_id = inv['invoice_id']
+    carrier_id = inv['carrier_id']
+    service_code = inv['service_code']
+    claimed_amount = to_d(inv['claimed_amount'])
+    accessorial_codes_str = inv['accessorial_codes']
+
+    has_shipments = invoice_id in shipment_groups.groups
+
+    if has_shipments:
+        sh_group = shipment_groups.get_group(invoice_id)
+        computed_base = Decimal('0')
+        fuel_surcharge = Decimal('0')
+        for _, sh in sh_group.iterrows():
+            bc = to_d(sh['base_charge'])
+            ff = to_d(sh['fuel_factor_pct'])
+            computed_base += bc
+            fuel_surcharge += bc * ff / Decimal('100')
+    else:
+        computed_base = Decimal('0')
+        fuel_surcharge = Decimal('0')
+
+    computed_base_rounded = round_bankers(computed_base)
+    fuel_surcharge_rounded = round_bankers(fuel_surcharge)
+
+    accessorial_total = Decimal('0')
+    referenced_codes = []
+    if pd.notna(accessorial_codes_str) and str(accessorial_codes_str).strip():
+        referenced_codes = str(accessorial_codes_str).strip().split()
+
+    if has_shipments:
+        for code in referenced_codes:
+            if code in accessorial_map:
+                item = accessorial_map[code]
+                ch = item['charge']
+                meth = item['method']
+                if meth == 'bankers':
+                    r_ch = ch.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
+                else:
+                    r_ch = ch.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+                accessorial_total += r_ch
+
+                if code not in accessorial_counts:
+                    accessorial_counts[code] = {'line_count': 0, 'total_charged': Decimal('0')}
+                accessorial_counts[code]['line_count'] += 1
+                accessorial_counts[code]['total_charged'] += r_ch
+    else:
+        accessorial_total = Decimal('0')
+
+    total_payable = round_bankers(computed_base_rounded + fuel_surcharge_rounded + accessorial_total)
+    variance = claimed_amount - total_payable
+    status = 'DISPUTE' if abs(variance) > Decimal('0.02') else 'SETTLED'
+
+    invoice_detail_rows.append({
+        'invoice_id': invoice_id,
+        'carrier_id': carrier_id,
+        'service_code': service_code,
+        'claimed_amount': float(claimed_amount),
+        'computed_base': float(computed_base_rounded),
+        'fuel_surcharge': float(fuel_surcharge_rounded),
+        'accessorial_total': float(accessorial_total),
+        'total_payable': float(total_payable),
+        'variance': float(variance),
+        'status': status
+    })
+
+invoice_detail_df = pd.DataFrame(invoice_detail_rows)
+invoice_detail_df = invoice_detail_df.sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+
+variances_df = invoice_detail_df[invoice_detail_df['status'] == 'DISPUTE'][
+    ['invoice_id', 'carrier_id', 'claimed_amount', 'total_payable', 'variance']
+].copy()
+variances_df = variances_df.sort_values(by='invoice_id', ascending=True).reset_index(drop=True)
+
+carrier_summary_rows = []
+carrier_map = dict(zip(carriers_df['carrier_id'], carriers_df['carrier_name']))
+
+invoice_carrier_ids = sorted(list(set(invoices_df['carrier_id'])))
+for cid in invoice_carrier_ids:
+    cname = carrier_map.get(cid, 'Unknown')
+    carrier_invs = invoice_detail_df[invoice_detail_df['carrier_id'] == cid]
+    inv_count = len(carrier_invs)
+    total_cl = carrier_invs['claimed_amount'].sum()
+    total_pay = carrier_invs['total_payable'].sum()
+    net_var = total_cl - total_pay
+    carrier_summary_rows.append({
+        'carrier_id': cid,
+        'carrier_name': cname,
+        'invoice_count': int(inv_count),
+        'total_claimed': float(round_bankers(Decimal(str(total_cl)))),
+        'total_payable': float(round_bankers(Decimal(str(total_pay)))),
+        'net_variance': float(round_bankers(Decimal(str(net_var))))
+    })
+carrier_summary_df = pd.DataFrame(carrier_summary_rows)
+carrier_summary_df = carrier_summary_df.sort_values(by='carrier_id', ascending=True).reset_index(drop=True)
+
+accessorial_breakdown_rows = []
+for code in sorted(accessorial_counts.keys()):
+    desc = accessorial_map[code]['description']
+    lc = accessorial_counts[code]['line_count']
+    tc = accessorial_counts[code]['total_charged']
+    accessorial_breakdown_rows.append({
+        'accessorial_code': code,
+        'description': desc,
+        'line_count': int(lc),
+        'total_charged': float(tc)
+    })
+accessorial_breakdown_df = pd.DataFrame(accessorial_breakdown_rows)
+accessorial_breakdown_df = accessorial_breakdown_df.sort_values(by='accessorial_code', ascending=True).reset_index(drop=True)
+
+with pd.ExcelWriter('/root/carrier_settlement_audit.xlsx', engine='openpyxl') as writer:
+    carrier_summary_df.to_excel(writer, sheet_name='CarrierSummary', index=False)
+    invoice_detail_df.to_excel(writer, sheet_name='InvoiceDetail', index=False)
+    variances_df.to_excel(writer, sheet_name='Variances', index=False)
+    accessorial_breakdown_df.to_excel(writer, sheet_name='AccessorialBreakdown', index=False)
+
+print("Saved sheet successfully!")
+print("Summary of Invoice Detail status counts:")
+print(invoice_detail_df['status'].value_counts())
+print("Number of Variance rows:", len(variances_df))
+print("Number of Carrier rows:", len(carrier_summary_df))
+print("Number of Accessorial Breakdown rows:", len(accessorial_breakdown_df))
+root@d0d1a4eac83d:~#

@@ -1,0 +1,264 @@
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 5.3 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 10.0 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 26.1 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 10 items
+
+../tests/test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens FAILED [ 10%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order FAILED [ 20%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row FAILED [ 30%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant FAILED [ 40%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue FAILED [ 50%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum FAILED [ 60%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_pause_applied_set FAILED [ 70%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_exceptions_set FAILED [ 80%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line FAILED [ 90%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ TestRevRecWorkbook.test_workbook_exists_and_opens _______________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e440ad0>
+
+    def test_workbook_exists_and_opens(self):
+        """Workbook must exist and be a valid xlsx."""
+>       wb = load_workbook()
+             ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+________________ TestRevRecWorkbook.test_sheet_names_and_order _________________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e154aa0>
+
+    def test_sheet_names_and_order(self):
+        """Sheet names must be exactly ['Summary', 'RevRecBySubscription', 'DeferredWaterfall', 'Amendments', 'Exceptions']."""
+>       wb = load_workbook()
+             ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+__________________ TestRevRecWorkbook.test_rev_rec_header_row __________________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e34eff0>
+
+    def test_rev_rec_header_row(self):
+        """RevRecBySubscription must have the exact required column headers in order."""
+>       wb  = load_workbook()
+              ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+_________________ TestRevRecWorkbook.test_waterfall_invariant __________________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e34c230>
+
+    def test_waterfall_invariant(self):
+        """DeferredWaterfall: opening + billed - recognized = closing per row (tol 0.01)."""
+>       wb  = load_workbook()
+              ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+___________ TestRevRecWorkbook.test_summary_total_recognized_revenue ___________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e1651c0>
+
+    def test_summary_total_recognized_revenue(self):
+        """Summary B2 must match oracle total recognized revenue (tol 0.01)."""
+>       wb    = load_workbook()
+                ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+______________ TestRevRecWorkbook.test_summary_close_status_enum _______________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e165520>
+
+    def test_summary_close_status_enum(self):
+        """Summary C2 must be exactly one of Open, Closed, Held and match oracle truth."""
+>       wb    = load_workbook()
+                ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+__________________ TestRevRecWorkbook.test_pause_applied_set ___________________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff972b0770>
+
+    def test_pause_applied_set(self):
+        """Set of subscription_ids with pause_applied=True must match oracle truth exactly."""
+>       wb    = load_workbook()
+                ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:340: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+____________________ TestRevRecWorkbook.test_exceptions_set ____________________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff972bfc20>
+
+    def test_exceptions_set(self):
+        """Set of subscription_ids in Exceptions sheet must match oracle truth exactly."""
+>       wb    = load_workbook()
+                ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+_________ TestRevRecWorkbook.test_waterfall_recognized_by_product_line _________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e1648c0>
+
+    def test_waterfall_recognized_by_product_line(self):
+        """DeferredWaterfall recognized_in_period must match oracle per product line (tol 0.05)."""
+>       wb    = load_workbook()
+                ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:382: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+_________ TestRevRecWorkbook.test_amendments_sheet_shape_and_overlaps __________
+
+self = <test_outputs.TestRevRecWorkbook object at 0xffff7e34d040>
+
+    def test_amendments_sheet_shape_and_overlaps(self):
+        """Amendments sheet: header row, row count = amendments.csv, and overlaps_pause set
+        matches oracle clash-amendment set."""
+>       wb = load_workbook()
+             ^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:417: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_workbook():
+>       assert WORKBOOK.exists(), f"Missing required output: {WORKBOOK}"
+E       AssertionError: Missing required output: /root/revrec_close_november.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/revrec_close_november.xlsx').exists
+
+/tests/test_outputs.py:232: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_pause_applied_set
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_exceptions_set - As...
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line
+FAILED ../tests/test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps
+============================== 10 failed in 0.73s ==============================

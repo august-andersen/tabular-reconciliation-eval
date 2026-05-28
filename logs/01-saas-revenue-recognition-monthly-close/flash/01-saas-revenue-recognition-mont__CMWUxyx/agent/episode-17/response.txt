@@ -1,0 +1,17 @@
+{
+  "analysis": "Wait, let's look at this!
+For SUB-00108:
+AMD-0037 on 2024-11-03: old_arr = 59115.37, new_arr = 37606.39
+AMD-0028 on 2024-11-20: old_arr = 59115.37, new_arr = 37242.27
+Wait! Why are both old_arr values 59115.37?
+Ah! This means that each amendment has old_arr representing the starting ARR of the subscription before ANY amendment in this period, or does it?
+Let's look at the subscription table to see the ARR of these subscriptions.
+Let's see if the initial ARR in subscriptions.csv matches old_arr or what.",
+  "plan": "Write a python script to check the initial ARR in subscriptions.csv for these subscriptions.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > check_arr.py\nimport pandas as pd\nsub = pd.read_csv('/root/data/subscriptions.csv')\nids = ['SUB-00108', 'SUB-00157', 'SUB-00374', 'SUB-00366']\nprint(sub[sub['subscription_id'].isin(ids)])\nEOF\npython3 check_arr.py\n",
+      "duration": 1.0
+    }
+  ]
+}

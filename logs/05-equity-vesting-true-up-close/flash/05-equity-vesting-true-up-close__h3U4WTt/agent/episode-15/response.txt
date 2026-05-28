@@ -1,0 +1,10 @@
+{
+  "analysis": "Some employees have multiple grants. Now let's carefully design the vesting and termination logic in Python.",
+  "plan": "Let's list all details of the vesting logic. For each grant, we can compute the vesting month by month from `vesting_start` up to `2026-03-31` (end of Q1 2026). Let's trace how many shares vest in each month. Then we will adjust for terminations.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > test6.py\nimport pandas as pd\nimport numpy as np\nfrom datetime import datetime\n\ngrants = pd.read_csv('data/grant_agreements.csv')\nschedules = pd.read_csv('data/vesting_schedules.csv')\n\n# Join grants and schedules\ndf = pd.merge(grants, schedules, on='grant_id')\n\nprint(df.head(2))\nEOF\npython3 test6.py\n",
+      "duration": 0.5
+    }
+  ]
+}

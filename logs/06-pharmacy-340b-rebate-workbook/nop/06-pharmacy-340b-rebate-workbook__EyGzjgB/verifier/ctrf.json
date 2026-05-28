@@ -1,0 +1,92 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 0,
+            "failed": 6,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779941014.781959,
+            "stop": 1779941015.1796947
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_required_sheets_and_order",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007138330000060478,
+                "start": 1779941015.1030984,
+                "stop": 1779941015.1220026,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff7f3d8ad0>\n\n    def test_required_sheets_and_order(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:83: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists\n\n/tests/test_outputs.py:14: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_claim_eligibility_headers",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000487415999998575,
+                "start": 1779941015.1222312,
+                "stop": 1779941015.1262205,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff7f2b4290>\n\n    def test_claim_eligibility_headers(self):\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:92: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists\n\n/tests/test_outputs.py:14: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_eligible_claim_set",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.011613917000005358,
+                "start": 1779941015.126393,
+                "stop": 1779941015.141638,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff7f296150>\n\n    def test_eligible_claim_set(self):\n        truth = _truth()\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:106: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists\n\n/tests/test_outputs.py:14: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_carve_out_exception_set_and_count",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00910000000000366,
+                "start": 1779941015.1418352,
+                "stop": 1779941015.1544309,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff7f48a0c0>\n\n    def test_carve_out_exception_set_and_count(self):\n        truth = _truth()\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:124: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists\n\n/tests/test_outputs.py:14: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_top_volume_ndc_rebate",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.008915832999988993,
+                "start": 1779941015.1546485,
+                "stop": 1779941015.16691,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff7f489a00>\n\n    def test_top_volume_ndc_rebate(self):\n        truth = _truth()\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:145: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists\n\n/tests/test_outputs.py:14: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_summary_sum_rebate",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.008474790999997595,
+                "start": 1779941015.167119,
+                "stop": 1779941015.1796346,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff7f2ae720>\n\n    def test_summary_sum_rebate(self):\n        truth = _truth()\n>       wb = load_output()\n             ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:164: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_output():\n>       assert OUTPUT_FILE.exists(), f\"Missing required output: {OUTPUT_FILE}\"\nE       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists\n\n/tests/test_outputs.py:14: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

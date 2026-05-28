@@ -1,0 +1,48 @@
+{
+  "analysis": "Great. The events are:
+- 6 terminations: E-0707, E-1153, E-0462, E-0408, E-0849, E-0906.
+- 7 LOAs: E-0426, E-0620, E-0958, E-0545, E-0692, E-0300, E-0548.
+- 1 milestone acceleration: E-0594.
+
+Let's read the task requirements for terminations, LOAs, and milestone accelerations very carefully:
+- \"For event handling: terminations forfeit any unvested balance as of the termination date and zero out the terminated employee's vesting-this-quarter. The forfeiture sheet lists each terminated employee's grants with the unvested share count being forfeited. Leaves of absence and milestone accelerations go on the 409A register for legal but do not change vesting math for this close; the register mirrors the event log one-for-one.\""
+- \"For the cap-table delta sheet: roll up net shares vested this quarter by employee_id, post-forfeiture. Only include employees with a positive net delta. This is what gets compared against the prior quarter's cap table to confirm share counts moved correctly.\""
+
+Wait! Does \"the register mirrors the event log one-for-one\" mean that *all* events from the event log (including terminations?) or only LOAs and milestone accelerations?
+Let's re-read:
+\"Leaves of absence and milestone accelerations go on the 409A register for legal but do not change vesting math for this close; the register mirrors the event log one-for-one.\"
+Let's check the columns of `409A Event Register` on the template file:
+`409A Event Register,event_id|employee_id|event_type|event_date`
+Wait, does it say \"the register mirrors the event log one-for-one\"? Yes! \"the register mirrors the event log one-for-one\" means all rows of event_log.csv should be copied to the 409A Event Register! Let's check: are there any differences between the headers of `event_log.csv` and the columns of `409A Event Register`?
+`event_log.csv` headers: `event_id,employee_id,event_type,event_date`
+`409A Event Register` columns: `event_id|employee_id|event_type|event_date`
+They are identical! So indeed, `409A Event Register` mirrors the event log one-for-one, but we should sort it by natural key. The natural key is probably `event_id` or maybe `event_id` is sufficient. Wait, \"sheets sorted by natural key\". For `409A Event Register`, `event_id` is the natural key. For `Vesting Detail`, `grant_id` is the natural key. For `Forfeiture Roster`, `grant_id` is probably the natural key. For `Cap Table Delta`, `employee_id` is the natural key. For `RSU Withholding`, `grant_id` is the natural key. Let's make sure!
+
+Wait, let's understand the vesting calculation. Let's read carefully:
+\"For the per-grant vesting work: apply each grant's vesting parameters per its schedule to figure out shares vested during the quarter, honoring the cliff (no shares credited before the cliff date; on the cliff date the full pre-cliff accrual credits in one lump). After the cliff, vesting continues straight-line per the schedule. Cap each grant at its total shares_granted.\"
+Let's see what a \"month\" means, and how we count vested shares.
+Vesting starts on `vesting_start`.
+Wait, is vesting calculated on a monthly boundary, or daily, or what?
+Let's look at the parameters:
+- `vesting_start` (e.g. 2025-02-01)
+- `cliff_months` (e.g. 12)
+- `vesting_rate` (e.g. 2.7778)
+- `rate_basis` (e.g. monthly_pct)
+
+Let's read the interpretation column of `vesting_basis_codes.csv`:
+- `monthly_pct`: \"Stored as percent value (e.g., 2.0833 means 2.0833 percent of shares_granted per month).\"
+- `annual_pct_bps`: \"Stored as basis points per year (e.g., 2500 means 25.00 percent of shares_granted per year). Divide by 10000 for decimal.\"
+- `shares_per_period`: \"Stored as an absolute share count vesting each month. No percent conversion.\""
+
+Let's understand how many months have elapsed between `vesting_start` and any given date (specifically, `2025-12-31` (prior quarter end) and `2026-03-31` (current quarter end), or the termination date for terminated employees).
+Wait, does vesting happen monthly on the same day of the month as `vesting_start`?
+Let's check if the dates of `vesting_start` are always first of the month. Let's inspect unique days of `vesting_start`.
+Let's write a python snippet to find out.",
+  "plan": "I will run a python one-liner to check the unique day of month for vesting_start in all schedules.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; df=pd.read_csv('/root/data/vesting_schedules.csv'); print(pd.to_datetime(df['vesting_start']).dt.day.value_counts())\"\n",
+      "duration": 1.0
+    }
+  ]
+}

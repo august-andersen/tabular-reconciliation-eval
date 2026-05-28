@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# cat << 'EOF' > print_waterfall.py
+> import pandas as pd
+> df = pd.read_excel('/root/revrec_close_november.xlsx', sheet_name='DeferredWaterfall')
+> print(df.to_string())
+> print("Sum of recognized:", df['recognized_in_period'].sum())
+> print("Sum of opening:", df['opening_deferred'].sum())
+> print("Sum of billed:", df['billed_in_period'].sum())
+> print("Sum of closing:", df['closing_deferred'].sum())
+> print("Opening + Billed - Recognized:", df['opening_deferred'].sum() + df['billed_in_period'].sum() - df['recognized_in_period'].sum())
+> EOF
+root@f575f3076f3e:~# python3 print_waterfall.py
+  product_line  opening_deferred  billed_in_period  recognized_in_period  closing_deferred
+0         Core        3164491.30        1196267.17             509852.78        3850905.69
+1    Analytics        2630680.10         880980.01             436874.29        3074785.82
+2   Enterprise        3356765.54        1110846.09             596341.37        3871270.26
+3      Support        2687448.10         891421.75             460097.20        3118772.65
+Sum of recognized: 2003165.64
+Sum of opening: 11839385.040000001
+Sum of billed: 4079515.02
+Sum of closing: 13915734.42
+Opening + Billed - Recognized: 13915734.42
+root@f575f3076f3e:~#

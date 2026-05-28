@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, I didn't see the output yet. Let me wait or run again with a duration.",
+  "plan": "I will wait for the output.",
+  "commands": [
+    {
+      "keystrokes": "",
+      "duration": 1.0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "analysis": "This is looking really solid!
+Let's examine:
+- Vesting Detail rows: 380 (this is all active grants).
+- Forfeiture Roster rows: 6 (exactly the 6 terminated employee grants).
+  - Let's check the forfeited values:
+    - G-1048: shares_granted = 2000, prior_vested = 791.654, forfeited = 1208.346.
+    - G-1126: shares_granted = 20000, prior_vested = 8749.86, forfeited = 11250.14.
+    - G-1208: shares_granted = 2000, prior_vested = 833.34, forfeited = 1166.66.
+    - G-1236: shares_granted = 4000, prior_vested = 600, forfeited = 3400.
+    - G-1296: shares_granted = 12000, prior_vested = 7250, forfeited = 4750.
+    - G-1300: shares_granted = 8000, prior_vested = 7554.8, forfeited = 445.2.
+  Wait! Let's check if the formula `shares_granted - prior_vested` matches \"forfeit any unvested balance as of the termination date\".
+  Yes! Since their vesting-this-quarter is 0, the total amount that they EVER vest is `prior_vested`.
+  So the unvested balance is `shares_granted - prior_vested`. This is exactly what is forfeited.
+- Cap Table Delta rows: 277 (the employees with a positive net shares vested this quarter).
+- 409A Event Register rows: 14 (exactly matching the event log).
+- RSU Withholding rows: 140 (only the RSU grants with positive vesting this quarter).
+  - Tax sum: 147,943.887...
+
+Wait! Let's check the Summary metrics:
+- Label A1: `overall_status`
+- Value B1: `close_status_token` (HIGH if asc718_accrual_usd >= 250000 else NORMAL).
+- Label A2: `total_shares_vested`
+- Value B2: total shares vested this quarter (integer).
+- Label A3: `asc718_accrual_usd`
+- Value B3: stock-compensation accrual in USD (real number).
+  Wait, what is the stock-compensation accrual?
+  \"the ASC 718 stock-compensation accrual in USD (vested shares this quarter times grant-date fair value, summed across all grants)\"
+- Label A4: `withholding_total_usd`
+- Value B4: total withholding due in USD (real number).
+  Wait, what is the total withholding due?
+  Is it the sum of `tax_due` from the RSU Withholding sheet?
+  Yes, \"the total withholding due in USD\".
+
+Let's write a python script to compute these summary metrics and check what `asc718_accrual_usd` is, so we can determine the status token (whether it is HIGH or NORMAL).",
+  "plan": "Write and run a script to calculate and display the Summary sheet values.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' > check_summary.py\nimport pandas as pd\nfrom check_details import res_df, rsu_sheet\n\nfv = pd.read_csv('data/grant_date_fair_value.csv')\nmerged = pd.merge(res_df, fv, on='grant_id')\nmerged['accrual'] = merged['shares_vested_this_quarter'] * merged['fv_per_share']\n\nasc718_accrual_usd = merged['accrual'].sum()\ntotal_shares_vested = int(round(res_df['shares_vested_this_quarter'].sum()))\nwithholding_total_usd = rsu_sheet['tax_due'].sum()\n\nstatus_token = 'HIGH' if asc718_accrual_usd >= 250000.0 else 'NORMAL'\n\nprint(\"overall_status:\", status_token)\nprint(\"total_shares_vested:\", total_shares_vested)\nprint(\"asc718_accrual_usd:\", asc718_accrual_usd)\nprint(\"withholding_total_usd:\", withholding_total_usd)\nEOF\npython3 check_summary.py\n",
+      "duration": 1.0
+    }
+  ]
+}

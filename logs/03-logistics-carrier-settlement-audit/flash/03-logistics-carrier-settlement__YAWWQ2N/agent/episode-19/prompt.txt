@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@d0d1a4eac83d:~# ls -lh /root/carrier_settlement_audit.xlsx
+-rw-r--r-- 1 root root 38K May 28 03:12 /root/carrier_settlement_audit.xlsx
+root@d0d1a4eac83d:~#

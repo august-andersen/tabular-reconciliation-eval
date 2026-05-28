@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> df = pd.read_excel('/root/rebate_reconciliation.xlsx', sheet_name='Wholesaler Reconciliation')
+> print(df)
+> "
+                                   metric       value
+0                  Total Claims Processed     1100.00
+1                    Eligible Claim Count      819.00
+2  Count of Duplicate-Discount Exceptions       20.00
+3          Distinct NDCs Earning a Rebate       18.00
+4                    Total Rebate Dollars  5896588.98
+root@66b764a95aae:~#

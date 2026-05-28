@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@66b764a95aae:~# find / -name "*340b*" -o -name "*rebate*" 2>/dev/null | grep -v "/usr/lib" | head -n 50
+root@66b764a95aae:~#

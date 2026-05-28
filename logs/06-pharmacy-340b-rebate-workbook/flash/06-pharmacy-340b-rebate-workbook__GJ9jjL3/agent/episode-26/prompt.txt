@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import openpyxl
+> wb = openpyxl.load_workbook('/root/rebate_reconciliation.xlsx')
+> ws = wb['Wholesaler Reconciliation']
+> for row in ws.iter_rows(values_only=False):
+>     print([cell.value for cell in row], [type(cell.value) for cell in row])
+> "
+['metric', 'value'] [<class 'str'>, <class 'str'>]
+['Total Claims Processed', 1100] [<class 'str'>, <class 'int'>]
+['Eligible Claim Count', 819] [<class 'str'>, <class 'int'>]
+['Count of Duplicate-Discount Exceptions', 20] [<class 'str'>, <class 'int'>]
+['Distinct NDCs Earning a Rebate', 18] [<class 'str'>, <class 'int'>]
+['Total Rebate Dollars', 5896588.98] [<class 'str'>, <class 'float'>]
+root@66b764a95aae:~#

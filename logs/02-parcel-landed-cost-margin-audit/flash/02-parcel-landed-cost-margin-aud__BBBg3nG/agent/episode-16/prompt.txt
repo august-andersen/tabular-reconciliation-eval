@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_values.py
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> print("AU parcels:")
+> print(parcels[parcels['destination_country']=='AU']['declared_value_usd'].describe())
+> print("JP parcels:")
+> print(parcels[parcels['destination_country']=='JP']['declared_value_usd'].describe())
+> EOF
+root@cb66690a1767:~# python3 /tmp/inspect_values.py
+

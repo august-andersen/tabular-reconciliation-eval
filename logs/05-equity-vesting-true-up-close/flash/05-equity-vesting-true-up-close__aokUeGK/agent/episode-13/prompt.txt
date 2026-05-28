@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# find /root/data -type f
+/root/data/grant_date_fair_value.csv
+/root/data/grant_agreements.csv
+/root/data/vesting_schedules.csv
+/root/data/reference/vesting_basis_codes.csv
+/root/data/reference/equity_close_template.csv
+/root/data/event_log.csv
+/root/data/withholding_assumptions.csv
+root@1c05363d17f7:~#

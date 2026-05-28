@@ -1,0 +1,14 @@
+New Terminal Output:
+
+dtype: int64
+root@c8486129ebdd:~# python3 -c "import pandas as pd; subs=pd.read_csv('/root/data/subscriptions.csv'); print(subs[subs.subscription_id.isin(['SUB-00108', 'SUB-
+00157', 'SUB-00303', 'SUB-00347', 'SUB-00366', 'SUB-00374', 'SUB-00380'])])"
+    subscription_id customer_id       arr product_line billing_frequency contract_start  status  pause_date resume_date
+107       SUB-00108   CUST-0139  59115.37         Core           monthly     2024-07-01  active         NaN         NaN
+156       SUB-00157   CUST-0196  29687.82    Analytics         quarterly     2024-02-01  active         NaN         NaN
+302       SUB-00303   CUST-0034  73834.70         Core         quarterly     2024-09-01  paused  2024-11-15  2024-11-22
+346       SUB-00347   CUST-0084  81344.79   Enterprise         quarterly     2024-10-01  paused  2024-11-16  2024-11-19
+365       SUB-00366   CUST-0147  48055.87    Analytics            annual     2024-02-01  active         NaN         NaN
+373       SUB-00374   CUST-0051  78396.51   Enterprise           monthly     2024-05-01  active         NaN         NaN
+379       SUB-00380   CUST-0019  84501.95    Analytics         quarterly     2024-07-01  paused  2024-11-18  2024-11-23
+root@c8486129ebdd:~#

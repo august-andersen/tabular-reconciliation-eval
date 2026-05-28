@@ -1,0 +1,41 @@
+New Terminal Output:
+root@96bb2ef8b6cf:~# ls -la /root/data
+total 108
+drwxr-xr-x 3 root root  4096 May 28 03:05 .
+drwx------ 1 root root  4096 May 28 04:04 ..
+-rw-r--r-- 1 root root 79258 May 28 03:05 dispensing_claims.csv
+-rw-r--r-- 1 root root  7856 May 28 03:05 eligible_patient_register.csv
+-rw-r--r-- 1 root root  1004 May 28 03:05 medicaid_carve_out_list.csv
+drwxr-xr-x 2 root root  4096 May 28 03:05 reference
+-rw-r--r-- 1 root root   773 May 28 03:05 wholesaler_invoices.csv
+root@96bb2ef8b6cf:~#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

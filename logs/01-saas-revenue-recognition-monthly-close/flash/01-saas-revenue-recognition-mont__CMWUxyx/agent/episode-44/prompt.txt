@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@f575f3076f3e:~# rm -f inspect_amendments.py inspect_data.py inspect_overlap.py inspect_pause.py inspect_multi_amend.py inspect_multi_details.py check_arr.p
+y inspect_sub366.py check_sub366_billing.py sim_rec.py inspect_def_bill.py test_rollforward.py inspect_events.py sim_revrec.py test_amend_overlap.py create_shee
+ts.py verify_sheets.py print_waterfall.py
+root@f575f3076f3e:~#

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid \escape: line 6 column 4883 (char 5217) | Content preview: '{\n  "analysis": "Apologies for the JSON issues. I will keep my analysis brief and avoid double-neste'...
+
+Please fix these issues and provide a proper JSON response.

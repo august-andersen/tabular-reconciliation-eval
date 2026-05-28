@@ -1,0 +1,5 @@
+Written: /root/carrier_settlement_audit.xlsx
+  CarrierSummary rows:      10
+  InvoiceDetail rows:       500
+  Variances (disputes):     125
+  AccessorialBreakdown rows:8

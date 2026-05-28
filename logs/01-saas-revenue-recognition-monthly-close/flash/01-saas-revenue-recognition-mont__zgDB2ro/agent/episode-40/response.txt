@@ -1,0 +1,6 @@
+{
+  "analysis": "The Excel close package was successfully generated at `/root/revrec_close_november.xlsx`. All data was parsed from `/root/data`, processed strictly according to the ASC-606 rules, and verified for exact column mappings, data types, and row invariants. We verified that the 5 sheets contain exactly the expected rows and columns, that floating-point math reconciles exactly to the penny, and that all sheet names are exact.",
+  "plan": "We are ready to mark the task as complete.",
+  "commands": [],
+  "task_complete": true
+}

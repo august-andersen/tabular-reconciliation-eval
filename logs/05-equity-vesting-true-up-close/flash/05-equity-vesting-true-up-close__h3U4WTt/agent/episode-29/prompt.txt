@@ -1,0 +1,81 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > check_details.py
+> import pandas as pd
+> import numpy as np
+> from generate_all import df, term_employee_ids
+> prior_date = pd.Timestamp('2025-12-31')
+> end_date = pd.Timestamp('2026-03-31')
+> from generate_all import calculate_vesting
+> results = []
+> for idx, row in df.iterrows():
+>     gid = row['grant_id']
+>     emp_id = row['employee_id']
+>     basis = row['rate_basis']
+>     granted = row['shares_granted']
+>     prior_vested = calculate_vesting(row, prior_date)
+>     if emp_id in term_employee_ids:
+>         vested_this_quarter = 0.0
+>         cumulative_vested = prior_vested
+>         shares_forfeited = granted - prior_vested
+>     else:
+>         end_vested = calculate_vesting(row, end_date)
+>         vested_this_quarter = end_vested - prior_vested
+>         cumulative_vested = end_vested
+>         shares_forfeited = 0.0
+>     results.append({
+>         'grant_id': gid,
+>         'employee_id': emp_id,
+>         'rate_basis': basis,
+>         'shares_vested_this_quarter': vested_this_quarter,
+>         'cumulative_vested': cumulative_vested,
+>         'shares_forfeited': shares_forfeited,
+>         'grant_type': row['grant_type'],
+>         'jurisdiction': row['jurisdiction']
+>     })
+> res_df = pd.DataFrame(results)
+> vesting_detail = res_df[['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']].sort_values('grant_id')
+> print('Vesting Detail rows:', len(vesting_detail))
+> events = pd.read_csv('data/event_log.csv')
+> term_events = events[events['event_type'] == 'termination']
+> forfeiture = pd.merge(res_df[res_df['shares_forfeited'] > 0], term_events, on='employee_id')
+> forfeiture = forfeiture[['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']].sort_values('grant_id')
+> print('Forfeiture Roster rows:', len(forfeiture))
+> print(forfeiture)
+> cap_table = res_df.groupby('employee_id')['shares_vested_this_quarter'].sum().reset_index()
+> cap_table.rename(columns={'shares_vested_this_quarter': 'net_shares_vested_this_quarter'}, inplace=True)
+> cap_table = cap_table[cap_table['net_shares_vested_this_quarter'] > 0].sort_values('employee_id')
+> print('Cap Table Delta rows:', len(cap_table))
+> register = events[['event_id', 'employee_id', 'event_type', 'event_date']].sort_values('event_id')
+> print('409A Event Register rows:', len(register))
+> fv = pd.read_csv('data/grant_date_fair_value.csv')
+> withholding = pd.read_csv('data/withholding_assumptions.csv')
+> rsu = res_df[(res_df['grant_type'] == 'RSU') & (res_df['shares_vested_this_quarter'] > 0)].copy()
+> rsu = pd.merge(rsu, fv, on='grant_id')
+> rsu = pd.merge(rsu, withholding, on='jurisdiction')
+> rsu['shares_vested'] = rsu['shares_vested_this_quarter']
+> rsu['taxable_amount'] = rsu['shares_vested'] * rsu['fv_per_share']
+> rsu['tax_due'] = rsu['taxable_amount'] * (rsu['supplemental_rate'] + rsu['social_rate'])
+> rsu_sheet = rsu[['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']].sort_values('grant_id')
+> print('RSU Withholding rows:', len(rsu_sheet))
+> print('RSU Withholding tax sum:', rsu_sheet['tax_due'].sum())
+> EOF
+root@71679224fdc5:~# python3 check_details.py
+Total rows: 380
+Vested this quarter (sum): 210187.23066666664
+Cumulative vested (sum): 2017611.9253333332
+Forfeited (sum): 22220.346000000005
+Vesting Detail rows: 380
+Forfeiture Roster rows: 6
+  grant_id employee_id   event_type  event_date  shares_forfeited
+0   G-1048      E-0849  termination  2026-01-19          1208.346
+1   G-1126      E-0707  termination  2026-01-22         11250.140
+2   G-1208      E-0462  termination  2026-03-16          1166.660
+3   G-1236      E-1153  termination  2026-02-23          3400.000
+4   G-1296      E-0408  termination  2026-01-19          4750.000
+5   G-1300      E-0906  termination  2026-03-23           445.200
+Cap Table Delta rows: 277
+409A Event Register rows: 14
+RSU Withholding rows: 140
+RSU Withholding tax sum: 147943.8870232987
+root@71679224fdc5:~#

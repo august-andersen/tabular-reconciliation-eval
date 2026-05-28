@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# cat /root/data/event_log.csv
+event_id,employee_id,event_type,event_date
+EV-2000,E-0707,termination,2026-01-22
+EV-2001,E-1153,termination,2026-02-23
+EV-2002,E-0426,loa_start,2026-02-22
+EV-2003,E-0620,loa_start,2026-03-08
+EV-2004,E-0462,termination,2026-03-16
+EV-2005,E-0958,loa_start,2026-01-19
+EV-2006,E-0545,loa_start,2026-02-08
+EV-2007,E-0692,loa_start,2026-03-12
+EV-2008,E-0408,termination,2026-01-19
+EV-2009,E-0849,termination,2026-01-19
+EV-2010,E-0594,milestone_acceleration,2026-01-12
+EV-2011,E-0906,termination,2026-03-23
+EV-2012,E-0300,loa_start,2026-03-24
+EV-2013,E-0548,loa_start,2026-01-24
+root@9f4ff8d4b796:~# cat /root/data/withholding_assumptions.csv
+jurisdiction,supplemental_rate,social_rate
+CA,0.1023,0.0765
+NY,0.109,0.0765
+WA,0.0,0.0765
+TX,0.0,0.0765
+MA,0.05,0.0765
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; print(pd.read_csv('/root/data/vesting_schedules.csv')['rate_basis'].value_counts())"
+rate_basis
+monthly_pct          230
+annual_pct_bps       114
+shares_per_period     36
+Name: count, dtype: int64
+root@9f4ff8d4b796:~#

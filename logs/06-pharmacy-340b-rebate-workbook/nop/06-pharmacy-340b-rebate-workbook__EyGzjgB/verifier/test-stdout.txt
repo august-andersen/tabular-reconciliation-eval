@@ -1,0 +1,173 @@
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 2.3 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 21.8 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 24.2 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 6 items
+
+../tests/test_outputs.py::TestRebateWorkbook::test_required_sheets_and_order FAILED [ 16%]
+../tests/test_outputs.py::TestRebateWorkbook::test_claim_eligibility_headers FAILED [ 33%]
+../tests/test_outputs.py::TestRebateWorkbook::test_eligible_claim_set FAILED [ 50%]
+../tests/test_outputs.py::TestRebateWorkbook::test_carve_out_exception_set_and_count FAILED [ 66%]
+../tests/test_outputs.py::TestRebateWorkbook::test_top_volume_ndc_rebate FAILED [ 83%]
+../tests/test_outputs.py::TestRebateWorkbook::test_summary_sum_rebate FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ TestRebateWorkbook.test_required_sheets_and_order _______________
+
+self = <test_outputs.TestRebateWorkbook object at 0xffff7f3d8ad0>
+
+    def test_required_sheets_and_order(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists
+
+/tests/test_outputs.py:14: AssertionError
+______________ TestRebateWorkbook.test_claim_eligibility_headers _______________
+
+self = <test_outputs.TestRebateWorkbook object at 0xffff7f2b4290>
+
+    def test_claim_eligibility_headers(self):
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists
+
+/tests/test_outputs.py:14: AssertionError
+__________________ TestRebateWorkbook.test_eligible_claim_set __________________
+
+self = <test_outputs.TestRebateWorkbook object at 0xffff7f296150>
+
+    def test_eligible_claim_set(self):
+        truth = _truth()
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists
+
+/tests/test_outputs.py:14: AssertionError
+__________ TestRebateWorkbook.test_carve_out_exception_set_and_count ___________
+
+self = <test_outputs.TestRebateWorkbook object at 0xffff7f48a0c0>
+
+    def test_carve_out_exception_set_and_count(self):
+        truth = _truth()
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists
+
+/tests/test_outputs.py:14: AssertionError
+________________ TestRebateWorkbook.test_top_volume_ndc_rebate _________________
+
+self = <test_outputs.TestRebateWorkbook object at 0xffff7f489a00>
+
+    def test_top_volume_ndc_rebate(self):
+        truth = _truth()
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists
+
+/tests/test_outputs.py:14: AssertionError
+__________________ TestRebateWorkbook.test_summary_sum_rebate __________________
+
+self = <test_outputs.TestRebateWorkbook object at 0xffff7f2ae720>
+
+    def test_summary_sum_rebate(self):
+        truth = _truth()
+>       wb = load_output()
+             ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_output():
+>       assert OUTPUT_FILE.exists(), f"Missing required output: {OUTPUT_FILE}"
+E       AssertionError: Missing required output: /root/rebate_reconciliation.xlsx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/rebate_reconciliation.xlsx').exists
+
+/tests/test_outputs.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::TestRebateWorkbook::test_required_sheets_and_order
+FAILED ../tests/test_outputs.py::TestRebateWorkbook::test_claim_eligibility_headers
+FAILED ../tests/test_outputs.py::TestRebateWorkbook::test_eligible_claim_set
+FAILED ../tests/test_outputs.py::TestRebateWorkbook::test_carve_out_exception_set_and_count
+FAILED ../tests/test_outputs.py::TestRebateWorkbook::test_top_volume_ndc_rebate
+FAILED ../tests/test_outputs.py::TestRebateWorkbook::test_summary_sum_rebate
+============================== 6 failed in 0.40s ===============================

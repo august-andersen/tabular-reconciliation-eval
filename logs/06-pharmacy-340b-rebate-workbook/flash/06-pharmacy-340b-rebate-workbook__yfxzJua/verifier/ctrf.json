@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779941209.0522811,
+            "stop": 1779941209.6694133
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_required_sheets_and_order",
+                "status": "passed",
+                "duration": 0.042763583000066774,
+                "start": 1779941209.351195,
+                "stop": 1779941209.3943436,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_claim_eligibility_headers",
+                "status": "passed",
+                "duration": 0.04242525099999739,
+                "start": 1779941209.3945773,
+                "stop": 1779941209.4372761,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_eligible_claim_set",
+                "status": "passed",
+                "duration": 0.06909525100002156,
+                "start": 1779941209.437479,
+                "stop": 1779941209.506926,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_carve_out_exception_set_and_count",
+                "status": "passed",
+                "duration": 0.04908112500004336,
+                "start": 1779941209.507164,
+                "stop": 1779941209.5565453,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_top_volume_ndc_rebate",
+                "status": "passed",
+                "duration": 0.04882704199997079,
+                "start": 1779941209.5567415,
+                "stop": 1779941209.6058474,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestRebateWorkbook::test_summary_sum_rebate",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.048663207999993574,
+                "start": 1779941209.606039,
+                "stop": 1779941209.669352,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestRebateWorkbook object at 0xffff80a6f8f0>\n\n    def test_summary_sum_rebate(self):\n        truth = _truth()\n        wb = load_output()\n        layout = _layout()\n        ws = wb[layout.iloc[3][\"sheet_name\"]]\n        rows = {}\n        for row in ws.iter_rows(min_row=2, values_only=True):\n            if row[0] is None:\n                continue\n            rows[str(row[0]).strip()] = row[1]\n>       assert \"sum_rebate_usd\" in rows, (\n            f\"Summary missing sum_rebate_usd row; found rows: {list(rows.keys())}\"\n        )\nE       AssertionError: Summary missing sum_rebate_usd row; found rows: ['total claims processed', 'eligible claim count', 'count of duplicate-discount exceptions', 'distinct NDCs that earned a rebate', 'total rebate dollars across all NDCs']\nE       assert 'sum_rebate_usd' in {'count of duplicate-discount exceptions': 20, 'distinct NDCs that earned a rebate': 18, 'eligible claim count': 819, 'total claims processed': 1100, ...}\n\n/tests/test_outputs.py:172: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 61 (char 62) | Content preview: '{\n  "analysis": "This is great. The ARR is correctly selected:\n- On Nov 1 and 2, it is 59115.37.\n- F'...
+
+Please fix these issues and provide a proper JSON response.

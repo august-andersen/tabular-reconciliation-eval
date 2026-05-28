@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@619b2352883f:~# cat data/accessorials.csv
+accessorial_code,description,charge,rounding_method
+AC-01,Residential Delivery,4.255,bankers
+AC-02,Lift Gate Service,7.835,bankers
+AC-03,Inside Delivery,12.145,bankers
+AC-04,Signature Required,3.565,bankers
+AC-05,Saturday Delivery,9.875,bankers
+AC-06,Oversize Handling,6.225,bankers
+AC-07,Hazmat Fee,15.495,bankers
+AC-08,Address Correction,8.505,bankers
+root@619b2352883f:~# cat data/fuel_schedule.csv
+service_code,factor_pct
+GROUND,8.5
+EXPRESS,12.0
+FREIGHT,6.75
+LTL,7.25
+OVERNIGHT,15.0
+root@619b2352883f:~# cat data/carriers.csv
+carrier_id,carrier_name
+C001,Apex Freight
+C002,BlueLine Logistics
+C003,Cascade Carriers
+C004,Delta Transport
+C005,Eagle Express
+C006,FastLane Shipping
+C007,Global Moves
+C008,Harbor Freight Lines
+C009,Interstate Cargo
+C010,Jetway Distribution
+root@619b2352883f:~#

@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@cb66690a1767:~# python3 /tmp/inspect_parcels.py
+destination_country
+JP    127
+US    123
+CA    120
+AU    119
+DE    109
+GB    102
+Name: count, dtype: int64
+root@cb66690a1767:~#
+root@cb66690a1767:~#

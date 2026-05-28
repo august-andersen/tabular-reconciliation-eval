@@ -1,0 +1,44 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "
+> import openpyxl
+> wb = openpyxl.load_workbook('/root/equity_close_workbook.xlsx')
+> print('Sheets:', wb.sheetnames)
+> for name in wb.sheetnames:
+>     ws = wb[name]
+>     print(f'Sheet {name}: max_row={ws.max_row}, max_column={ws.max_column}')
+>     for r in range(1, min(5, ws.max_row+1)):
+>         print([ws.cell(row=r, column=c).value for c in range(1, ws.max_column+1)])
+> "
+Sheets: ['Vesting Detail', 'Forfeiture Roster', 'Cap Table Delta', '409A Event Register', 'RSU Withholding', 'Summary']
+Sheet Vesting Detail: max_row=381, max_column=5
+['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']
+['G-1000', 'E-0854', 'monthly_pct', 1444.456, 1444.456]
+['G-1001', 'E-0892', 'monthly_pct', 124.998, 1666.64]
+['G-1002', 'E-0717', 'monthly_pct', 1249.98, 18333.04]
+Sheet Forfeiture Roster: max_row=7, max_column=5
+['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']
+['G-1048', 'E-0849', 'termination', '2026-01-19', 1166.68]
+['G-1126', 'E-0707', 'termination', '2026-01-22', 10833.48]
+['G-1208', 'E-0462', 'termination', '2026-03-16', 999.992]
+Sheet Cap Table Delta: max_row=228, max_column=2
+['employee_id', 'net_shares_vested_this_quarter']
+['E-0201', 200.0039999999999]
+['E-0206', 749.9879999999994]
+['E-0211', 1733.368]
+Sheet 409A Event Register: max_row=15, max_column=4
+['event_id', 'employee_id', 'event_type', 'event_date']
+['EV-2000', 'E-0707', 'termination', '2026-01-22']
+['EV-2001', 'E-1153', 'termination', '2026-02-23']
+['EV-2002', 'E-0426', 'loa_start', '2026-02-22']
+Sheet RSU Withholding: max_row=109, max_column=7
+['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']
+['G-1005', 'E-1067', 'WA', 749.9879999999994, 4.81, 3607.442279999997, 275.9693344199997]
+['G-1009', 'E-0414', 'MA', 124.998, 18.33, 2291.213340000001, 289.8384875100001]
+['G-1018', 'E-0645', 'NY', 499.9920000000002, 21.69, 10844.82648000001, 2011.715312040001]
+Sheet Summary: max_row=4, max_column=2
+['overall_status', 'HIGH']
+['total_shares_vested', 212777]
+['asc718_accrual_usd', 2712177.8405]
+['withholding_total_usd', 169934.665976232]
+root@1c05363d17f7:~#

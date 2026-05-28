@@ -1,0 +1,118 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/generate_reconciliation.py
+k with exact sheets and ordering
+wb > import pandas as pd
+> import openpyxl
+> from openpyxl.utils.dataframe import dataframe_to_rows
+>
+> # 1. Load the data
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+(wb, sheet2_>
+> # Convert date columns to datetime objects
+> claims['dispense_date_dt'] = pd.to_datetime(claims['dispense_date'])
+> register['eligibility_start_date_dt'] = pd.to_datetime(register['eligibility_start_date'])
+> register['eligibility_end_date_dt'] = pd.to_datetime(register['eligibility_end_date'])
+>
+> # 2. Compute eligibility status for each claim
+> # Merge claims with the patient register
+> merged = claims.merge(register, on='patient_id', how='left')
+> carve_out_ids = set(carve_out['carve_out_program_id'])
+>
+> def get_status(row):
+>     if row['payer_program_id'] in carve_out_ids:
+>         return 'carve_out_excluded'
+>     if pd.notnull(row['eligibility_start_date_dt']):
+>         if row['dispense_date_dt'] >= row['eligibility_start_date_dt'] and row['dispense_date_dt'] <= row['eligibility_end_date_dt']:
+>             return 'eligible'
+>     return 'ineligible_patient'
+>
+> merged['eligibility_status'] = merged.apply(get_status, axis=1)
+>
+> # 3. Calculate rebates
+> invoices_dict = invoices.set_index('ndc').to_dict('index')
+>
+> def calc_rebate(row):
+>     if row['eligibility_status'] != 'eligible':
+>         return 0.0
+>     ndc = row['ndc']
+>     qty = row['dispensed_qty']
+>     if ndc in invoices_dict:
+>         wac = invoices_dict[ndc]['wac_price_usd']
+>         ceil = invoices_dict[ndc]['ceiling_price_usd']
+>         return (wac - ceil) * qty
+>     return 0.0
+>
+> merged['rebate'] = merged.apply(calc_rebate, axis=1)
+>
+> # 4. Sheet 1: Claim Eligibility
+> # claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status
+> sheet1_df = merged[['claim_id', 'dispense_date', 'ndc', 'patient_id', 'payer_program_id', 'eligibility_status']].copy()
+>
+> # 5. Sheet 2: NDC Rebate Detail
+> # ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd
+> ndc_rebates = []
+> for ndc in sorted(invoices['ndc'].unique()):
+>     ndc_claims = merged[(merged['ndc'] == ndc) & (merged['eligibility_status'] == 'eligible')]
+>     ndc_claims_count = len(ndc_claims)
+>     ndc_qty = int(ndc_claims['dispensed_qty'].sum()) if ndc_claims_count > 0 else 0
+>     ndc_rebate_sum = ndc_claims['rebate'].sum() if ndc_claims_count > 0 else 0.0
+>     ndc_rebates.append({
+>         'ndc': ndc,
+>         'eligible_claim_count': int(ndc_claims_count),
+>         'total_dispensed_qty': int(ndc_qty),
+>         'total_rebate_usd': float(round(ndc_rebate_sum, 2))
+>     })
+> sheet2_df = pd.DataFrame(ndc_rebates)
+>
+> # 6. Sheet 3: Duplicate Discount Exceptions
+> # claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name
+> # Only claims whose payer_program_id matches carve_out_program_id
+> exceptions_raw = merged[merged['eligibility_status'] == 'carve_out_excluded'].copy()
+> exceptions_df = exceptions_raw.merge(carve_out, left_on='payer_program_id', right_on='carve_out_program_id', how='left')
+> sheet3_df = exceptions_df[['claim_id', 'patient_id', 'payer_program_id', 'carve_out_program_id', 'plan_name']].copy()
+>
+> # 7. Sheet 4: Wholesaler Reconciliation
+> # metric,value
+> # Let's write the exact metrics
+> total_claims = int(len(merged))
+> eligible_claims = int(len(merged[merged['eligibility_status'] == 'eligible']))
+> exceptions_count = int(len(sheet3_df))
+> earned_rebate_ndcs = int(sheet2_df[sheet2_df['total_rebate_usd'] > 0]['ndc'].nunique())
+> total_rebate_dollars = float(round(sheet2_df['total_rebate_usd'].sum(), 2))
+>
+> metrics_data = [
+>     {"metric": "total claims processed", "value": total_claims},
+>     {"metric": "eligible claim count", "value": eligible_claims},
+>     {"metric": "count of duplicate-discount exceptions", "value": exceptions_count},
+>     {"metric": "distinct NDCs that earned a rebate", "value": earned_rebate_ndcs},
+>     {"metric": "total rebate dollars across all NDCs", "value": total_rebate_dollars}
+> ]
+> sheet4_df = pd.DataFrame(metrics_data)
+>
+> # 8. Create the Excel Workbook with exact sheets and ordering
+> wb = openpyxl.Workbook()
+>
+> # Remove default active sheet
+> def_sheet = wb.active
+> wb.remove(def_sheet)
+>
+> def add_sheet_to_workbook(wb, df, sheet_name):
+>     ws = wb.create_sheet(title=sheet_name)
+>     for r in dataframe_to_rows(df, index=False, header=True):
+>         ws.append(r)
+>
+> add_sheet_to_workbook(wb, sheet1_df, 'Claim Eligibility')
+> add_sheet_to_workbook(wb, sheet2_df, 'NDC Rebate Detail')
+> add_sheet_to_workbook(wb, sheet3_df, 'Duplicate Discount Exceptions')
+> add_sheet_to_workbook(wb, sheet4_df, 'Wholesaler Reconciliation')
+>
+> wb.save('/root/rebate_reconciliation.xlsx')
+> print("Workbook created successfully!")
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/generate_reconciliation.py
+Workbook created successfully!
+root@96bb2ef8b6cf:~#

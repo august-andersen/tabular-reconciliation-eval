@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@71679224fdc5:~# rm -f test.py test2.py test3.py test4.py test5.py test6.py test7.py test8.py test9.py check_details.py check_summary.py fix_script.py verif
+y_excel.py
+root@71679224fdc5:~# ls -la /root
+total 108
+drwx------ 1 root root  4096 May 28 04:09 .
+drwxr-xr-x 1 root root  4096 May 28 04:04 ..
+drwxr-xr-x 3 root root  4096 May 28 03:05 .agents
+-rw-r--r-- 1 root root  3106 Apr 22  2024 .bashrc
+drwxr-xr-x 3 root root  4096 May 27 16:31 .cache
+drwxr-xr-x 3 root root  4096 May 28 03:05 .claude
+drwxr-xr-x 3 root root  4096 May 28 03:05 .codex
+drwxr-xr-x 3 root root  4096 May 28 04:04 .config
+drwxr-xr-x 3 root root  4096 May 28 03:05 .factory
+drwxr-xr-x 3 root root  4096 May 28 03:05 .gemini
+drwxr-xr-x 3 root root  4096 May 28 03:05 .github
+drwxr-xr-x 3 root root  4096 May 28 03:05 .goose
+drwxr-xr-x 3 root root  4096 May 28 03:05 .opencode
+-rw-r--r-- 1 root root   161 Apr 22  2024 .profile
+drwxr-xr-x 2 root root  4096 May 28 04:07 __pycache__
+-rw-r--r-- 1 root root  5209 May 28 04:08 create_workbook.py
+drwxr-xr-x 3 root root  4096 May 28 03:05 data
+-rw-r--r-- 1 root root 32026 May 28 04:08 equity_close_workbook.xlsx
+-rw-r--r-- 1 root root  2898 May 28 04:07 generate_all.py
+root@71679224fdc5:~#

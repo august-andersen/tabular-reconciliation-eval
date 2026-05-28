@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import openpyxl; wb = openpyxl.load_workbook('/root/equity_close_workbook.xlsx'); [print('Sheet:', s, '\n  Row 2:', [c.value fo
+r c in wb[s][2]], '\n  Types:', [type(c.value).__name__ for c in wb[s][2]]) for s in wb.sheetnames]"
+Sheet: Vesting Detail
+  Row 2: ['G-1000', 'E-0854', 'monthly_pct', 1444.456, 1444.456]
+  Types: ['str', 'str', 'str', 'float', 'float']
+Sheet: Forfeiture Roster
+  Row 2: ['G-1048', 'E-0849', 'termination', '2026-01-19', 1208.346]
+  Types: ['str', 'str', 'str', 'str', 'float']
+Sheet: Cap Table Delta
+  Row 2: ['E-0201', 200.0039999999999]
+  Types: ['str', 'float']
+Sheet: 409A Event Register
+  Row 2: ['EV-2000', 'E-0707', 'termination', '2026-01-22']
+  Types: ['str', 'str', 'str', 'str']
+Sheet: RSU Withholding
+  Row 2: ['G-1005', 'E-1067', 'WA', 749.9879999999994, 4.81, 3607.442279999997, 275.9693344199997]
+  Types: ['str', 'str', 'str', 'float', 'float', 'float', 'float']
+Sheet: Summary
+  Row 2: ['total_shares_vested', 210187]
+  Types: ['str', 'int']
+root@9f4ff8d4b796:~#

@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; events = pd.read_csv('/root/data/event_log.csv'); terms = events[events['event_type'] == 'termination']; p
+rint(terms)"
+   event_id employee_id   event_type  event_date
+0   EV-2000      E-0707  termination  2026-01-22
+1   EV-2001      E-1153  termination  2026-02-23
+4   EV-2004      E-0462  termination  2026-03-16
+8   EV-2008      E-0408  termination  2026-01-19
+9   EV-2009      E-0849  termination  2026-01-19
+11  EV-2011      E-0906  termination  2026-03-23
+root@9f4ff8d4b796:~#

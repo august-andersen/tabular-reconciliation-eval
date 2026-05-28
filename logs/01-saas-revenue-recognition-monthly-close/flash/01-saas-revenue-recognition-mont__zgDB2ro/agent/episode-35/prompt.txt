@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@c8486129ebdd:~# python3 /root/test_waterfall.py
+
+
+  product_line  opening_deferred  billed_in_period  recognized_in_period  closing_deferred
+0    Analytics        2630680.10         880980.01             436874.29        3074785.82
+1         Core        3164491.30        1196267.17             509852.78        3850905.69
+2   Enterprise        3356765.54        1110846.09             596341.37        3871270.26
+3      Support        2687448.10         891421.75             460097.20        3118772.65
+Reconciles exactly?: False
+root@c8486129ebdd:~#
+root@c8486129ebdd:~#
+root@c8486129ebdd:~#

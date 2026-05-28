@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@f5eb24cbe8aa:~# python3 -c "import pandas as pd; fx = pd.read_csv('/root/data/fx_rates.csv'); print(fx['currency_code'].value_counts())"
+currency_code
+GBP    30
+EUR    30
+CAD    30
+Name: count, dtype: int64
+root@f5eb24cbe8aa:~#

@@ -1,0 +1,27 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# head -n 5 /root/data/grant_agreements.csv
+grant_id,employee_id,grant_date,grant_type,shares_granted,jurisdiction
+G-1000,E-0854,2025-02-01,NSO,4000,NY
+G-1001,E-0892,2022-11-01,ISO,2000,NY
+G-1002,E-0717,2022-07-01,NSO,20000,NY
+G-1003,E-0803,2024-04-01,NSO,4000,CA
+root@1c05363d17f7:~# head -n 5 /root/data/vesting_schedules.csv
+grant_id,vesting_start,cliff_months,vesting_rate,rate_basis
+G-1000,2025-02-01,12,2.7778,monthly_pct
+G-1001,2022-11-01,12,2.0833,monthly_pct
+G-1002,2022-07-01,12,2.0833,monthly_pct
+G-1003,2024-04-01,0,2.0833,monthly_pct
+root@1c05363d17f7:~# head -n 5 /root/data/event_log.csv
+event_id,employee_id,event_type,event_date
+EV-2000,E-0707,termination,2026-01-22
+EV-2001,E-1153,termination,2026-02-23
+EV-2002,E-0426,loa_start,2026-02-22
+EV-2003,E-0620,loa_start,2026-03-08
+root@1c05363d17f7:~# head -n 5 /root/data/grant_date_fair_value.csv
+grant_id,fv_per_share
+G-1000,21.02
+G-1001,7.29
+G-1002,7.34
+G-1003,10.52
+root@1c05363d17f7:~#

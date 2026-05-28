@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 62 (char 63) | Content preview: '{\n  "analysis": "Now, let\'s understand the vesting calculation.\nFor each grant, we have:\n- `shares_g'...
+
+Please fix these issues and provide a proper JSON response.

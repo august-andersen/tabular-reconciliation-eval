@@ -1,0 +1,106 @@
+{
+    "id": "89a6a640-56e4-47c9-b6a8-18555e51fa94",
+    "task_name": "03-logistics-carrier-settlement-audit",
+    "trial_name": "03-logistics-carrier-settlement__ojRmvfL",
+    "trial_uri": "file://<repo>/logs/nop-03/03-logistics-carrier-settlement__ojRmvfL",
+    "task_id": {
+        "path": "samples/03-logistics-carrier-settlement-audit"
+    },
+    "source": null,
+    "task_checksum": "c939536dd9ffc90cc2a840978e8104710bbcf6729b1f8ac77e727f04ddbac3ca",
+    "config": {
+        "task": {
+            "path": "samples/03-logistics-carrier-settlement-audit",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "03-logistics-carrier-settlement__ojRmvfL",
+        "trials_dir": "logs/nop-03",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "24826e21-0a4d-4a36-9aee-d9801fdd5f16"
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-28T03:06:23.097333Z",
+    "finished_at": "2026-05-28T03:06:35.767063Z",
+    "environment_setup": {
+        "started_at": "2026-05-28T03:06:23.173476Z",
+        "finished_at": "2026-05-28T03:06:27.873479Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-28T03:06:27.873989Z",
+        "finished_at": "2026-05-28T03:06:27.874194Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-28T03:06:27.874878Z",
+        "finished_at": "2026-05-28T03:06:27.874959Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-28T03:06:28.430970Z",
+        "finished_at": "2026-05-28T03:06:33.610028Z"
+    },
+    "step_results": null
+}

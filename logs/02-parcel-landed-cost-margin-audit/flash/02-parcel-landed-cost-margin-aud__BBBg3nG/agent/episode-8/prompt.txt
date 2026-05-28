@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_fx.py
+> import pandas as pd
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> print('Currencies:', fx['currency_code'].unique())
+> print('Min date:', fx['rate_date'].min(), 'Max date:', fx['rate_date'].max())
+> EOF
+root@cb66690a1767:~# python3 /tmp/inspect_fx.py
+

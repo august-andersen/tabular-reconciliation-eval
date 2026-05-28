@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@66b764a95aae:~# cat /root/data/reference/output_layout_hint.csv
+sheet_order,sheet_name,header_row_sample
+1,Claim Eligibility,"claim_id,dispense_date,ndc,patient_id,payer_program_id,eligibility_status"
+2,NDC Rebate Detail,"ndc,eligible_claim_count,total_dispensed_qty,total_rebate_usd"
+3,Duplicate Discount Exceptions,"claim_id,patient_id,payer_program_id,carve_out_program_id,plan_name"
+4,Wholesaler Reconciliation,"metric,value"
+root@66b764a95aae:~#

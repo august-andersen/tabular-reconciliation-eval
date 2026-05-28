@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 6 column 3491 (char 4069) | Content preview: '{\n  "analysis": "No missing codes! All referenced codes are in the accessorials catalog.\\nLet\'s chec'...
+
+Please fix these issues and provide a proper JSON response.

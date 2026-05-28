@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@66b764a95aae:~# python3 -c "
+> import pandas as pd
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+> print('Claims unique NDCs:', claims['ndc'].nunique())
+> print('Invoices unique NDCs:', invoices['ndc'].nunique())
+> print('Claims NDCs not in invoices:', set(claims['ndc']) - set(invoices['ndc']))
+> print('Invoices NDCs not in claims:', set(invoices['ndc']) - set(claims['ndc']))
+> "
+Claims unique NDCs: 18
+Invoices unique NDCs: 18
+Claims NDCs not in invoices: set()
+Invoices NDCs not in claims: set()
+root@66b764a95aae:~#

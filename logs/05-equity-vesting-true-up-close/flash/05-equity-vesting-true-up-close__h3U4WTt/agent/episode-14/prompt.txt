@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > test5.py
+> import pandas as pd
+> import numpy as np
+>
+> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+> events = pd.read_csv('data/event_log.csv')
+>
+> # Let's see if there are any employees with multiple grants
+> print("Number of unique grants:", len(grants))
+> print("Number of unique employees in grants:", grants['employee_id'].nunique())
+> EOF
+root@71679224fdc5:~# python3 test5.py
+

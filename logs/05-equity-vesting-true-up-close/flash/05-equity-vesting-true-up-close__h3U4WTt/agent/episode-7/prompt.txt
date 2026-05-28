@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@71679224fdc5:~# cat << 'EOF' > test2.py
+> import pandas as pd
+> grants = pd.read_csv('data/grant_agreements.csv')
+> schedules = pd.read_csv('data/vesting_schedules.csv')
+> m = pd.merge(grants, schedules, on='grant_id')
+> print(m.head(10))
+> print(m['rate_basis'].value_counts())
+> EOF
+root@71679224fdc5:~# python3 test2.py
+  grant_id employee_id  grant_date grant_type  shares_granted jurisdiction vesting_start  cliff_months  vesting_rate   rate_basis
+0   G-1000      E-0854  2025-02-01        NSO            4000           NY    2025-02-01            12        2.7778  monthly_pct
+1   G-1001      E-0892  2022-11-01        ISO            2000           NY    2022-11-01            12        2.0833  monthly_pct
+2   G-1002      E-0717  2022-07-01        NSO           20000           NY    2022-07-01            12        2.0833  monthly_pct
+3   G-1003      E-0803  2024-04-01        NSO            4000           CA    2024-04-01             0        2.0833  monthly_pct
+4   G-1004      E-0359  2024-08-01        NSO            2000           MA    2024-08-01             0        2.0833  monthly_pct
+5   G-1005      E-1067  2023-11-01        RSU           12000           WA    2023-11-01            12        2.0833  monthly_pct
+6   G-1006      E-1144  2023-09-01        NSO           20000           MA    2023-09-01            12        1.6667  monthly_pct
+7   G-1007      E-0921  2025-05-01        NSO            8000           WA    2025-05-01            12        2.0833  monthly_pct
+8   G-1008      E-1087  2025-03-01        ISO            8000           MA    2025-03-01            12        2.7778  monthly_pct
+9   G-1009      E-0414  2022-03-01        RSU            2000           MA    2022-03-01            12        2.0833  monthly_pct
+rate_basis
+monthly_pct          230
+annual_pct_bps       114
+shares_per_period     36
+Name: count, dtype: int64
+root@71679224fdc5:~#

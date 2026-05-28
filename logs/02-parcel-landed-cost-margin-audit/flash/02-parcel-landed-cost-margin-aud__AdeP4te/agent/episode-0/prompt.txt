@@ -1,0 +1,147 @@
+You are an AI assistant tasked with solving command-line tasks in a Linux environment. You will be given a task description and the output from previously executed commands. Your goal is to solve the task by providing batches of shell commands.
+
+Format your response as JSON with the following structure:
+
+{
+  "analysis": "Analyze the current state based on the terminal output provided. What do you see? What has been accomplished? What still needs to be done?",
+  "plan": "Describe your plan for the next steps. What commands will you run and why? Be specific about what you expect each command to accomplish.",
+  "commands": [
+    {
+      "keystrokes": "ls -la\n",
+      "duration": 0.1
+    },
+    {
+      "keystrokes": "cd project\n",
+      "duration": 0.1
+    }
+  ],
+  "task_complete": true
+}
+
+Required fields:
+- "analysis": Your analysis of the current situation
+- "plan": Your plan for the next steps
+- "commands": Array of command objects to execute
+
+Optional fields:
+- "task_complete": Boolean indicating if the task is complete (defaults to false if not present)
+
+Command object structure:
+- "keystrokes": String containing the exact keystrokes to send to the terminal (required)
+- "duration": Number of seconds to wait for the command to complete before the next command will be executed (defaults to 1.0 if not present)
+
+IMPORTANT: The text inside "keystrokes" will be used completely verbatim as keystrokes. Write commands exactly as you want them sent to the terminal:
+- You must end every command with a newline (\n) or it will not execute.
+- For special key sequences, use tmux-style escape sequences:
+  - C-c for Ctrl+C
+  - C-d for Ctrl+D
+
+The "duration" attribute specifies the number of seconds to wait for the command to complete (default: 1.0) before the next command will be executed. On immediate tasks (e.g., cd, ls, echo, cat) set a duration of 0.1 seconds. On commands (e.g., gcc, find, rustc) set a duration of 1.0 seconds. On slow commands (e.g., make, python3 [long running script], wget [file]) set an appropriate duration as you determine necessary.
+
+It is better to set a smaller duration than a longer duration. It is always possible to wait again if the prior output has not finished, by running {"keystrokes": "", "duration": 10.0} on subsequent requests to wait longer. Never wait longer than 60 seconds; prefer to poll to see intermediate result status.
+
+Important notes:
+- Each command's keystrokes are sent exactly as written to the terminal
+- Do not include extra whitespace before or after the keystrokes unless it's part of the intended command
+- Extra text before or after the JSON will generate warnings but be tolerated
+- The JSON must be valid - use proper escaping for quotes and special characters within strings
+- Commands array can be empty if you want to wait without taking action
+
+Task Description:
+I need the landed-cost margin audit for last month's international parcel shipments. Save the
+workbook to /root/landed_cost_audit.xlsx.
+
+All input files are under /root/data:
+- parcels.csv — one row per parcel: parcel_id, shipment_date, destination_country,
+  carrier, declared_value_usd, actual_weight_kg, dim_weight_kg
+- parcel_lines.csv — one row per SKU in each parcel: line_id, parcel_id, sku,
+  quantity, unit_cost_usd, sale_price_usd
+- fx_rates.csv — daily rates: rate_date, currency_code, usd_per_unit. Currency reference for the reporting period; the parcels and config thresholds are denominated as documented in their respective columns.
+- carrier_surcharges.csv — accessorial charges: parcel_id, charge_type, amount_usd
+- landed_cost_config.csv — reference table: config_key, config_value. Keys present are
+  de_minimis thresholds keyed by destination_country (e.g. config_key=deminimis_US),
+  dim-weight divisors keyed by carrier (e.g. config_key=dimfactor_DHL), and the import
+  duty rate (config_key=duty_rate_default).
+
+The workbook needs four sheets in this order. Sheet names must match exactly.
+
+Sheet 1: ParcelLanded
+One row per parcel. Columns:
+parcel_id, shipment_date, destination_country, carrier, declared_value_usd,
+billable_weight_kg, duty_usd, surcharge_usd, total_landed_cost_usd, is_deminimis_exempt
+
+billable_weight_kg is whichever of actual_weight_kg or dim_weight_kg is greater.
+duty_usd applies the duty rate from landed_cost_config.csv to declared_value_usd,
+and is set to 0 for parcels where is_deminimis_exempt is True.
+is_deminimis_exempt is True when declared_value_usd is below the destination country's
+de-minimis threshold from landed_cost_config.csv, otherwise False.
+surcharge_usd is the sum of all carrier_surcharges rows for that parcel.
+total_landed_cost_usd = declared_value_usd + duty_usd + surcharge_usd.
+
+Sheet 2: SKUMargin
+One row per parcel-line. Columns:
+line_id, parcel_id, sku, quantity, unit_cost_usd, sale_price_usd,
+allocated_landed_cost_usd, net_margin_usd, margin_pct
+
+Allocate each parcel's total_landed_cost_usd to its lines in proportion to each line's
+share of that parcel's total unit_cost_usd * quantity.
+net_margin_usd = (sale_price_usd - unit_cost_usd) * quantity - allocated_landed_cost_usd.
+margin_pct = net_margin_usd / (sale_price_usd * quantity).
+
+Sheet 3: DeMinimisExempt
+One row per exempt parcel. Columns:
+parcel_id, destination_country, declared_value_usd, deminimis_threshold_usd
+
+Sheet 4: Summary
+A key-value table. Columns: metric, value. Rows in this order:
+total_parcels, total_sku_lines, exempt_parcel_count, total_duty_usd,
+total_surcharge_usd, total_landed_cost_usd, total_net_margin_usd, overall_margin_pct
+
+overall_margin_pct = total_net_margin_usd / sum of (sale_price_usd * quantity) across all lines.
+
+All monetary and percentage values must be stored as real numbers, not text.
+
+
+Current terminal state:
+Current Terminal Screen:
+root@f5eb24cbe8aa:~#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

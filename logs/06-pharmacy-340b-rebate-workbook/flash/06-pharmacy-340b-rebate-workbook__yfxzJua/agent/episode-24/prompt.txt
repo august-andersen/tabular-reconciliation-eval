@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# find / -name "*reconciliation*" -o -name "*rebate*" 2>/dev/null | grep -v '/root/data' | grep -v '/root/process' | grep -v '/root/calculate
+' | grep -v '/root/reconcile' || true
+root@96bb2ef8b6cf:~#

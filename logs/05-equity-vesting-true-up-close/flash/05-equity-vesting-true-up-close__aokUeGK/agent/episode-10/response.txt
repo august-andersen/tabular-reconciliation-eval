@@ -1,0 +1,83 @@
+{
+  "analysis": "All vesting start dates are on the 1st day of the month! That simplifies things immensely!
+Wait, let's understand:
+If vesting start dates are always on the 1st of the month, then vesting happens monthly on the 1st of each month.
+Wait, let's verify if that is indeed how vesting is computed.
+Let's see: on any date (like quarter end, or termination date), how many months have vested?
+Let's think. If `vesting_start` is `2025-02-01`, when does the first vest happen?
+If `cliff_months` is 12, then the cliff date is 12 months after `vesting_start`, which would be `2026-02-01`.
+On `2026-02-01`, the cliff is met.
+Wait, before `2026-02-01` (i.e. up to `2026-01-31`), 0 shares are vested.
+On `2026-02-01`, 12 months of vesting accrue in a lump sum.
+Wait, does vesting accrue monthly on the 1st of each month starting from `vesting_start`?
+Let's trace:
+For a grant with `vesting_start` = `2025-02-01` and `cliff_months` = 12:
+- On `2025-02-01`, is there any vesting? No, usually vesting starts on `vesting_start`, and the first month of vesting is completed 1 month later, which is `2025-03-01`.
+Wait! Let's check:
+Is the first vest on `vesting_start` + 1 month, or does it start vesting on `vesting_start`?
+Usually, vesting is for service completed. So if a grant has `vesting_start` of `2025-02-01`, then 1 month of service is completed on `2025-03-01`, and so on.
+If there is a 12-month cliff, then the cliff is completed on `2026-02-01`.
+On `2026-02-01`, 12 months of vesting credit in one lump sum.
+Let's check if there are other rules. Let's look at the wording:
+\"apply each grant's vesting parameters per its schedule to figure out shares vested during the quarter, honoring the cliff (no shares credited before the cliff date; on the cliff date the full pre-cliff accrual credits in one lump). After the cliff, vesting continues straight-line per the schedule. Cap each grant at its total shares_granted. The cumulative column on the vesting detail sheet is the running total of shares vested from vesting start through quarter end, not just this quarter.\""
+
+Let's read how monthly vesting is computed.
+Is it based on completed months?
+Let's say we are evaluating cumulative vested shares as of `2026-03-31` (which is the current quarter end).
+How many months have completed between `vesting_start` and `2026-03-31`?
+Wait! Let's think:
+If `vesting_start` is `2025-02-01`, then as of `2026-03-31`:
+Is it 13 months? Or 14 months?
+Let's count:
+- 1 month completed: `2025-03-01`
+- 2 months completed: `2025-04-01`
+- ...
+- 11 months completed: `2026-01-01`
+- 12 months completed: `2026-02-01`
+- 13 months completed: `2026-03-01`
+Is another month completed on `2026-04-01`?
+Yes, so as of `2026-03-31`, 13 full months of service have been completed!
+Wait, is vesting based on completed calendar months? Or is it based on the number of vesting dates that have passed?
+If vesting dates are the 1st of each month:
+The vesting dates that have passed are:
+`2025-03-01`, `2025-04-01`, ..., `2026-02-01`, `2026-03-01`.
+This is exactly 13 vesting dates!
+So as of `2026-03-31`, 13 months have vested.
+Let's verify this carefully.
+Wait! What about the prior quarter end, `2025-12-31`?
+As of `2025-12-31`, the vesting dates that have passed are:
+`2025-03-01`, `2025-04-01`, ..., `2025-12-01`.
+This is 10 vesting dates.
+But wait, for `G-1000`, the cliff is 12 months, and cliff date is `2026-02-01`.
+Since `2025-12-31` is before the cliff date, the cumulative vested shares as of `2025-12-31` would be 0!
+And as of `2026-03-31` (which is after the cliff date `2026-02-01`), the cumulative vested shares would be 13 months' worth of vesting!
+So, during Q1 2026, the shares vested this quarter would be the cumulative vested as of `2026-03-31` minus cumulative vested as of `2025-12-31` (which is 0).
+Wait, is this correct? Yes! \"on the cliff date the full pre-cliff accrual credits in one lump. After the cliff, vesting continues straight-line per the schedule. Cap each grant at its total shares_granted. The cumulative column on the vesting detail sheet is the running total of shares vested from vesting start through quarter end, not just this quarter.\""
+
+Let's double-check the calculations for each basis code:
+1. `monthly_pct`:
+   - "Stored as percent value (e.g., 2.0833 means 2.0833 percent of shares_granted per month)."
+   - Wait, `2.0833` is `2.0833 / 100`? Yes, percent value means divide by 100 to get the decimal portion of shares granted. Let's see: `2.0833%` per month. Over 48 months, `48 * 2.0833 = 99.9984%`. That is standard 4-year monthly vesting with a 1-year cliff!
+   - So the vested fraction per month is `vesting_rate / 100.0`.
+   - Vested shares per month = `shares_granted * (vesting_rate / 100.0)`.
+   Wait! Is it calculated as:
+   `cumulative_vested = shares_granted * (vesting_rate / 100.0) * months` or is it `shares_granted * vesting_rate / 100.0 * months`?
+   Let's check if there are any floating-point/rounding rules.
+   \"formatting notes since the downstream checker is strict: numeric cells as real numbers (not strings)\"
+   Wait, is `cumulative_vested` rounded or kept as a float?
+   Let's see: \"overall_status token in B1. The materiality threshold for the status token is documented in the template file.\"
+   And \"total shares vested this quarter (integer)\".
+   Wait, does it say \"total shares vested this quarter (integer)\" for the Summary sheet, but the other sheets should have real numbers?
+   Let's read: \"formatting notes since the downstream checker is strict: numeric cells as real numbers (not strings); dates as ISO 8601; one row per grant on the vesting detail; one row per terminated grant on the forfeiture sheet; one row per employee on the cap-table delta; sheets sorted by natural key.\"
+   So we should keep them as float or do we round them?
+   Usually, shares are fractional, but let's check if there are any rules about rounding of individual grant vesting.
+   Let's see if there are standard rounding rules, or if we keep them as precise floats.
+   Wait, let's write a python script to check the details of `vesting_basis_codes.csv` and the other files, and let's find if there are any clues in `/root/` or other directories, maybe some other files exist, or we can check the template more closely.",
+  "plan": "I will list the parent directory and check if there are other files in `/root` that could give us a hint, like hidden files or readme.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /root\n",
+      "duration": 0.5
+    }
+  ]
+}

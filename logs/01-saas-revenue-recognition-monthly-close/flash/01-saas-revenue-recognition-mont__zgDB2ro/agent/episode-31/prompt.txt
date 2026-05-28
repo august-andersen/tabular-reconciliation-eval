@@ -1,0 +1,11 @@
+New Terminal Output:
+
+Found 8 Held subscriptions: ['SUB-00017', 'SUB-00045', 'SUB-00058', 'SUB-00141', 'SUB-00303', 'SUB-00347', 'SUB-00378', 'SUB-00380']
+Summary statistics of columns:
+opening_deferred_balance    11839385.04
+billed_in_period             4079515.02
+recognized_revenue           2003165.64
+closing_deferred            13915734.42
+dtype: float64
+root@c8486129ebdd:~#
+root@c8486129ebdd:~#

@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import pandas as pd; ga = pd.read_csv('/root/data/grant_agreements.csv'); print(ga[ga['grant_type'] == 'RSU'].head(10))"
+   grant_id employee_id  grant_date grant_type  shares_granted jurisdiction
+5    G-1005      E-1067  2023-11-01        RSU           12000           WA
+9    G-1009      E-0414  2022-03-01        RSU            2000           MA
+18   G-1018      E-0645  2024-11-01        RSU            8000           NY
+20   G-1020      E-0582  2024-11-01        RSU           20000           CA
+32   G-1032      E-0485  2023-04-01        RSU           12000           WA
+33   G-1033      E-0867  2022-11-01        RSU            4000           TX
+34   G-1034      E-0692  2024-08-01        RSU            4000           TX
+35   G-1035      E-0599  2024-05-01        RSU            8000           TX
+39   G-1039      E-0390  2025-05-01        RSU            4000           MA
+41   G-1041      E-0797  2022-09-01        RSU            4000           WA
+root@9f4ff8d4b796:~#

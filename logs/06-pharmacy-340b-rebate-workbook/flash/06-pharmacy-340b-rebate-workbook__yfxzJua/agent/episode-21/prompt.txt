@@ -1,0 +1,86 @@
+New Terminal Output:
+
+root@96bb2ef8b6cf:~# cat << 'EOF' > /root/calculate_metrics.py
+> import pandas as pd
+> import numpy as np
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> claims['dispense_date_dt'] = pd.to_datetime(claims['dispense_date'])
+> register['eligibility_start_date_dt'] = pd.to_datetime(register['eligibility_start_date'])
+> register['eligibility_end_date_dt'] = pd.to_datetime(register['eligibility_end_date'])
+>
+> # Merge register
+> merged = claims.merge(register, on='patient_id', how='left')
+> carve_out_ids = set(carve_out['carve_out_program_id'])
+>
+> def get_status(row):
+>     if row['payer_program_id'] in carve_out_ids:
+>         return 'carve_out_excluded'
+>     if pd.notnull(row['eligibility_start_date_dt']):
+>         if row['dispense_date_dt'] >= row['eligibility_start_date_dt'] and row['dispense_date_dt'] <= row['eligibility_end_date_dt']:
+>             return 'eligible'
+>     return 'ineligible_patient'
+>
+> merged['eligibility_status'] = merged.apply(get_status, axis=1)
+>
+> # Join with invoices to get WAC and ceiling
+> invoices_dict = invoices.set_index('ndc').to_dict('index')
+>
+> def calc_rebate(row):
+>     if row['eligibility_status'] != 'eligible':
+>         return 0.0
+>     ndc = row['ndc']
+>     qty = row['dispensed_qty']
+>     if ndc in invoices_dict:
+>         wac = invoices_dict[ndc]['wac_price_usd']
+>         ceil = invoices_dict[ndc]['ceiling_price_usd']
+>         return (wac - ceil) * qty
+>     return 0.0
+>
+> merged['rebate'] = merged.apply(calc_rebate, axis=1)
+>
+> # Total claims processed
+> total_claims = len(merged)
+> # Eligible claims
+> eligible_claims = len(merged[merged['eligibility_status'] == 'eligible'])
+> # Exceptions
+> exceptions = len(merged[merged['eligibility_status'] == 'carve_out_excluded'])
+>
+> # Rebate roll-up per NDC for eligible claims
+> ndc_groups = merged[merged['eligibility_status'] == 'eligible'].groupby('ndc')
+> ndc_rebates = []
+> for ndc in sorted(invoices['ndc'].unique()):
+>     # In NDC Rebate Detail sheet, columns are:
+>     # ndc, eligible_claim_count, total_dispensed_qty, total_rebate_usd
+>     ndc_claims = merged[(merged['ndc'] == ndc) & (merged['eligibility_status'] == 'eligible')]
+>     ndc_claims_count = len(ndc_claims)
+>     ndc_qty = ndc_claims['dispensed_qty'].sum() if ndc_claims_count > 0 else 0
+>     ndc_rebate_sum = ndc_claims['rebate'].sum() if ndc_claims_count > 0 else 0.0
+>     ndc_rebates.append({
+>         'ndc': ndc,
+>         'eligible_claim_count': ndc_claims_count,
+>         'total_dispensed_qty': ndc_qty,
+>         'total_rebate_usd': round(ndc_rebate_sum, 2)
+>     })
+>
+> ndc_rebates_df = pd.DataFrame(ndc_rebates)
+>
+> # NDCs that earned a rebate (rebate > 0)
+> earned_rebate_ndcs = ndc_rebates_df[ndc_rebates_df['total_rebate_usd'] > 0]['ndc'].nunique()
+> total_rebate_dollars = round(ndc_rebates_df['total_rebate_usd'].sum(), 2)
+>
+> print("Total claims:", total_claims)
+> print("Eligible claims:", eligible_claims)
+> print("Exceptions:", exceptions)
+> print("NDCs that earned a rebate:", earned_rebate_ndcs)
+> print("Total rebate dollars:", total_rebate_dollars)
+> print("Sample NDC Rebates:")
+> print(ndc_rebates_df)
+>
+> EOF
+root@96bb2ef8b6cf:~# python3 /root/calculate_metrics.py
+

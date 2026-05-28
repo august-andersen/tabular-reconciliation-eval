@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/inspect_all.py
+> import pandas as pd
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> print(config)
+> EOF
+root@cb66690a1767:~# python3 /tmp/inspect_all.py
+           config_key  config_value
+0        deminimis_US        800.00
+1        deminimis_GB        135.00
+2        deminimis_DE        150.00
+3        deminimis_CA         20.00
+4        deminimis_AU       1000.00
+5        deminimis_JP      10000.00
+6       dimfactor_DHL       5000.00
+7     dimfactor_FedEx       5000.00
+8       dimfactor_UPS       6000.00
+9    dimfactor_PostNL       4000.00
+10  duty_rate_default          0.08
+root@cb66690a1767:~#

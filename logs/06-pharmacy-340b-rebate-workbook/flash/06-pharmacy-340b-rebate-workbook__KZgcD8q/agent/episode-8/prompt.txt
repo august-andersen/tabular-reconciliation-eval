@@ -1,0 +1,44 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/test_logic.py
+> import pandas as pd
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+>
+> carve_out_ids = set(carve_out['carve_out_program_id'])
+>
+> # Create a dictionary for quick lookup of patient register
+> register_dict = {}
+> for idx, row in register.iterrows():
+>     register_dict[row['patient_id']] = (row['eligibility_start_date'], row['eligibility_end_date'])
+>
+> status_list = []
+> for idx, row in claims.iterrows():
+>     payer = row['payer_program_id']
+>     patient = row['patient_id']
+>     date = row['dispense_date']
+>
+>     if payer in carve_out_ids:
+>         status_list.append('carve_out_excluded')
+>     else:
+>         if patient in register_dict:
+>             start, end = register_dict[patient]
+>             if start <= date <= end:
+>                 status_list.append('eligible')
+>             else:
+>                 status_list.append('ineligible_patient')
+>         else:
+>             status_list.append('ineligible_patient')
+>
+> claims['eligibility_status'] = status_list
+> print(claims['eligibility_status'].value_counts())
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/test_logic.py
+eligibility_status
+eligible              819
+ineligible_patient    261
+carve_out_excluded     20
+Name: count, dtype: int64
+

@@ -1,0 +1,23 @@
+New Terminal Output:
+
+B1 type in openpyxl: <class 'float'>
+root@619b2352883f:~# cat << 'EOF' > test_round.py
+> import decimal
+> def round_bankers(val):
+>     d = decimal.Decimal(str(val))
+>     return float(d.quantize(decimal.Decimal('0.01'), rounding=decimal.ROUND_HALF_EVEN))
+>
+> charges = [4.255, 7.835, 12.145, 3.565, 9.875, 6.225, 15.495, 8.505]
+> for c in charges:
+>     print(f'{c} -> {round_bankers(c)}')
+> EOF
+root@619b2352883f:~# python3 test_round.py
+4.255 -> 4.26
+7.835 -> 7.84
+12.145 -> 12.14
+3.565 -> 3.56
+9.875 -> 9.88
+6.225 -> 6.22
+15.495 -> 15.5
+8.505 -> 8.5
+root@619b2352883f:~#

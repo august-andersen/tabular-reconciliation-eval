@@ -1,0 +1,10 @@
+{
+  "analysis": "I will make sure not to use actual newline control characters in the JSON text fields.",
+  "plan": "Print the actual rows of the terminated employee grants to check their parameters.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"from test7 import df; print(df[df['grant_id'].isin(['G-1048', 'G-1126', 'G-1208', 'G-1236', 'G-1296', 'G-1300'])])\"\n",
+      "duration": 0.5
+    }
+  ]
+}

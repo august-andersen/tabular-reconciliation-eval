@@ -1,0 +1,13 @@
+Previous response had warnings:
+WARNINGS: - Command 1 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+
+New Terminal Output:
+
+ls -la /opt
+
+^C
+root@96bb2ef8b6cf:~# ls -la /opt
+total 8
+drwxr-xr-x 2 root root 4096 Apr 10 02:23 .
+drwxr-xr-x 1 root root 4096 May 28 04:04 ..
+root@96bb2ef8b6cf:~#

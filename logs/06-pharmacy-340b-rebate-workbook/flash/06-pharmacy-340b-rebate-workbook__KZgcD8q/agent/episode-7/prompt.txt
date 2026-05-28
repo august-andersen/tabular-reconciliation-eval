@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@d91c1d8b6b96:~# cat << 'EOF' > /tmp/process_rebates.py
+> import pandas as pd
+> import numpy as np
+>
+> claims = pd.read_csv('/root/data/dispensing_claims.csv')
+> register = pd.read_csv('/root/data/eligible_patient_register.csv')
+> carve_out = pd.read_csv('/root/data/medicaid_carve_out_list.csv')
+> invoices = pd.read_csv('/root/data/wholesaler_invoices.csv')
+>
+> # Join claims with patient register on patient_id
+> # Join with carve_out on payer_program_id
+>
+> # Let's see if we have overlapping keys
+> print("Carve out program IDs:", carve_out['carve_out_program_id'].tolist())
+>
+> EOF
+root@d91c1d8b6b96:~# python3 /tmp/process_rebates.py
+Carve out program IDs: ['MED-MC-200', 'MED-MC-201', 'MED-MC-202', 'MED-MC-203', 'MED-MC-204', 'MED-MC-205']
+root@d91c1d8b6b96:~#

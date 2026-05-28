@@ -1,0 +1,117 @@
+New Terminal Output:
+
+root@1aa3286d6b36:~# cat << 'EOF' > /tmp/run_calculations.py
+> import pandas as pd
+> import numpy as np
+>
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> lines = pd.read_csv('/root/data/parcel_lines.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> surcharges = pd.read_csv('/root/data/carrier_surcharges.csv')
+> fx_rates = pd.read_csv('/root/data/fx_rates.csv')
+>
+> # Map thresholds
+> thresholds = {}
+> for idx, row in config.iterrows():
+>     key = row['config_key']
+>     val = row['config_value']
+>     if key.startswith('deminimis_'):
+>         country = key.split('_')[1]
+>         thresholds[country] = float(val)
+>
+> duty_rate = float(config.loc[config['config_key'] == 'duty_rate_default', 'config_value'].values[0])
+>
+> # FX Dictionary
+> country_to_currency = {
+>     'US': 'USD',
+>     'GB': 'GBP',
+>     'DE': 'EUR',
+>     'CA': 'CAD',
+>     'AU': 'AUD',
+>     'JP': 'JPY'
+> }
+> fx_dict = {}
+> for idx, row in fx_rates.iterrows():
+>     fx_dict[(row['rate_date'], row['currency_code'])] = float(row['usd_per_unit'])
+>
+> def get_threshold_usd(row):
+>     country = row['destination_country']
+>     date = row['shipment_date']
+>     local_thresh = thresholds.get(country, 0.0)
+>     currency = country_to_currency.get(country)
+>     if currency == 'USD':
+>         return local_thresh
+>     elif (date, currency) in fx_dict:
+>         return local_thresh * fx_dict[(date, currency)]
+>     else:
+>         return local_thresh
+>
+> # Calculations
+> parcels['billable_weight_kg'] = np.maximum(parcels['actual_weight_kg'], parcels['dim_weight_kg'])
+> parcels['deminimis_threshold_usd'] = parcels.apply(get_threshold_usd, axis=1)
+> parcels['is_deminimis_exempt'] = parcels['declared_value_usd'] < parcels['deminimis_threshold_usd']
+> parcels['duty_usd'] = np.where(parcels['is_deminimis_exempt'], 0.0, parcels['declared_value_usd'] * duty_rate)
+>
+> surcharge_sum = surcharges.groupby('parcel_id')['amount_usd'].sum()
+> parcels['surcharge_usd'] = parcels['parcel_id'].map(surcharge_sum).fillna(0.0)
+> parcels['total_landed_cost_usd'] = parcels['declared_value_usd'] + parcels['duty_usd'] + parcels['surcharge_usd']
+>
+> # Line allocation
+> lines['line_value'] = lines['quantity'] * lines['unit_cost_usd']
+> parcel_total_val = lines.groupby('parcel_id')['line_value'].sum().reset_index(name='parcel_total_value')
+> lines = lines.merge(parcel_total_val, on='parcel_id', how='left')
+> lines = lines.merge(parcels[['parcel_id', 'total_landed_cost_usd']], on='parcel_id', how='left')
+>
+> # Handle division by zero if any parcel has 0 total line value
+> num_lines = lines.groupby('parcel_id')['line_id'].transform('count')
+> lines['allocated_landed_cost_usd'] = np.where(
+>     lines['parcel_total_value'] == 0,
+>     lines['total_landed_cost_usd'] / num_lines,
+>     lines['total_landed_cost_usd'] * (lines['line_value'] / lines['parcel_total_value'])
+> )
+>
+> lines['net_margin_usd'] = (lines['sale_price_usd'] - lines['unit_cost_usd']) * lines['quantity'] - lines['allocated_landed_cost_usd']
+> lines['margin_pct'] = np.where(
+>     lines['sale_price_usd'] * lines['quantity'] == 0,
+>     0.0,
+>     lines['net_margin_usd'] / (lines['sale_price_usd'] * lines['quantity'])
+> )
+>
+> # Summary metrics
+> total_parcels = len(parcels)
+> total_sku_lines = len(lines)
+> exempt_parcel_count = parcels['is_deminimis_exempt'].sum()
+> total_duty_usd = parcels['duty_usd'].sum()
+> total_surcharge_usd = parcels['surcharge_usd'].sum()
+> total_landed_cost_usd = parcels['total_landed_cost_usd'].sum()
+> total_net_margin_usd = lines['net_margin_usd'].sum()
+> sum_sale_value = (lines['sale_price_usd'] * lines['quantity']).sum()
+> overall_margin_pct = total_net_margin_usd / sum_sale_value if sum_sale_value != 0 else 0.0
+>
+> print("Summary Metrics:")
+> print("total_parcels:", total_parcels)
+> print("total_sku_lines:", total_sku_lines)
+> print("exempt_parcel_count:", exempt_parcel_count)
+> print("total_duty_usd:", total_duty_usd)
+> print("total_surcharge_usd:", total_surcharge_usd)
+> print("total_landed_cost_usd:", total_landed_cost_usd)
+> print("total_net_margin_usd:", total_net_margin_usd)
+> print("overall_margin_pct:", overall_margin_pct)
+>
+> # check for any NaNs or Infinities
+> print("Any NaNs in parcels:", parcels.isna().sum().sum())
+> print("Any NaNs in lines:", lines.isna().sum().sum())
+> EOF
+root@1aa3286d6b36:~# python3 /tmp/run_calculations.py
+Summary Metrics:
+total_parcels: 700
+total_sku_lines: 2120
+exempt_parcel_count: 330
+total_duty_usd: 21325.5232
+total_surcharge_usd: 8327.439999999999
+total_landed_cost_usd: 453823.42319999996
+total_net_margin_usd: 556781.2968
+overall_margin_pct: 0.3189997230602087
+Any NaNs in parcels: 0
+Any NaNs in lines: 0
+root@1aa3286d6b36:~#

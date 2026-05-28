@@ -1,0 +1,31 @@
+New Terminal Output:
+
+root@cb66690a1767:~# cat << 'EOF' > /tmp/test_exemptions.py
+> import pandas as pd
+> parcels = pd.read_csv('/root/data/parcels.csv')
+> fx = pd.read_csv('/root/data/fx_rates.csv')
+> config = pd.read_csv('/root/data/landed_cost_config.csv')
+> cfg_dict = dict(zip(config['config_key'], config['config_value']))
+> country_currency = {'US': 'USD', 'GB': 'GBP', 'DE': 'EUR', 'CA': 'CAD', 'AU': 'AUD', 'JP': 'JPY'}
+> fx_lookup = {}
+> for idx, row in fx.iterrows():
+>     fx_lookup[(row['rate_date'], row['currency_code'])] = row['usd_per_unit']
+> exempt_counts = {}
+> for idx, row in parcels.iterrows():
+>     cty = row['destination_country']
+>     val = row['declared_value_usd']
+>     date = row['shipment_date']
+>     key = f"deminimis_{cty}"
+>     threshold_local = cfg_dict[key]
+>     curr = country_currency[cty]
+>     if curr in ['GBP', 'EUR', 'CAD']:
+>         rate = fx_lookup[(date, curr)]
+>         threshold_usd = threshold_local * rate
+>     else:
+>         threshold_usd = threshold_local
+>     is_exempt = val < threshold_usd
+>     exempt_counts[cty] = exempt_counts.get(cty, 0) + int(is_exempt)
+> print("Exempt counts:", exempt_counts)
+> EOF
+root@cb66690a1767:~# python3 /tmp/test_exemptions.py
+

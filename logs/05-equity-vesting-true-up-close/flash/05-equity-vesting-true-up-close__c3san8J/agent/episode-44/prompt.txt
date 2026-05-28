@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "import openpyxl; wb = openpyxl.load_workbook('/root/equity_close_workbook.xlsx'); print('Sheets:', wb.sheetnames); [print('Shee
+t:', s, '\n  Headers:', [c.value for c in wb[s][1]], '\n  Row 2:', [c.value for c in wb[s][2]]) for s in wb.sheetnames]"
+Sheets: ['Vesting Detail', 'Forfeiture Roster', 'Cap Table Delta', '409A Event Register', 'RSU Withholding', 'Summary']
+Sheet: Vesting Detail
+  Headers: ['grant_id', 'employee_id', 'rate_basis', 'shares_vested_this_quarter', 'cumulative_vested']
+  Row 2: ['G-1000', 'E-0854', 'monthly_pct', 1444.456, 1444.456]
+Sheet: Forfeiture Roster
+  Headers: ['grant_id', 'employee_id', 'event_type', 'event_date', 'shares_forfeited']
+  Row 2: ['G-1048', 'E-0849', 'termination', '2026-01-19', 1208.346]
+Sheet: Cap Table Delta
+  Headers: ['employee_id', 'net_shares_vested_this_quarter']
+  Row 2: ['E-0201', 200.0039999999999]
+Sheet: 409A Event Register
+  Headers: ['event_id', 'employee_id', 'event_type', 'event_date']
+  Row 2: ['EV-2000', 'E-0707', 'termination', '2026-01-22']
+Sheet: RSU Withholding
+  Headers: ['grant_id', 'employee_id', 'jurisdiction', 'shares_vested', 'fv_per_share', 'taxable_amount', 'tax_due']
+  Row 2: ['G-1005', 'E-1067', 'WA', 749.9879999999994, 4.81, 3607.442279999997, 275.9693344199997]
+Sheet: Summary
+  Headers: ['overall_status', 'HIGH']
+  Row 2: ['total_shares_vested', 210187]
+root@9f4ff8d4b796:~#

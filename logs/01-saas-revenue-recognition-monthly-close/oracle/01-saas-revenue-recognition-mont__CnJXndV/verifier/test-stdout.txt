@@ -1,0 +1,63 @@
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.12/dist-packages (2.2.3)
+Requirement already satisfied: openpyxl==3.1.5 in /usr/local/lib/python3.12/dist-packages (3.1.5)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas==2.2.3) (2026.2)
+Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl==3.1.5) (2.0.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas==2.2.3) (1.17.0)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.5/365.5 kB 5.9 MB/s eta 0:00:00
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 25.2 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 29.0 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.0 packaging-26.2 pluggy-1.6.0 pygments-2.20.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 10 items
+
+../tests/test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens PASSED [ 10%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order PASSED [ 20%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row PASSED [ 30%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant PASSED [ 40%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue PASSED [ 50%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum PASSED [ 60%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_pause_applied_set PASSED [ 70%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_exceptions_set PASSED [ 80%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line PASSED [ 90%]
+../tests/test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_workbook_exists_and_opens
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_sheet_names_and_order
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_rev_rec_header_row
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_invariant
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_summary_total_recognized_revenue
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_summary_close_status_enum
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_pause_applied_set
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_exceptions_set
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_waterfall_recognized_by_product_line
+PASSED ../tests/test_outputs.py::TestRevRecWorkbook::test_amendments_sheet_shape_and_overlaps
+============================== 10 passed in 0.63s ==============================

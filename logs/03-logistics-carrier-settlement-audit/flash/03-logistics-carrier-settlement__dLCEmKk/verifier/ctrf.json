@@ -1,0 +1,176 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 17,
+            "passed": 16,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779938002.3728697,
+            "stop": 1779938003.0111418
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_workbook_exists",
+                "status": "passed",
+                "duration": 0.0005357919999937621,
+                "start": 1779938002.6827288,
+                "stop": 1779938002.6835918,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_sheet_order",
+                "status": "passed",
+                "duration": 0.06877008399993656,
+                "start": 1779938002.6837955,
+                "stop": 1779938002.7529037,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_columns",
+                "status": "passed",
+                "duration": 0.005193790999953762,
+                "start": 1779938002.75314,
+                "stop": 1779938002.7586172,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_columns",
+                "status": "passed",
+                "duration": 0.026658791999977893,
+                "start": 1779938002.7588172,
+                "stop": 1779938002.7858744,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_columns",
+                "status": "passed",
+                "duration": 0.008487292000040725,
+                "start": 1779938002.7861366,
+                "stop": 1779938002.7949684,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_columns",
+                "status": "passed",
+                "duration": 0.004432999999949061,
+                "start": 1779938002.7951944,
+                "stop": 1779938002.7999036,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_invoice_ids_set",
+                "status": "passed",
+                "duration": 0.00836133399997152,
+                "start": 1779938002.8000877,
+                "stop": 1779938002.8089197,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_dispute_count",
+                "status": "passed",
+                "duration": 0.012535333000016635,
+                "start": 1779938002.8091588,
+                "stop": 1779938002.8228292,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_total_payable_per_carrier",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.008462750999967739,
+                "start": 1779938002.8242478,
+                "stop": 1779938002.8545449,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestCarrierSettlementAudit object at 0xffff98f31430>\n\n    def test_carrier_summary_total_payable_per_carrier(self):\n        \"\"\"CarrierSummary total_payable per carrier must match oracle within \u00b10.02.\"\"\"\n        df = load_sheet(\"CarrierSummary\")\n        for _, row in df.iterrows():\n            cid = str(row[\"carrier_id\"])\n            if cid not in EXPECTED_CARRIER_PAYABLE:\n                continue\n            expected = EXPECTED_CARRIER_PAYABLE[cid]\n            got = float(row[\"total_payable\"])\n>           assert abs(got - expected) <= 0.02, (\n                f\"CarrierSummary total_payable for {cid}: expected {expected}, got {got}\"\n            )\nE           AssertionError: CarrierSummary total_payable for C002: expected 97706.18, got 97706.15\nE           assert 0.029999999998835847 <= 0.02\nE            +  where 0.029999999998835847 = abs((97706.15 - 97706.18))\n\n/tests/test_outputs.py:141: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_totals",
+                "status": "passed",
+                "duration": 0.005241208999962055,
+                "start": 1779938002.8548636,
+                "stop": 1779938002.8604393,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_status_values",
+                "status": "passed",
+                "duration": 0.04954708399998253,
+                "start": 1779938002.8606656,
+                "stop": 1779938002.9106445,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_invoice_detail_sorted_by_invoice_id",
+                "status": "passed",
+                "duration": 0.03185262500005592,
+                "start": 1779938002.9109137,
+                "stop": 1779938002.94315,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_variances_sorted_by_invoice_id",
+                "status": "passed",
+                "duration": 0.007647166000026573,
+                "start": 1779938002.9434636,
+                "stop": 1779938002.951427,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_carrier_summary_sorted_by_carrier_id",
+                "status": "passed",
+                "duration": 0.004412083000090661,
+                "start": 1779938002.9516685,
+                "stop": 1779938002.956363,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_accessorial_breakdown_sorted_by_code",
+                "status": "passed",
+                "duration": 0.004850916000066263,
+                "start": 1779938002.9565778,
+                "stop": 1779938002.9617236,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_all_carriers_present_in_summary",
+                "status": "passed",
+                "duration": 0.004787208999971426,
+                "start": 1779938002.9619422,
+                "stop": 1779938002.9676487,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCarrierSettlementAudit::test_monetary_values_are_numeric",
+                "status": "passed",
+                "duration": 0.04275954100000945,
+                "start": 1779938002.9679432,
+                "stop": 1779938003.0110638,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

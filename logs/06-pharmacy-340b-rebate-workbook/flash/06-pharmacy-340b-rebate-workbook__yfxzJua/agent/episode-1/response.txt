@@ -1,0 +1,10 @@
+{
+  "analysis": "I see the files inside `/root/data`. Let's also check `/root/data/reference` using `ls -la /root/data/reference`.",
+  "plan": "Check the files in `/root/data/reference` to understand what reference layout or disposition codes exist.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /root/data/reference\n",
+      "duration": 0.5
+    }
+  ]
+}

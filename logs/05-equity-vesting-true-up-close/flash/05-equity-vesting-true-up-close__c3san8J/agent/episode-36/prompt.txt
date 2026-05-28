@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 4333 (char 4334) | Content preview: '{\n  "analysis": "Wait, let\'s look at the wording:\\n\\"terminations forfeit any unvested balance as of'...
+
+Please fix these issues and provide a proper JSON response.

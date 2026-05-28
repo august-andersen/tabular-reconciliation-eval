@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 67 (char 68) | Content preview: '{\n  "analysis": "No `.bash_history` file exists.\\nLet\'s search for "fx_rates" again. \\n\\"fx_rates.cs'...
+
+Please fix these issues and provide a proper JSON response.

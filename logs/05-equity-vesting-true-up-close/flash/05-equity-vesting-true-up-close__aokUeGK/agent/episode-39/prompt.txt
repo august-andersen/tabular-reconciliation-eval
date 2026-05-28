@@ -1,0 +1,73 @@
+New Terminal Output:
+
+root@1c05363d17f7:~# python3 -c "
+> with open('/tmp/compare.py', 'w') as f:
+>     f.write('''
+> import pandas as pd
+> grants = pd.read_csv('/root/data/grant_agreements.csv')
+> schedules = pd.read_csv('/root/data/vesting_schedules.csv')
+> events = pd.read_csv('/root/data/event_log.csv')
+> m = pd.merge(grants, schedules, on='grant_id')
+> term_employees = set(events[events['event_type'] == 'termination']['employee_id'])
+> term_dates = events[events['event_type'] == 'termination'].set_index('employee_id')['event_date'].to_dict()
+>
+> def get_completed_months(start_date, target_date):
+>     y_diff = target_date.year - start_date.year
+>     m_diff = target_date.month - start_date.month
+>     months = y_diff * 12 + m_diff
+>     if target_date.day < start_date.day:
+>         months -= 1
+>     return max(0, months)
+>
+> def get_completed_years(start_date, target_date):
+>     y_diff = target_date.year - start_date.year
+>     if (target_date.month, target_date.day) < (start_date.month, start_date.day):
+>         y_diff -= 1
+>     return max(0, y_diff)
+>
+> def calc_vested(row, target_date, interp):
+>     start = pd.to_datetime(row['vesting_start'])
+>     target = pd.to_datetime(target_date)
+>     cliff_months = row['cliff_months']
+>     shares_granted = row['shares_granted']
+>     rate = row['vesting_rate']
+>     basis = row['rate_basis']
+>     y_cliff = start.year + (start.month - 1 + cliff_months) // 12
+>     m_cliff = (start.month - 1 + cliff_months) % 12 + 1
+>     cliff_date = pd.Timestamp(year=y_cliff, month=m_cliff, day=1)
+>     if target < cliff_date:
+>         return 0.0
+>     if basis == 'monthly_pct':
+>         months = get_completed_months(start, target)
+>         v = shares_granted * (rate / 100.0) * months
+>     elif basis == 'shares_per_period':
+>         months = get_completed_months(start, target)
+>         v = rate * months
+>     elif basis == 'annual_pct_bps':
+>         if interp == 'A':
+>             years = get_completed_years(start, target)
+>             v = shares_granted * (rate / 10000.0) * years
+>         else:
+>             months = get_completed_months(start, target)
+>             v = shares_granted * (rate / 10000.0) * (months / 12.0)
+>     return min(shares_granted, v)
+>
+> for interp in ['A', 'B']:
+>     v_this_q_list = []
+>     for idx, row in m.iterrows():
+>         emp_id = row['employee_id']
+>         is_term = emp_id in term_employees
+>         v_q4 = calc_vested(row, '2025-12-31', interp)
+>         v_q1 = calc_vested(row, '2026-03-31', interp)
+>         if is_term:
+>             shares_vested_this_quarter = 0.0
+>         else:
+>             shares_vested_this_quarter = v_q1 - v_q4
+>         v_this_q_list.append(shares_vested_this_quarter)
+>     print(interp, sum(v_this_q_list))
+> ''')
+> "
+root@1c05363d17f7:~# python3 /tmp/compare.py
+A 212777.16400000002
+B 210187.23066666667
+root@1c05363d17f7:~#

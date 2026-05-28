@@ -1,0 +1,33 @@
+New Terminal Output:
+
+root@9f4ff8d4b796:~# python3 -c "
+> import pandas as pd
+> def get_monthly_amount(row):
+>     sg = row['shares_granted']
+>     basis = row['rate_basis']
+>     rate = row['vesting_rate']
+>     if basis == 'monthly_pct':
+>         return sg * (rate / 100.0)
+>     elif basis == 'annual_pct_bps':
+>         return sg * ((rate / 10000.0) / 12.0)
+>     elif basis == 'shares_per_period':
+>         return rate
+>     return 0.0
+> ga = pd.read_csv('/root/data/grant_agreements.csv')
+> vs = pd.read_csv('/root/data/vesting_schedules.csv')
+> df = pd.merge(ga, vs, on='grant_id')
+> df['monthly_amt'] = df.apply(get_monthly_amount, axis=1)
+> print(df[['grant_id', 'shares_granted', 'rate_basis', 'vesting_rate', 'monthly_amt']].head(10))
+> "
+  grant_id  shares_granted   rate_basis  vesting_rate  monthly_amt
+0   G-1000            4000  monthly_pct        2.7778      111.112
+1   G-1001            2000  monthly_pct        2.0833       41.666
+2   G-1002           20000  monthly_pct        2.0833      416.660
+3   G-1003            4000  monthly_pct        2.0833       83.332
+4   G-1004            2000  monthly_pct        2.0833       41.666
+5   G-1005           12000  monthly_pct        2.0833      249.996
+6   G-1006           20000  monthly_pct        1.6667      333.340
+7   G-1007            8000  monthly_pct        2.0833      166.664
+8   G-1008            8000  monthly_pct        2.7778      222.224
+9   G-1009            2000  monthly_pct        2.0833       41.666
+root@9f4ff8d4b796:~#
